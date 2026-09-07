@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Zidimi.Core</RootNamespace>
+    <AssemblyName>Zidimi.Core</AssemblyName>
+    <Product>Zidimi Core SDK</Product>
+    <Description>Cross-platform foundation for Zidimi applications: MVVM, logging, settings, localization, formatting, and common utilities.</Description>
+  </PropertyGroup>
+</Project>

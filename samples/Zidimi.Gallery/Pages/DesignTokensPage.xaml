@@ -1,0 +1,397 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.DesignTokensPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Design Tokens &amp; Icons"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Foundational theme resources, color palettes, typography scale, and vector iconography."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: Palette Swatches -->
+            <example:ControlExample Title="Semantic Color Palette"
+                                    Description="Zidimi UI provides semantic dynamic resource brushes that adapt seamlessly to Light and Dark modes.">
+                <WrapPanel Orientation="Horizontal">
+                        <!-- Accent -->
+                        <Border Background="{DynamicResource AccentBrush}" Width="150" Height="70" CornerRadius="8" Margin="0,0,12,12" Padding="12">
+                            <StackPanel VerticalAlignment="Bottom">
+                                <TextBlock Text="AccentBrush" FontWeight="SemiBold" Foreground="White" FontSize="12"/>
+                                <TextBlock Text="Brand / Focus" Foreground="#E0FFFFFF" FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Success -->
+                        <Border Background="{DynamicResource SuccessBrush}" Width="150" Height="70" CornerRadius="8" Margin="0,0,12,12" Padding="12">
+                            <StackPanel VerticalAlignment="Bottom">
+                                <TextBlock Text="SuccessBrush" FontWeight="SemiBold" Foreground="White" FontSize="12"/>
+                                <TextBlock Text="Resolved / OK" Foreground="#E0FFFFFF" FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Warning -->
+                        <Border Background="{DynamicResource WarningBrush}" Width="150" Height="70" CornerRadius="8" Margin="0,0,12,12" Padding="12">
+                            <StackPanel VerticalAlignment="Bottom">
+                                <TextBlock Text="WarningBrush" FontWeight="SemiBold" Foreground="White" FontSize="12"/>
+                                <TextBlock Text="Caution / Alerts" Foreground="#E0FFFFFF" FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Danger -->
+                        <Border Background="{DynamicResource DangerBrush}" Width="150" Height="70" CornerRadius="8" Margin="0,0,12,12" Padding="12">
+                            <StackPanel VerticalAlignment="Bottom">
+                                <TextBlock Text="DangerBrush" FontWeight="SemiBold" Foreground="White" FontSize="12"/>
+                                <TextBlock Text="Errors / Critical" Foreground="#E0FFFFFF" FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Surface -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Width="150" Height="70" CornerRadius="8" Margin="0,0,12,12" Padding="12">
+                            <StackPanel VerticalAlignment="Bottom">
+                                <TextBlock Text="SurfaceBrush" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12"/>
+                                <TextBlock Text="Cards / Containers" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- SurfaceSecondary -->
+                        <Border Background="{DynamicResource SurfaceSecondaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Width="150" Height="70" CornerRadius="8" Margin="0,0,12,12" Padding="12">
+                            <StackPanel VerticalAlignment="Bottom">
+                                <TextBlock Text="SurfaceSecondary" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12"/>
+                                <TextBlock Text="Subtle Panels" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Reference semantic brushes anywhere via DynamicResource -->
+<Border Background="{DynamicResource AccentBrush}"/>
+<Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"/>
+<TextBlock Foreground="{DynamicResource TextPrimaryBrush}"/>
+<TextBlock Foreground="{DynamicResource TextSecondaryBrush}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: Typography Scale -->
+            <example:ControlExample Title="Typography Hierarchy"
+                                    Description="Consistent text sizing, weights, and primary/secondary foreground treatments.">
+                <StackPanel>
+                        <TextBlock Text="Display Heading (28px Bold)" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Section Title (20px SemiBold)" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Subtitle Header (16px Medium)" FontSize="16" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Standard Body Text (14px Regular). Designed for crisp readability across Windows 10 and 11 high-DPI displays." FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Caption / Timestamp Text (12px Muted)" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<TextBlock Text="Display Heading" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+<TextBlock Text="Section Title" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+<TextBlock Text="Body Text" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: Dual-Style Vector Iconography Showcase -->
+            <example:ControlExample Title="Dual-Style Icon Catalog (Outline vs. Filled)"
+                                    Description="Every icon in Zidimi UI provides paired variants: Outline (stroke/regular) for inactive/neutral states, and Filled (solid) for active, selected, or high-emphasis states.">
+                <StackPanel>
+                    <!-- Finance & Commerce -->
+                    <TextBlock Text="Finance, Commerce &amp; Subscriptions" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <!-- Wallet -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Finance.Wallet.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Finance.Wallet.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Wallet" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CreditCard -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Finance.CreditCard.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Finance.CreditCard.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="CreditCard" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Cart -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Finance.Cart.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Finance.Cart.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Cart" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Receipt -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Finance.Receipt.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Finance.Receipt.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Receipt" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Crown -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Finance.Crown.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Finance.Crown.Filled}" Fill="{DynamicResource WarningBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Crown (VIP)" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Diamond -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Finance.Diamond.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Finance.Diamond.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Diamond" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Gift -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Finance.Gift.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Finance.Gift.Filled}" Fill="{DynamicResource DangerBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Gift / Promo" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+
+                    <!-- Security & Protection -->
+                    <TextBlock Text="Security, Privacy &amp; Biometrics" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,10"/>
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <!-- ShieldCheck -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Security.ShieldCheck.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Security.ShieldCheck.Filled}" Fill="{DynamicResource SuccessBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="ShieldCheck" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Lock -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Action.Lock.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Action.Lock.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Lock" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Unlock -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Action.Unlock.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Action.Unlock.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Unlock" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Key -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Security.Key.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Security.Key.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Key / Auth" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Incognito -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Security.Incognito.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Security.Incognito.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Incognito" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+
+                    <!-- Communication & Audio -->
+                    <TextBlock Text="Communication &amp; Media" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,10"/>
+                    <WrapPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <!-- Bell -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Comm.Bell.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Comm.Bell.Filled}" Fill="{DynamicResource WarningBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Bell" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Mail -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Comm.Mail.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Comm.Mail.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Mail" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Chat -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Comm.Chat.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Comm.Chat.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Chat" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- VolumeHigh -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Media.VolumeHigh.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Media.VolumeHigh.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Volume" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Music -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Media.Music.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Media.Music.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Music" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+
+                    <!-- System, Dev & Energy -->
+                    <TextBlock Text="System, Developer &amp; Energy" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,10"/>
+                    <WrapPanel Orientation="Horizontal">
+                        <!-- Lightbulb -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.System.Lightbulb.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.System.Lightbulb.Filled}" Fill="{DynamicResource WarningBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Lightbulb (Ideas)" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Zap -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.System.Zap.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.System.Zap.Filled}" Fill="{DynamicResource WarningBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Zap / Turbo" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Flame -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.System.Flame.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.System.Flame.Filled}" Fill="{DynamicResource DangerBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="Flame / Hot" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- GitBranch -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Dev.GitBranch.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Dev.GitBranch.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="GitBranch" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CloudSync -->
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,0,10,10" Width="145">
+                            <StackPanel HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,6">
+                                    <Path Data="{DynamicResource Icon.Cloud.Sync.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="18" Height="18" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <Path Data="{DynamicResource Icon.Cloud.Sync.Filled}" Fill="{DynamicResource AccentBrush}" Width="18" Height="18" Stretch="Uniform"/>
+                                </StackPanel>
+                                <TextBlock Text="CloudSync" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center"/>
+                                <TextBlock Text="Outline / Filled" FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </WrapPanel>
+                </StackPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Inactive / Normal state: Use Outline -->
+<Path Data="{StaticResource Icon.Finance.Wallet.Outline}" Fill="{DynamicResource TextPrimaryBrush}" Width="20" Height="20" Stretch="Uniform"/>
+
+<!-- Active / Highlighted state: Use Filled -->
+<Path Data="{StaticResource Icon.Finance.Wallet.Filled}" Fill="{DynamicResource AccentBrush}" Width="20" Height="20" Stretch="Uniform"/>
+
+<!-- Dynamic switching in triggers or bindings -->
+<Style TargetType="Path">
+    <Setter Property="Data" Value="{StaticResource Icon.Action.Heart.Outline}"/>
+    <Style.Triggers>
+        <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+            <Setter Property="Data" Value="{StaticResource Icon.Action.Heart.Filled}"/>
+            <Setter Property="Fill" Value="{DynamicResource DangerBrush}"/>
+        </DataTrigger>
+    </Style.Triggers>
+</Style>]]></example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

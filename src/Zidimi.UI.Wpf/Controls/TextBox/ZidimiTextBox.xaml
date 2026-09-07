@@ -1,0 +1,137 @@
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:Zidimi.UI.Wpf.Controls.TextBox"
+    xmlns:scrollview="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer">
+    
+    <Style TargetType="{x:Type controls:ZidimiTextBox}">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="4,4"/>
+        <Setter Property="MinHeight" Value="25"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:ZidimiTextBox}">
+                    <StackPanel>
+                        <TextBlock x:Name="HeaderText"
+                                   Text="{TemplateBinding Header}"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,6"/>
+                        <Border x:Name="InputBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                SnapsToDevicePixels="True">
+                            <!-- FIX 1: tách 2 cột, nút clear chiếm cột Auto thay vì đè lên content -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <scrollview:ZidimiScrollViewer x:Name="PART_ContentHost"
+                                                Grid.Column="0"
+                                                Margin="{TemplateBinding Padding}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                Focusable="False"
+                                                HorizontalScrollBarVisibility="Hidden"
+                                                VerticalScrollBarVisibility="Hidden"/>
+                                <TextBlock x:Name="PlaceholderText"
+                                           Grid.Column="0"
+                                           Text="{TemplateBinding Placeholder}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="{TemplateBinding Padding}"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           IsHitTestVisible="False"
+                                           Visibility="Collapsed"/>
+                                <!-- 20x20 fits MinHeight 25 so the border height never jumps when the button appears. -->
+                                <Button x:Name="PART_ClearButton"
+                                        Grid.Column="1"
+                                        Width="20"
+                                        Height="20"
+                                        Margin="2,0,2,0"
+                                        Padding="4"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Visibility="Collapsed">
+                                    <Path Data="{DynamicResource Icon.Chrome.Close}"
+                                          Fill="{DynamicResource TextSecondaryBrush}"
+                                          Stretch="Uniform"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="HelperTextBlock"
+                                   Text="{TemplateBinding HelperText}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="11"
+                                   Margin="2,5,0,0"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock x:Name="ErrorTextBlock"
+                                   Text="{TemplateBinding ErrorText}"
+                                   Foreground="{DynamicResource DangerBrush}"
+                                   FontSize="11"
+                                   Margin="2,5,0,0"
+                                   TextWrapping="Wrap"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <!-- FIX 2: xử lý cả trường hợp null -->
+                        <Trigger Property="Header" Value="">
+                            <Setter TargetName="HeaderText" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="Header" Value="{x:Null}">
+                            <Setter TargetName="HeaderText" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="HelperText" Value="">
+                            <Setter TargetName="HelperTextBlock" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="HelperText" Value="{x:Null}">
+                            <Setter TargetName="HelperTextBlock" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="Text" Value="{x:Null}">
+                            <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="ShowClearButton" Value="True"/>
+                                <Condition Property="HasText" Value="True"/>
+                                <Condition Property="IsReadOnly" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible"/>
+                            <!-- FIX 1: đã bỏ setter Margin="12,8,36,8" -->
+                        </MultiTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Setter TargetName="InputBorder" Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="HasError" Value="True">
+                            <Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+                            <Setter TargetName="HelperTextBlock" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="ErrorTextBlock" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="InputBorder" Property="Opacity" Value="0.5"/>
+                            <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

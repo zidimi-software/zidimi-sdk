@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Zidimi.Windows</RootNamespace>
+    <AssemblyName>Zidimi.Windows</AssemblyName>
+    <Product>Zidimi Windows SDK</Product>
+    <Description>Windows API-backed capabilities shared by Zidimi products, including Shell, notification-area, Registry, networking, input, memory and windowing services. Public APIs wrap internal native implementation details.</Description>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,169 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.StatusFeedbackPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:info="clr-namespace:Zidimi.UI.Wpf.Controls.InfoBar;assembly=Zidimi.UI.Wpf"
+             xmlns:prog="clr-namespace:Zidimi.UI.Wpf.Controls.ProgressBar;assembly=Zidimi.UI.Wpf"
+             xmlns:ring="clr-namespace:Zidimi.UI.Wpf.Controls.ProgressRing;assembly=Zidimi.UI.Wpf"
+             xmlns:badge="clr-namespace:Zidimi.UI.Wpf.Controls.Badge;assembly=Zidimi.UI.Wpf"
+             xmlns:nbadge="clr-namespace:Zidimi.UI.Wpf.Controls.NotificationBadge;assembly=Zidimi.UI.Wpf"
+             xmlns:empty="clr-namespace:Zidimi.UI.Wpf.Controls.EmptyState;assembly=Zidimi.UI.Wpf"
+             xmlns:skel="clr-namespace:Zidimi.UI.Wpf.Controls.Skeleton;assembly=Zidimi.UI.Wpf"
+             xmlns:tip="clr-namespace:Zidimi.UI.Wpf.Controls.ToolTip;assembly=Zidimi.UI.Wpf"
+             xmlns:button="clr-namespace:Zidimi.UI.Wpf.Controls.Button;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Status &amp; Feedback"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Components that inform users of system progress, alerts, badges, empty states, and shimmer loading."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: InfoBar -->
+            <example:ControlExample Title="InfoBar Alerts"
+                                    Description="ZidimiInfoBar supports Info, Success, Warning, and Danger severity styles with action buttons and dismissibility.">
+                <StackPanel>
+                    <info:ZidimiInfoBar Severity="Info" Title="Update Available" Message="A new version of Zidimi SDK (v1.1) is ready for download." Margin="0,0,0,10"/>
+                    <info:ZidimiInfoBar Severity="Success" Title="Deployment Succeeded" Message="All containers booted and passed readiness checks." Margin="0,0,0,10"/>
+                    <info:ZidimiInfoBar Severity="Warning" Title="High Memory Usage" Message="Cluster memory consumption exceeded 80%." Margin="0,0,0,10"/>
+                    <info:ZidimiInfoBar Severity="Danger" Title="Connection Dropped" Message="Lost heartbeat to storage daemon; attempting reconnection."/>
+                </StackPanel>
+                <example:ControlExample.Code>
+                    <![CDATA[<info:ZidimiInfoBar Severity="Info" Title="Update Available" Message="Version 1.1 ready."/>
+<info:ZidimiInfoBar Severity="Success" Title="Deployment Succeeded" Message="All containers ready."/>
+<info:ZidimiInfoBar Severity="Warning" Title="High Memory Usage" Message="Exceeded 80%."/>
+<info:ZidimiInfoBar Severity="Danger" Title="Connection Dropped" Message="Attempting reconnect."/>]]>
+                </example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: ProgressBar & ProgressRing -->
+            <example:ControlExample Title="ProgressBar and ProgressRing"
+                                    Description="Determinate values and indeterminate looping animations.">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Determinate Progress (75%)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <prog:ZidimiProgressBar Value="75" Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Indeterminate Progress" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <prog:ZidimiProgressBar IsIndeterminate="True"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <ring:ZidimiProgressRing Width="28" Height="28" Margin="0,0,24,0"/>
+                        <ring:ZidimiProgressRing RingType="Dots" Width="28" Height="28" Margin="0,0,24,0"/>
+                        <ring:ZidimiProgressRing RingType="DualArc" Width="28" Height="28" Margin="0,0,24,0"/>
+                        <ring:ZidimiProgressRing RingType="Ring" Width="28" Height="28" Margin="0,0,24,0"/>
+
+                    </StackPanel>
+                </Grid>
+                <example:ControlExample.Code>
+                    <![CDATA[<!-- Determinate Bar -->
+<prog:ZidimiProgressBar Value="75"/>
+
+<!-- Indeterminate Bar -->
+<prog:ZidimiProgressBar IsIndeterminate="True"/>
+
+<!-- Circular Progress Ring -->
+<ring:ZidimiProgressRing Width="36" Height="36"/>]]>
+                </example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: Badges & ToolTip -->
+            <example:ControlExample Title="Badges and Notification Badges"
+                                    Description="ZidimiBadge for tag pills and ZidimiNotificationBadge for indicator counts on icons.">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <badge:ZidimiBadge Content="Primary" Margin="0,0,12,0"/>
+                    <badge:ZidimiBadge Content="Success" Margin="0,0,12,0"/>
+                    <badge:ZidimiBadge Content="Warning" Margin="0,0,12,0"/>
+                    <badge:ZidimiBadge Content="Danger" Margin="0,0,24,0"/>
+
+                    <!-- Notification Badge Overlay -->
+                    <nbadge:ZidimiNotificationBadge BadgeCount="5" Margin="0,0,24,0">
+                        <button:ZidimiButton Content="Messages" Style="{DynamicResource ZidimiSecondaryButtonStyle}"/>
+                    </nbadge:ZidimiNotificationBadge>
+
+                    <button:ZidimiButton Content="Hover for ToolTip" Style="{DynamicResource ZidimiSecondaryButtonStyle}">
+                        <button:ZidimiButton.ToolTip>
+                            <tip:ZidimiToolTip Title="Helpful Context" Content="This tooltip inherits theme colors and subtle elevation."/>
+                        </button:ZidimiButton.ToolTip>
+                    </button:ZidimiButton>
+                </StackPanel>
+                <example:ControlExample.Code>
+                    <![CDATA[<badge:ZidimiBadge Content="Active" Variant="Success"/>
+
+<nbadge:ZidimiNotificationBadge BadgeCount="5">
+    <button:ZidimiButton Content="Messages"/>
+</nbadge:ZidimiNotificationBadge>]]>
+                </example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 4: Skeleton & EmptyState -->
+            <example:ControlExample Title="Skeleton and EmptyState"
+                                    Description="Visual feedback during content fetch or empty records.">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Skeleton Loader -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Horizontal Shimmer (Default)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <skel:ZidimiSkeleton ShimmerType="Horizontal" Height="18" Width="180" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                        <skel:ZidimiSkeleton ShimmerType="Horizontal" Height="14" Width="260" HorizontalAlignment="Left" Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Diagonal Shimmer (Angled)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <!-- Profile Card Mock Skeleton with Circle and Diagonal Shimmer -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <skel:ZidimiSkeleton Shape="Circle" ShimmerType="Diagonal" Width="40" Height="40" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <skel:ZidimiSkeleton Shape="TextLine" ShimmerType="Diagonal" Height="14" Width="130" HorizontalAlignment="Left" Margin="0,0,0,6"/>
+                                <skel:ZidimiSkeleton Shape="TextLine" ShimmerType="Diagonal" Height="10" Width="80" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <skel:ZidimiSkeleton ShimmerType="Diagonal" Height="14" Width="220" HorizontalAlignment="Left" Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Pulse Shimmer" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <skel:ZidimiSkeleton ShimmerType="Pulse" Height="18" Width="180" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                        <skel:ZidimiSkeleton ShimmerType="Pulse" Height="14" Width="260" HorizontalAlignment="Left" Margin="0,0,0,16"/>
+
+                    </StackPanel>
+
+                    <!-- Empty State -->
+                    <Border Grid.Column="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                        <empty:ZidimiEmptyState Title="No Records Found"
+                                                    Description="Try modifying your search filter criteria."
+                                                    ActionText="Reset Filter"/>
+                    </Border>
+                </Grid>
+                <example:ControlExample.Code>
+                    <![CDATA[<!-- 1. Horizontal Shimmer (Default) -->
+<skel:ZidimiSkeleton Height="18" Width="180" ShimmerType="Horizontal"/>
+
+<!-- 2. Diagonal Shimmer (Angled Sweep) -->
+<skel:ZidimiSkeleton Shape="Circle" Width="40" Height="40" ShimmerType="Diagonal"/>
+<skel:ZidimiSkeleton Shape="TextLine" Width="140" ShimmerType="Diagonal"/>
+
+<!-- Empty State Screen -->
+<empty:ZidimiEmptyState Title="No Records Found"
+                        Description="Try modifying your search filter."
+                        ActionText="Reset Filter"/>]]>
+                </example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

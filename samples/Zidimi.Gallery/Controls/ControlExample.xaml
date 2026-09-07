@@ -1,0 +1,100 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:Zidimi.Gallery.Controls"
+                    xmlns:button="clr-namespace:Zidimi.UI.Wpf.Controls.Button;assembly=Zidimi.UI.Wpf"
+                    xmlns:code="clr-namespace:Zidimi.UI.Wpf.Controls.CodeBlock;assembly=Zidimi.UI.Wpf"
+                    xmlns:wpfconv="clr-namespace:Zidimi.UI.Wpf.Converters;assembly=Zidimi.UI.Wpf"
+                    xmlns:helpers="clr-namespace:Zidimi.UI.Wpf.Helpers;assembly=Zidimi.UI.Wpf">
+
+    <wpfconv:BooleanToVisibilityConverter x:Key="ExampleBoolToVis"/>
+
+    <Style TargetType="{x:Type local:ControlExample}">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Margin" Value="0,0,0,24"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type local:ControlExample}">
+                    <Border x:Name="PART_RootBorder"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            SnapsToDevicePixels="True">
+                        <Grid x:Name="PART_ContentGrid"
+                              helpers:ClipHelper.Enabled="True"
+                              helpers:ClipHelper.CornerRadius="{TemplateBinding CornerRadius}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <!-- Header -->
+                            <Border Grid.Row="0"
+                                    Background="{DynamicResource SurfaceBrush}"
+                                    BorderBrush="{DynamicResource BorderBrush}"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="12,8">
+                                <DockPanel LastChildFill="True">
+                                    <button:ZidimiButton x:Name="PART_CodeToggleBtn"
+                                                         DockPanel.Dock="Right"
+                                                         Style="{DynamicResource ZidimiSecondaryButtonStyle}"
+                                                         Padding="12,6"
+                                                         FontSize="12"
+                                                         CornerRadius="6">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="M9.4,16.6L4.8,12L9.4,7.4L8,6L2,12L8,18L9.4,16.6M14.6,16.6L19.2,12L14.6,7.4L16,6L22,12L16,18L14.6,16.6Z"
+                                                  Width="13" Height="13"
+                                                  Stretch="Uniform"
+                                                  Fill="{DynamicResource TextSecondaryBrush}"
+                                                  Margin="0,0,6,0"
+                                                  VerticalAlignment="Center"/>
+                                            <TextBlock Text="XAML Source" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </button:ZidimiButton>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{TemplateBinding Title}"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="14"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="{TemplateBinding Description}"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   Margin="0,3,0,0"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <!-- Preview Content -->
+                            <Border Grid.Row="1"
+                                    Padding="24"
+                                    MinHeight="80"
+                                    Background="{DynamicResource SurfaceSecondaryBrush}">
+                                <ContentPresenter Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                            </Border>
+                            <!-- Code Block -->
+                            <Border Grid.Row="2"
+                                    BorderBrush="{DynamicResource BorderBrush}"
+                                    BorderThickness="0,1,0,0"
+                                    Background="{DynamicResource WindowBackgroundBrush}"
+                                    ClipToBounds="True"
+                                    Visibility="{Binding IsCodeExpanded, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ExampleBoolToVis}}">
+                                <code:ZidimiCodeBlock Code="{TemplateBinding Code}"
+                                                      CodeLanguage="{TemplateBinding CodeLanguage}"
+                                                      ShowHeader="True"
+                                                      ShowLineNumbers="True"
+                                                      ShowCopyButton="True"
+                                                      BorderThickness="0"
+                                                      CornerRadius="0"
+                                                      Title="XAML"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

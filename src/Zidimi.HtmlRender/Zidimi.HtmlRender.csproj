@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Zidimi.HtmlRender</RootNamespace>
+    <AssemblyName>Zidimi.HtmlRender</AssemblyName>
+    <Product>Zidimi HTML Renderer</Product>
+    <Description>Cross-framework 100% managed HTML rendering engine with WPF and Windows Forms controls.</Description>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+    <NoWarn>$(NoWarn);CS1570;CS1572;CS1573;CS1574;CS1580;CS1584;CS1587;CS1710;CS1711;CS1712;CS1734;CS0419</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Core\Utils\ImageError.png" />
+    <EmbeddedResource Include="Core\Utils\ImageLoad.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HtmlKit" />
+  </ItemGroup>
+</Project>

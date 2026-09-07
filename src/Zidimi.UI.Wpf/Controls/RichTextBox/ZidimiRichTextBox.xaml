@@ -1,0 +1,295 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Zidimi.UI.Wpf.Controls.RichTextBox"
+                    xmlns:scrollview="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer">
+
+    <!-- Minimal Toolbar Button Style -->
+    <Style x:Key="ZidimiRichTextToolbarButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="Width" Value="28"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Margin" Value="1"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type controls:ZidimiRichTextBox}">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="12,8"/>
+        <Setter Property="MinHeight" Value="90"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="AcceptsReturn" Value="True"/>
+        <Setter Property="AcceptsTab" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:ZidimiRichTextBox}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Header Label -->
+                        <TextBlock x:Name="HeaderText"
+                                   Grid.Row="0"
+                                   Text="{TemplateBinding Header}"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Margin="0,0,0,6"/>
+
+                        <!-- Input Container -->
+                        <Border x:Name="InputBorder"
+                                Grid.Row="1"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                SnapsToDevicePixels="True">
+                            <DockPanel LastChildFill="True">
+
+                                <!-- Formatting Toolbar -->
+                                <Border x:Name="PART_Toolbar"
+                                        DockPanel.Dock="Top"
+                                        Background="{DynamicResource SurfaceSecondaryBrush}"
+                                        BorderThickness="0,0,0,1"
+                                        BorderBrush="{DynamicResource BorderBrush}"
+                                        Padding="4,3"
+                                        CornerRadius="5,5,0,0"
+                                        Visibility="Collapsed">
+                                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <!-- Undo / Redo -->
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="ApplicationCommands.Undo"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Undo (Ctrl+Z)">
+                                            <Path Data="{DynamicResource Icon.Format.Undo}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="ApplicationCommands.Redo"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Redo (Ctrl+Y)">
+                                            <Path Data="{DynamicResource Icon.Format.Redo}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+
+                                        <Border Width="1" Height="16" Margin="4,2" Background="{DynamicResource BorderBrush}" VerticalAlignment="Center"/>
+
+                                        <!-- Bold, Italic, Underline -->
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.ToggleBold"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Bold (Ctrl+B)">
+                                            <Path Data="{DynamicResource Icon.Format.Bold}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.ToggleItalic"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Italic (Ctrl+I)">
+                                            <Path Data="{DynamicResource Icon.Format.Italic}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.ToggleUnderline"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Underline (Ctrl+U)">
+                                            <Path Data="{DynamicResource Icon.Format.Underline}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+
+                                        <Border Width="1" Height="16" Margin="4,2" Background="{DynamicResource BorderBrush}" VerticalAlignment="Center"/>
+
+                                        <!-- Alignment -->
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.AlignLeft"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Align Left (Ctrl+L)">
+                                            <Path Data="{DynamicResource Icon.Format.AlignLeft}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.AlignCenter"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Align Center (Ctrl+E)">
+                                            <Path Data="{DynamicResource Icon.Format.AlignCenter}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.AlignRight"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Align Right (Ctrl+R)">
+                                            <Path Data="{DynamicResource Icon.Format.AlignRight}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.AlignJustify"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Justify (Ctrl+J)">
+                                            <Path Data="{DynamicResource Icon.Format.AlignJustify}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+
+                                        <Border Width="1" Height="16" Margin="4,2" Background="{DynamicResource BorderBrush}" VerticalAlignment="Center"/>
+
+                                        <!-- Lists -->
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.ToggleBullets"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Bullet List">
+                                            <Path Data="{DynamicResource Icon.Format.ListBulleted}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                        <Button Style="{StaticResource ZidimiRichTextToolbarButtonStyle}"
+                                                Command="EditingCommands.ToggleNumbering"
+                                                CommandTarget="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                                ToolTip="Numbered List">
+                                            <Path Data="{DynamicResource Icon.Format.ListNumbered}" Fill="{DynamicResource TextPrimaryBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </Button>
+                                    </WrapPanel>
+                                </Border>
+
+                                <!-- Footer (Character and Word Counters) -->
+                                <Border x:Name="PART_Footer"
+                                        DockPanel.Dock="Bottom"
+                                        Background="{DynamicResource SurfaceSecondaryBrush}"
+                                        BorderThickness="0,1,0,0"
+                                        BorderBrush="{DynamicResource BorderBrush}"
+                                        Padding="10,4"
+                                        CornerRadius="0,0,5,5"
+                                        Visibility="Collapsed">
+                                    <TextBlock x:Name="CountSummaryText"
+                                               Text="{Binding Path=CountSummary, RelativeSource={RelativeSource TemplatedParent}}"
+                                               FontSize="11"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               HorizontalAlignment="Right"/>
+                                </Border>
+
+                                <!-- Editor Surface -->
+                                <Grid>
+                                    <scrollview:ZidimiScrollViewer x:Name="PART_ContentHost"
+                                                  Padding="{TemplateBinding Padding}"
+                                                  Focusable="False"
+                                                  HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}"
+                                                  VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"/>
+
+                                    <TextBlock x:Name="PART_Placeholder"
+                                               Text="{TemplateBinding Placeholder}"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               Margin="{TemplateBinding Padding}"
+                                               VerticalAlignment="Top"
+                                               IsHitTestVisible="False"
+                                               Visibility="Collapsed"/>
+
+                                    <Button x:Name="PART_ClearButton"
+                                            Width="26"
+                                            Height="26"
+                                            Margin="0,5,15,0"
+                                            Padding="6"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Top"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Cursor="Hand"
+                                            ToolTip="Clear content"
+                                            Visibility="Collapsed">
+                                        <Path Data="{DynamicResource Icon.Chrome.Close}"
+                                              Fill="{DynamicResource TextSecondaryBrush}"
+                                              Stretch="Uniform"/>
+                                    </Button>
+                                </Grid>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Helper & Error Text -->
+                        <Grid Grid.Row="2">
+                            <TextBlock x:Name="HelperTextBlock"
+                                       Text="{TemplateBinding HelperText}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="11"
+                                       Margin="2,5,0,0"
+                                       TextWrapping="Wrap"/>
+
+                            <TextBlock x:Name="ErrorTextBlock"
+                                       Text="{TemplateBinding ErrorText}"
+                                       Foreground="{DynamicResource DangerBrush}"
+                                       FontSize="11"
+                                       Margin="2,5,0,0"
+                                       TextWrapping="Wrap"
+                                       Visibility="Collapsed"/>
+                        </Grid>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Header" Value="">
+                            <Setter TargetName="HeaderText" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="HelperText" Value="">
+                            <Setter TargetName="HelperTextBlock" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="HasDocument" Value="False">
+                            <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="ShowToolbar" Value="True">
+                            <Setter TargetName="PART_Toolbar" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="ShowCharacterCount" Value="True">
+                            <Setter TargetName="PART_Footer" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsOverMaxCharacters" Value="True">
+                            <Setter TargetName="CountSummaryText" Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                            <Setter TargetName="CountSummaryText" Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="ShowClearButton" Value="True"/>
+                                <Condition Property="HasDocument" Value="True"/>
+                                <Condition Property="IsReadOnly" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Setter TargetName="InputBorder" Property="Background" Value="{DynamicResource SurfaceSecondaryBrush}"/>
+                        </Trigger>
+                        <Trigger Property="HasError" Value="True">
+                            <Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+                            <Setter TargetName="HelperTextBlock" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="ErrorTextBlock" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="InputBorder" Property="Opacity" Value="0.5"/>
+                            <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

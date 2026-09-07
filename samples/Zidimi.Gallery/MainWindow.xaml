@@ -1,0 +1,173 @@
+<window:ZidimiWindow x:Class="Zidimi.Gallery.MainWindow"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:window="clr-namespace:Zidimi.UI.Wpf.Controls.Window;assembly=Zidimi.UI.Wpf"
+                    xmlns:search="clr-namespace:Zidimi.UI.Wpf.Controls.SearchBox;assembly=Zidimi.UI.Wpf"
+                    xmlns:toggle="clr-namespace:Zidimi.UI.Wpf.Controls.ToggleSwitch;assembly=Zidimi.UI.Wpf"
+                    xmlns:badge="clr-namespace:Zidimi.UI.Wpf.Controls.Badge;assembly=Zidimi.UI.Wpf"
+                    xmlns:trans="clr-namespace:Zidimi.UI.Wpf.Controls.TransitionHost;assembly=Zidimi.UI.Wpf"
+                    xmlns:list="clr-namespace:Zidimi.UI.Wpf.Controls.ListView;assembly=Zidimi.UI.Wpf"
+                    xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+                    xmlns:models="clr-namespace:Zidimi.Gallery.Models"
+                    Title="Zidimi UI Gallery"
+                    Width="1100" Height="700"
+                    MinWidth="880" MinHeight="560"
+                    WindowStartupLocation="CenterScreen"
+                    Background="{DynamicResource WindowBackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ==================== LEFT SIDEBAR NAVIGATION ==================== -->
+        <Border Grid.Column="0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Brand Header -->
+                <DockPanel Grid.Row="0" Margin="16,14,16,12">
+                    <Border Width="28" Height="28"
+                            CornerRadius="7"
+                            Background="{DynamicResource AccentSoftBrush}"
+                            VerticalAlignment="Center"
+                            Margin="0,0,10,0">
+                        <Path Data="{StaticResource Icon.App}"
+                              Fill="{DynamicResource AccentBrush}"
+                              Width="15" Height="15"
+                              Stretch="Uniform"/>
+                    </Border>
+
+                    <badge:ZidimiBadge DockPanel.Dock="Right" Content="Toolkit" VerticalAlignment="Center"/>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Zidimi UI" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="Component Catalog" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!-- Search Input -->
+                <Border Grid.Row="1" Margin="12,0,12,10">
+                    <search:ZidimiSearchBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                            Placeholder="Search 50+ controls..."/>
+                </Border>
+
+                <!-- Unified Sleek Navigation List -->
+                <scroll:ZidimiScrollViewer Grid.Row="2"
+                                           VerticalScrollBarVisibility="Auto"
+                                           HorizontalScrollBarVisibility="Disabled">
+                    <list:ZidimiListView ItemsSource="{Binding NavigationItems}"
+                                         SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                                         BorderThickness="0"
+                                         Padding="8,2">
+                        <list:ZidimiListView.ItemContainerStyle>
+                            <Style TargetType="{x:Type list:ZidimiListViewItem}" BasedOn="{StaticResource {x:Type list:ZidimiListViewItem}}">
+                                <Setter Property="Padding" Value="8,5"/>
+                                <Setter Property="Margin" Value="0,1"/>
+                                <Setter Property="MinHeight" Value="32"/>
+                            </Style>
+                        </list:ZidimiListView.ItemContainerStyle>
+                        <list:ZidimiListView.ItemTemplate>
+                            <DataTemplate DataType="{x:Type models:GalleryItem}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Vector Icon -->
+                                    <Path Grid.Column="0"
+                                          Data="{Binding Icon}"
+                                          Fill="{DynamicResource TextSecondaryBrush}"
+                                          Width="15" Height="15"
+                                          Stretch="Uniform"
+                                          Margin="2,0,10,0"
+                                          VerticalAlignment="Center"/>
+
+                                    <!-- Title -->
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Title}"
+                                               FontSize="12.5"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis"/>
+
+                                    <!-- Badge -->
+                                    <Border Grid.Column="2"
+                                            Background="{DynamicResource AccentSoftBrush}"
+                                            CornerRadius="4"
+                                            Padding="5,1"
+                                            Margin="6,0,2,0"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding Badge, Converter={StaticResource NullToVisibilityConverter}}">
+                                        <TextBlock Text="{Binding Badge}"
+                                                   FontSize="9.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource AccentBrush}"/>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </list:ZidimiListView.ItemTemplate>
+                    </list:ZidimiListView>
+                </scroll:ZidimiScrollViewer>
+
+                <!-- Bottom Footer (Theme Switcher) -->
+                <Border Grid.Row="3"
+                        Background="{DynamicResource SurfaceBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="14,10">
+                    <DockPanel LastChildFill="True">
+                        <toggle:ZidimiToggleSwitch DockPanel.Dock="Right"
+                                                   IsChecked="{Binding IsDarkMode, Mode=TwoWay}"
+                                                   VerticalAlignment="Center"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Dark Theme" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Runtime Theme Swap" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ==================== RIGHT MAIN CONTENT AREA ==================== -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Header Breadcrumb Trail -->
+            <Border Grid.Row="0"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="0,0,0,1"
+                    Padding="28,12">
+                <DockPanel LastChildFill="True">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Catalog" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text=" / " FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{Binding SelectedItem.Category}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text=" / " FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                        <TextBlock Text="{Binding SelectedItem.Title}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Content Presentation Host with Animation -->
+            <trans:ZidimiTransitionHost Grid.Row="1"
+                                        Content="{Binding CurrentPage}"
+                                        TransitionEffect="SlideUpFade"
+                                        Duration="0:0:0.24"/>
+        </Grid>
+    </Grid>
+</window:ZidimiWindow>

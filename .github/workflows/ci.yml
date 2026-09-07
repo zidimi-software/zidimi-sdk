@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Validate architecture
+        shell: pwsh
+        run: ./scripts/validate-architecture.ps1
+
+      - name: Restore
+        run: dotnet restore Zidimi.slnx
+
+      - name: Build
+        run: dotnet build Zidimi.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test Zidimi.slnx --configuration Release --no-build --verbosity normal

@@ -1,0 +1,30 @@
+[Meta]
+Code=en-US
+Name=English
+NativeName=English
+Version=1
+
+[App]
+Title=Zidimi UI Component Gallery
+Subtitle=Unified SDK & Component Gallery
+
+[Common]
+Dashboard=Dashboard
+Controls=Controls & UI
+Applications=Installed Apps
+Drives=Drives & Storage
+IconsTokens=Icons & Colors
+Optimize=Optimize Memory
+Refresh=Refresh All
+ToggleTheme=Toggle Theme
+Search=Search...
+Yes=Yes
+No=No
+Ok=OK
+Cancel=Cancel
+
+[Window]
+Minimize=Minimize
+Maximize=Maximize
+Restore=Restore
+Close=Close

@@ -1,0 +1,335 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.MediaChartsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:chart="clr-namespace:Zidimi.UI.Wpf.Controls.Chart;assembly=Zidimi.UI.Wpf"
+             xmlns:clock="clr-namespace:Zidimi.UI.Wpf.Controls.Clock;assembly=Zidimi.UI.Wpf"
+             xmlns:drop="clr-namespace:Zidimi.UI.Wpf.Controls.DropZone;assembly=Zidimi.UI.Wpf"
+             xmlns:img="clr-namespace:Zidimi.UI.Wpf.Controls.ImageView;assembly=Zidimi.UI.Wpf"
+             xmlns:carousel="clr-namespace:Zidimi.UI.Wpf.Controls.Carousel;assembly=Zidimi.UI.Wpf"
+             xmlns:card="clr-namespace:Zidimi.UI.Wpf.Controls.Card;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Media &amp; Visuals"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Rich data visualization charts, analog/digital clocks, drag-drop upload zones, and GPU image effects."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: Charts & Gauge -->
+            <example:ControlExample Title="Radial Gauge and Bar Chart"
+                                    Description="ZidimiGauge renders circular meters. ZidimiBarChart plots categorical values.">
+                <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="32"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Gauge -->
+                        <chart:ZidimiGauge Grid.Column="0"
+                                           Value="74"
+                                           Title="CPU Load"
+                                           Unit="%"
+                                           Height="180"/>
+
+                        <!-- Bar Chart -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Monthly API Requests (Thousands)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <chart:ZidimiBarChart x:Name="DemoBarChart" Height="150"/>
+                        </StackPanel>
+                    </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- Radial Gauge -->
+<chart:ZidimiGauge Value="74" Title="CPU Load" Unit="%"/>
+
+<!-- Categorical Bar Chart -->
+<chart:ZidimiBarChart ItemsSource="{Binding MonthlyData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: Line and Pie / Donut Charts -->
+            <example:ControlExample Title="Line Chart and Donut / Pie Chart"
+                                    Description="ZidimiLineChart renders smooth cubic bezier trends and area fills. ZidimiPieChart visualizes proportions with donut mode support.">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="320"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Line Chart -->
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Network Throughput (MB/s)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <chart:ZidimiLineChart x:Name="DemoLineChart"
+                                               Height="170"
+                                               Stroke="{DynamicResource AccentForegroundBrush}"
+                                               AreaBrush="{DynamicResource AccentSoftBrush}"
+                                               IsCurved="True"
+                                               ShowDataPoints="True"/>
+                    </StackPanel>
+
+                    <!-- Pie / Donut Chart -->
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                        <TextBlock Text="Cluster Resources" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" HorizontalAlignment="Center"/>
+                        <chart:ZidimiPieChart x:Name="DemoPieChart"
+                                              Height="170"
+                                              Width="320"
+                                              HoleRatio="0.55"/>
+                    </StackPanel>
+                </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- Curved Area Line Chart -->
+<chart:ZidimiLineChart ItemsSource="{Binding ThroughputData}"
+                       IsCurved="True"
+                       ShowDataPoints="True"/>
+
+<!-- Donut / Pie Chart -->
+<chart:ZidimiPieChart ItemsSource="{Binding ResourceSegments}"
+                      HoleRatio="0.55"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: Analog & Digital Clocks -->
+            <example:ControlExample Title="Analog and Digital Clocks"
+                                    Description="Real-time precision time displays with smooth hands and digital typography.">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Analog Clock -->
+                    <clock:ZidimiAnalogClock Grid.Column="0"
+                                             Width="140" Height="140"/>
+
+                    <!-- Digital Clock -->
+                    <clock:ZidimiDigitalClock Grid.Column="2"
+                                              VerticalAlignment="Center"
+                                              ShowSeconds="True"
+                                              ShowDate="True"/>
+                </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- Analog Clock with ticking sweep -->
+<clock:ZidimiAnalogClock Width="140" Height="140"/>
+
+<!-- Digital Clock with live time and date -->
+<clock:ZidimiDigitalClock ShowSeconds="True" ShowDate="True"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 4: DropZone -->
+            <example:ControlExample Title="DropZone File Upload"
+                                    Description="Drag and drop target area for uploading files with hover highlight states and file browse dialog.">
+                <drop:ZidimiDropZone Title="Drag and drop files here"
+                                     Description="Supports PNG, JPG, JSON, and ZIP packages (up to 50MB)"
+                                     Height="140"/>
+                <example:ControlExample.Code><![CDATA[<drop:ZidimiDropZone Title="Drag and drop files here"
+                     Description="Supports PNG, JPG, JSON, and ZIP packages (up to 50MB)"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 5: ImageView and Filters -->
+            <example:ControlExample Title="ImageView (GPU Shader Effects)"
+                                    Description="Hardware-accelerated HLSL image processing using Direct3D Pixel Shaders for real-time blurring and color adjustments without CPU overhead.">
+                <WrapPanel Orientation="Horizontal">
+                    <!-- Normal with Shadow -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Original (Rounded + Shadow)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Grayscale Effect -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="GPU Grayscale (100%)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             Grayscale="1.0"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Gaussian Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Gaussian Blur (Radius 6)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="6.0"
+                                             ImageBlurMode="Gaussian"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Box Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Box Blur (Radius 6)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="6.0"
+                                             ImageBlurMode="Box"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Stack Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Stack Blur (Radius 6)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="6.0"
+                                             ImageBlurMode="Stack"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Kawase Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Kawase Blur (Frosted)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="6.0"
+                                             ImageBlurMode="Kawase"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Dual Kawase Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Dual Kawase (Diffusion)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="6.0"
+                                             ImageBlurMode="DualKawase"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Motion Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Motion Blur (Angle 45°)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="8.0"
+                                             ImageBlurMode="Motion"
+                                             MotionBlurAngle="45"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Radial Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Radial / Zoom Blur" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="8.0"
+                                             ImageBlurMode="Radial"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Bilateral Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Bilateral (Edge-Preserving)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="6.0"
+                                             ImageBlurMode="Bilateral"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Surface Blur -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Surface (Edge-Preserving)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="6.0"
+                                             ImageBlurMode="Surface"
+                                             HasShadow="True"/>
+                    </StackPanel>
+
+                    <!-- Median Filter -->
+                    <StackPanel Margin="0,0,20,16">
+                        <TextBlock Text="Median Filter (Denoise)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                        <img:ZidimiImageView Source="pack://application:,,,/Zidimi.Gallery;component/Assets/Sample.jpg"
+                                             Width="220" Height="140"
+                                             CornerRadius="8"
+                                             ImageBlur="4.0"
+                                             ImageBlurMode="Median"
+                                             HasShadow="True"/>
+                    </StackPanel>
+                </WrapPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Normal Surface with shadow -->
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" CornerRadius="8" HasShadow="True"/>
+
+<!-- Gaussian Blur Filter -->
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" ImageBlur="6.0" ImageBlurMode="Gaussian"/>
+
+<!-- Kawase & Dual Kawase Frosted Glass Blurs -->
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" ImageBlur="6.0" ImageBlurMode="Kawase"/>
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" ImageBlur="6.0" ImageBlurMode="DualKawase"/>
+
+<!-- Directional Motion & Radial Zoom Blurs -->
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" ImageBlur="8.0" ImageBlurMode="Motion" MotionBlurAngle="45"/>
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" ImageBlur="8.0" ImageBlurMode="Radial"/>
+
+<!-- Edge-Preserving Blurs (Bilateral, Surface) -->
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" ImageBlur="6.0" ImageBlurMode="Bilateral"/>
+<img:ZidimiImageView Source="/Assets/Sample.jpg" Width="220" Height="140" ImageBlur="6.0" ImageBlurMode="Surface"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 6: Carousel -->
+            <example:ControlExample Title="Carousel Slider"
+                                    Description="ZidimiCarousel presents multi-slide banners or interactive content cards with automated playback, navigation buttons, and slide transitions.">
+                <carousel:ZidimiCarousel AutoPlay="True"
+                                         Interval="0:0:4"
+                                         Transition="SlideAndFade"
+                                         Height="180"
+                                         CornerRadius="10">
+                    <!-- Slide 1 -->
+                    <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="32,24">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="🚀 Zidimi UI SDK v2.0 Released" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Next-generation Fluent and Material UI controls for high performance desktop applications."
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Slide 2 -->
+                    <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="32,24">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="🎨 Dynamic Theming &amp; Glassmorphism" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AccentForegroundBrush}"/>
+                            <TextBlock Text="Seamless instant switching between Light and Dark palettes with Acrylic frosted glass panels."
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Slide 3 -->
+                    <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="32,24">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="📊 Rich Data Visuals &amp; GPU Effects" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="Real-time curved line graphs, radial gauges, and HLSL hardware image filters."
+                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </carousel:ZidimiCarousel>
+                <example:ControlExample.Code><![CDATA[<carousel:ZidimiCarousel AutoPlay="True"
+                         Interval="0:0:4"
+                         Transition="SlideAndFade"
+                         Height="180">
+    <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="24">
+        <TextBlock Text="Slide 1 Content"/>
+    </Border>
+    <Border Background="{DynamicResource SurfaceSecondaryBrush}" CornerRadius="10" Padding="24">
+        <TextBlock Text="Slide 2 Content"/>
+    </Border>
+</carousel:ZidimiCarousel>]]></example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

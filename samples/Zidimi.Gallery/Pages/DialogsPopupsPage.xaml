@@ -1,0 +1,209 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.DialogsPopupsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:button="clr-namespace:Zidimi.UI.Wpf.Controls.Button;assembly=Zidimi.UI.Wpf"
+             xmlns:modal="clr-namespace:Zidimi.UI.Wpf.Controls.ModalDialog;assembly=Zidimi.UI.Wpf"
+             xmlns:card="clr-namespace:Zidimi.UI.Wpf.Controls.Card;assembly=Zidimi.UI.Wpf"
+             xmlns:menu="clr-namespace:Zidimi.UI.Wpf.Controls.Menu;assembly=Zidimi.UI.Wpf"
+             xmlns:radio="clr-namespace:Zidimi.UI.Wpf.Controls.RadioButton;assembly=Zidimi.UI.Wpf"
+             xmlns:slider="clr-namespace:Zidimi.UI.Wpf.Controls.Slider;assembly=Zidimi.UI.Wpf"
+             xmlns:browser="clr-namespace:Zidimi.UI.Wpf.Shell.Browsers;assembly=Zidimi.UI.Wpf"
+             xmlns:tray="clr-namespace:Zidimi.UI.Wpf.Controls.TrayPopup;assembly=Zidimi.UI.Wpf"
+             xmlns:notify="clr-namespace:Zidimi.UI.Wpf.Controls.NotifyIcon;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+            
+             xml:space="preserve">
+    <Grid>
+        <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+                <!-- Page Header -->
+                <TextBlock Text="Dialogs &amp; Popups"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Text="Non-blocking toasts, modal window overlays, message boxes, and contextual menus."
+                           FontSize="13"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,4,0,24"/>
+
+                <!-- Example 1: ZidimiToastPopup -->
+                <example:ControlExample Title="ZidimiToastPopup (Toast Notifications)"
+                                        Description="Floating non-activating notifications displaying any custom UserControl (Target). Supports Top/Bottom placement, animations, auto-close, and pause on hover.">
+                    <StackPanel>
+                        <!-- Toast Type Selection -->
+                        <TextBlock Text="Notification Preset Type:" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <radio:ZidimiRadioButton x:Name="TypeSuccessRadio" Content="Success" GroupName="ToastTypeGroup" IsChecked="True" Margin="0,0,20,8" Checked="OnToastTypeChanged"/>
+                            <radio:ZidimiRadioButton x:Name="TypeInfoRadio" Content="Info" GroupName="ToastTypeGroup" Margin="0,0,20,8" Checked="OnToastTypeChanged"/>
+                            <radio:ZidimiRadioButton x:Name="TypeWarningRadio" Content="Warning" GroupName="ToastTypeGroup" Margin="0,0,20,8" Checked="OnToastTypeChanged"/>
+                            <radio:ZidimiRadioButton x:Name="TypeDangerRadio" Content="Danger" GroupName="ToastTypeGroup" Margin="0,0,20,8" Checked="OnToastTypeChanged"/>
+                            <radio:ZidimiRadioButton x:Name="TypeSocialRadio" Content="Social" GroupName="ToastTypeGroup" Margin="0,0,20,8" Checked="OnToastTypeChanged"/>
+                        </WrapPanel>
+
+                        <!-- Placement Target Scope -->
+                        <TextBlock Text="Placement Target Scope:" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <radio:ZidimiRadioButton x:Name="TargetWindowRadio" Content="Relative to Window (In-App)" GroupName="ToastTargetGroup" IsChecked="True" Margin="0,0,24,8"/>
+                            <radio:ZidimiRadioButton x:Name="TargetScreenRadio" Content="Desktop Screen (Global WorkArea)" GroupName="ToastTargetGroup" Margin="0,0,24,8"/>
+                        </WrapPanel>
+
+                        <!-- Trigger Toast Position -->
+                        <TextBlock Text="Trigger Toast Position:" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <button:ZidimiButton Content="Top Left" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,10,10" Click="OnShowTopLeftToast"/>
+                            <button:ZidimiButton Content="Top Center" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,10,10" Click="OnShowTopCenterToast"/>
+                            <button:ZidimiButton Content="Top Right (Default)" Style="{DynamicResource ZidimiPrimaryButtonStyle}" Margin="0,0,10,10" Click="OnShowTopRightToast"/>
+                            <button:ZidimiButton Content="Bottom Left" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,10,10" Click="OnShowBottomLeftToast"/>
+                            <button:ZidimiButton Content="Bottom Center" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,10,10" Click="OnShowBottomCenterToast"/>
+                            <button:ZidimiButton Content="Bottom Right" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,10,10" Click="OnShowBottomRightToast"/>
+                        </WrapPanel>
+
+                        <!-- Auto-Close Duration -->
+                        <TextBlock Text="Auto-Close Duration:" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <slider:ZidimiSlider x:Name="ToastDurationSlider" Minimum="1" Maximum="10" Value="4" Width="200" Margin="0,0,12,0" ValueChanged="OnDurationSliderValueChanged"/>
+                            <TextBlock Text="{Binding Value, ElementName=ToastDurationSlider, StringFormat='{}{0:F0} seconds'}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Live Toast Preview -->
+                        <Border Background="{DynamicResource SurfaceSecondaryBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="20,16"
+                                Margin="0,4,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Interactive Toast Preview (GalleryToastCard):" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4"/>
+                                <TextBlock Text="Hover over the card to pause the auto-close timer. Click (X) or action buttons to dismiss."
+                                           FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,14"/>
+                                <example:GalleryToastCard x:Name="ToastPreviewCard" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <example:ControlExample.Code><![CDATA[// 1. Create and configure dedicated GalleryToastCard:
+var card = new GalleryToastCard();
+card.Configure(
+    type: GalleryToastType.Success,
+    title: "Action Completed",
+    message: "Changes were successfully saved and synchronized.",
+    category: "Zidimi Gallery",
+    duration: TimeSpan.FromSeconds(4)
+);
+
+// 2. Spawn non-blocking floating toast popup:
+var toast = ZidimiToastPopup.Show(
+    target: card,
+    position: ToastPosition.TopRight,
+    duration: TimeSpan.FromSeconds(4),
+    placementTarget: Window.GetWindow(this) // or null for global desktop screen
+);
+
+// 3. Connect interactive dismiss actions:
+card.CloseRequested += () => toast.Close();]]></example:ControlExample.Code>
+                </example:ControlExample>
+
+                <!-- Example 2: ModalDialog & MessageBox -->
+                <example:ControlExample Title="ModalDialog and MessageBox"
+                                        Description="ZidimiModalDialog displays an in-window backdrop modal with smooth physics. ZidimiMessageBox provides system alerts.">
+                    <WrapPanel Orientation="Horizontal">
+                        <button:ZidimiButton Content="Open Modal Dialog" Style="{DynamicResource ZidimiPrimaryButtonStyle}" Margin="0,0,14,0" Click="OnOpenModalDialogClick"/>
+                        <button:ZidimiButton Content="Open MessageBox" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,14,0" Click="OnOpenMessageBoxClick"/>
+                        <button:ZidimiButton Content="Open File &amp; Folder Browser" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Click="OnOpenFileBrowserClick"/>
+                    </WrapPanel>
+                    <example:ControlExample.Code><![CDATA[// In-window Modal Dialog:
+await MyModalDialog.ShowAsync();
+
+// In-window File/Folder Browser:
+await DemoFileBrowser.ShowAsync();
+
+// Themed Message Box:
+ZidimiMessageBox.Show(
+    owner: Window.GetWindow(this),
+    messageBoxText: "All settings have been successfully exported.",
+    caption: "Export Complete",
+    buttons: MessageBoxButton.OK,
+    icon: MessageBoxImage.Information);]]></example:ControlExample.Code>
+                </example:ControlExample>
+
+                <!-- Example 3: ContextMenu & Menu -->
+                <example:ControlExample Title="Menu and ContextMenu"
+                                        Description="Themed drop-down commands and right-click contextual menus with icons and shortcuts.">
+                    <StackPanel>
+                            <!-- Context Menu Target Card -->
+                            <card:ZidimiCard Padding="24" HorizontalAlignment="Left" MinWidth="340">
+                                <card:ZidimiCard.ContextMenu>
+                                    <menu:ZidimiContextMenu>
+                                        <menu:ZidimiMenuItem Header="Inspect Element"/>
+                                        <menu:ZidimiMenuItem Header="Copy Selection"/>
+                                        <menu:ZidimiMenuItem Header="Delete"/>
+                                        <Separator/>
+                                        <menu:ZidimiMenuItem Header="Export as JSON"/>
+                                    </menu:ZidimiContextMenu>
+                                </card:ZidimiCard.ContextMenu>
+                                <StackPanel>
+                                    <TextBlock Text="Right-click this card" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                    <TextBlock Text="Opens a themed context menu." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </card:ZidimiCard>
+                        </StackPanel>
+                    <example:ControlExample.Code><![CDATA[<card:ZidimiCard>
+    <card:ZidimiCard.ContextMenu>
+        <ContextMenu>
+            <MenuItem Header="Inspect Element"/>
+            <MenuItem Header="Copy Selection"/>
+            <Separator/>
+            <MenuItem Header="Export as JSON"/>
+        </ContextMenu>
+    </card:ZidimiCard.ContextMenu>
+</card:ZidimiCard>]]></example:ControlExample.Code>
+                </example:ControlExample>
+
+                <!-- Example 4: TrayPopup & NotifyIcon -->
+                <example:ControlExample Title="TrayPopup and System Tray NotifyIcon"
+                                        Description="ZidimiTrayPopup provides a floating system tray flyout with quick commands. ZidimiNotifyIcon integrates WPF applications into the Windows taskbar notification area.">
+                    <WrapPanel Orientation="Horizontal">
+                        <button:ZidimiButton Content="Show Tray Popup at Cursor"
+                                             Style="{DynamicResource ZidimiPrimaryButtonStyle}"
+                                             Margin="0,0,14,0"
+                                             Click="OnShowTrayPopupClick"/>
+                        <button:ZidimiButton x:Name="ToggleTrayBtn"
+                                             Content="Toggle Taskbar NotifyIcon"
+                                             Style="{DynamicResource ZidimiSecondaryButtonStyle}"
+                                             Click="OnToggleNotifyIconClick"/>
+                    </WrapPanel>
+                    <example:ControlExample.Code><![CDATA[// 1. Show floating tray popup at cursor:
+var popup = new ZidimiTrayPopup();
+popup.SetLabels("Open Gallery", "About", "Exit");
+popup.ShowAtCursor();
+
+// 2. Register Windows Taskbar NotifyIcon:
+var notifyIcon = new ZidimiNotifyIcon
+{
+    TooltipText = "Zidimi Gallery Background Service"
+};
+notifyIcon.Register();]]></example:ControlExample.Code>
+                </example:ControlExample>
+            </StackPanel>
+        </scroll:ZidimiScrollViewer>
+
+        <!-- In-Window Modal Dialog Component -->
+        <modal:ZidimiModalDialog x:Name="DemoModal"
+                                 Title="Confirm Action"
+                                 Message="Are you sure you want to apply changes to the production cluster? This operation is logged in the audit ledger."
+                                 ConfirmText="Proceed"
+                                 CancelText="Cancel"
+                                 IsLightDismissEnabled="True"/>
+
+        <!-- In-Window File & Folder Browser Modal Component -->
+        <browser:BrowseFileFolderModalDialog x:Name="DemoFileBrowser"
+                                             Title="Browse Files &amp; Folders"
+                                             Message="Select folders or files from the local filesystem."
+                                             ConfirmText="Select"
+                                             CancelText="Cancel"
+                                             IsLightDismissEnabled="True"/>
+    </Grid>
+</UserControl>
+

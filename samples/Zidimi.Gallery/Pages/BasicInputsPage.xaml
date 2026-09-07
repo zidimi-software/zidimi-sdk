@@ -1,0 +1,135 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.BasicInputsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:check="clr-namespace:Zidimi.UI.Wpf.Controls.CheckBox;assembly=Zidimi.UI.Wpf"
+             xmlns:radio="clr-namespace:Zidimi.UI.Wpf.Controls.RadioButton;assembly=Zidimi.UI.Wpf"
+             xmlns:toggle="clr-namespace:Zidimi.UI.Wpf.Controls.ToggleSwitch;assembly=Zidimi.UI.Wpf"
+             xmlns:slider="clr-namespace:Zidimi.UI.Wpf.Controls.Slider;assembly=Zidimi.UI.Wpf"
+             xmlns:rating="clr-namespace:Zidimi.UI.Wpf.Controls.Rating;assembly=Zidimi.UI.Wpf"
+             xmlns:combo="clr-namespace:Zidimi.UI.Wpf.Controls.ComboBox;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Basic Inputs"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Foundational input controls for binary choices, ratings, discrete selections, and continuous values."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: CheckBox -->
+            <example:ControlExample Title="CheckBox"
+                                    Description="ZidimiCheckBox supports Checked, Unchecked, and Three-State Indeterminate values.">
+                <StackPanel Orientation="Horizontal">
+                        <check:ZidimiCheckBox Content="Unchecked option" IsChecked="False" Margin="0,0,24,0"/>
+                        <check:ZidimiCheckBox Content="Checked option" IsChecked="True" Margin="0,0,24,0"/>
+                        <check:ZidimiCheckBox Content="Three-State" IsThreeState="True" IsChecked="{x:Null}" Margin="0,0,24,0"/>
+                        <check:ZidimiCheckBox Content="Disabled" IsEnabled="False" IsChecked="True"/>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<check:ZidimiCheckBox Content="Unchecked option" IsChecked="False"/>
+<check:ZidimiCheckBox Content="Checked option" IsChecked="True"/>
+<check:ZidimiCheckBox Content="Three-State" IsThreeState="True" IsChecked="{x:Null}"/>
+<check:ZidimiCheckBox Content="Disabled" IsEnabled="False" IsChecked="True"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: RadioButton -->
+            <example:ControlExample Title="RadioButton"
+                                    Description="Allows selecting one mutually exclusive option from a group.">
+                <StackPanel Orientation="Horizontal">
+                        <radio:ZidimiRadioButton Content="Fast shipping (1-2 days)" GroupName="ShippingGroup" IsChecked="True" Margin="0,0,24,0"/>
+                        <radio:ZidimiRadioButton Content="Standard shipping (3-5 days)" GroupName="ShippingGroup" Margin="0,0,24,0"/>
+                        <radio:ZidimiRadioButton Content="Economy shipping (7 days)" GroupName="ShippingGroup"/>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<radio:ZidimiRadioButton Content="Fast shipping" GroupName="ShippingGroup" IsChecked="True"/>
+<radio:ZidimiRadioButton Content="Standard shipping" GroupName="ShippingGroup"/>
+<radio:ZidimiRadioButton Content="Economy shipping" GroupName="ShippingGroup"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: ToggleSwitch -->
+            <example:ControlExample Title="ToggleSwitch"
+                                    Description="A modern physical switch for activating or deactivating standalone features.">
+                <StackPanel Orientation="Horizontal">
+                        <toggle:ZidimiToggleSwitch Content="Auto Updates" IsChecked="True" Margin="0,0,36,0"/>
+                        <toggle:ZidimiToggleSwitch Content="Developer Mode" IsChecked="False" Margin="0,0,36,0"/>
+                        <toggle:ZidimiToggleSwitch Content="Disabled Switch" IsChecked="True" IsEnabled="False"/>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<toggle:ZidimiToggleSwitch Content="Auto Updates" IsChecked="True"/>
+<toggle:ZidimiToggleSwitch Content="Developer Mode" IsChecked="False"/>
+<toggle:ZidimiToggleSwitch Content="Disabled Switch" IsChecked="True" IsEnabled="False"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 4: Slider & Rating -->
+            <example:ControlExample Title="Slider and Rating"
+                                    Description="Continuous range adjustment and intuitive 5-star scoring.">
+                <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="32"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Volume Level" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <slider:ZidimiSlider x:Name="DemoSlider" Minimum="0" Maximum="100" Value="65" SmallChange="5" LargeChange="10"/>
+                            <TextBlock Text="{Binding Value, ElementName=DemoSlider, StringFormat='{}Value: {0:F0}%'}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="Customer Rating" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <rating:ZidimiRating Value="4" MaxStars="5"/>
+                        </StackPanel>
+                    </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- Slider with live value display -->
+<slider:ZidimiSlider Minimum="0" Maximum="100" Value="65"/>
+
+<!-- Star Rating -->
+<rating:ZidimiRating Value="4" MaxStars="5"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 5: ComboBox -->
+            <example:ControlExample Title="ComboBox"
+                                    Description="ZidimiComboBox provides a dropdown selection with smooth hover highlighting and selected checkmark indicator.">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Width="220" Margin="0,0,24,0">
+                        <TextBlock Text="Cloud Region" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <combo:ZidimiComboBox SelectedIndex="0">
+                            <combo:ZidimiComboBoxItem Content="Southeast Asia (Singapore)"/>
+                            <combo:ZidimiComboBoxItem Content="East Asia (Tokyo)"/>
+                            <combo:ZidimiComboBoxItem Content="US East (N. Virginia)"/>
+                            <combo:ZidimiComboBoxItem Content="Europe West (Frankfurt)"/>
+                        </combo:ZidimiComboBox>
+                    </StackPanel>
+
+                    <StackPanel Width="220" Margin="0,0,24,0">
+                        <TextBlock Text="Instance Tier" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <combo:ZidimiComboBox SelectedIndex="1">
+                            <combo:ZidimiComboBoxItem Content="Basic - 2 vCPU, 4GB RAM"/>
+                            <combo:ZidimiComboBoxItem Content="Standard - 4 vCPU, 16GB RAM"/>
+                            <combo:ZidimiComboBoxItem Content="Performance - 8 vCPU, 32GB RAM"/>
+                        </combo:ZidimiComboBox>
+                    </StackPanel>
+
+                    <StackPanel Width="200">
+                        <TextBlock Text="Disabled ComboBox" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <combo:ZidimiComboBox SelectedIndex="0" IsEnabled="False">
+                            <combo:ZidimiComboBoxItem Content="Locked Selection"/>
+                        </combo:ZidimiComboBox>
+                    </StackPanel>
+                </StackPanel>
+                <example:ControlExample.Code><![CDATA[<combo:ZidimiComboBox SelectedIndex="0">
+    <combo:ZidimiComboBoxItem Content="Southeast Asia (Singapore)"/>
+    <combo:ZidimiComboBoxItem Content="East Asia (Tokyo)"/>
+    <combo:ZidimiComboBoxItem Content="US East (N. Virginia)"/>
+</combo:ZidimiComboBox>]]></example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

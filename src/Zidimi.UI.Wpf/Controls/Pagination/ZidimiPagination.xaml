@@ -1,0 +1,81 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Zidimi.UI.Wpf.Controls.Pagination"
+                    xmlns:btn="clr-namespace:Zidimi.UI.Wpf.Controls.Button">
+
+    <Style TargetType="{x:Type controls:ZidimiPagination}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:ZidimiPagination}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- First Page -->
+                        <btn:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}"
+                                          Tag="FIRST"
+                                          Width="28" Height="28"
+                                          Padding="0"
+                                          Margin="0,0,4,0"
+                                          ToolTip="{DynamicResource Lng.Pagination.FirstPage}">
+                            <Path Data="{DynamicResource Icon.Nav.ChevronLeft}"
+                                  Fill="{DynamicResource TextSecondaryBrush}"
+                                  Width="10" Height="10"
+                                  Stretch="Uniform"/>
+                        </btn:ZidimiButton>
+
+                        <!-- Previous -->
+                        <btn:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}"
+                                          Tag="PREV"
+                                          Width="28" Height="28"
+                                          Padding="0"
+                                          Margin="0,0,8,0"
+                                          ToolTip="{DynamicResource Lng.Pagination.PreviousPage}">
+                            <Path Data="{DynamicResource Icon.Nav.ArrowLeft}"
+                                  Fill="{DynamicResource TextSecondaryBrush}"
+                                  Width="10" Height="10"
+                                  Stretch="Uniform"/>
+                        </btn:ZidimiButton>
+
+                        <!-- Page Summary Pill -->
+                        <Border Background="{DynamicResource SurfaceSecondaryBrush}"
+                                CornerRadius="4"
+                                Padding="10,4"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="{TemplateBinding PageSummary}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </Border>
+
+                        <!-- Next -->
+                        <btn:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}"
+                                          Tag="NEXT"
+                                          Width="28" Height="28"
+                                          Padding="0"
+                                          Margin="0,0,4,0"
+                                          ToolTip="{DynamicResource Lng.Pagination.NextPage}">
+                            <Path Data="{DynamicResource Icon.Nav.ArrowRight}"
+                                  Fill="{DynamicResource TextSecondaryBrush}"
+                                  Width="10" Height="10"
+                                  Stretch="Uniform"/>
+                        </btn:ZidimiButton>
+
+                        <!-- Last Page -->
+                        <btn:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}"
+                                          Tag="LAST"
+                                          Width="28" Height="28"
+                                          Padding="0"
+                                          ToolTip="{DynamicResource Lng.Pagination.LastPage}">
+                            <Path Data="{DynamicResource Icon.Nav.ChevronRight}"
+                                  Fill="{DynamicResource TextSecondaryBrush}"
+                                  Width="10" Height="10"
+                                  Stretch="Uniform"/>
+                        </btn:ZidimiButton>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

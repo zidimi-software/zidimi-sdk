@@ -1,0 +1,128 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.TextInputsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:text="clr-namespace:Zidimi.UI.Wpf.Controls.TextBox;assembly=Zidimi.UI.Wpf"
+             xmlns:pwd="clr-namespace:Zidimi.UI.Wpf.Controls.PasswordBox;assembly=Zidimi.UI.Wpf"
+             xmlns:num="clr-namespace:Zidimi.UI.Wpf.Controls.NumberBox;assembly=Zidimi.UI.Wpf"
+             xmlns:otp="clr-namespace:Zidimi.UI.Wpf.Controls.OtpBox;assembly=Zidimi.UI.Wpf"
+             xmlns:search="clr-namespace:Zidimi.UI.Wpf.Controls.SearchBox;assembly=Zidimi.UI.Wpf"
+             xmlns:code="clr-namespace:Zidimi.UI.Wpf.Controls.CodeBlock;assembly=Zidimi.UI.Wpf"
+             xmlns:rich="clr-namespace:Zidimi.UI.Wpf.Controls.RichTextBox;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Text &amp; Editors"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Input controls tailored for plain text, passwords, numeric stepping, OTP codes, and code highlighting."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: TextBox & SearchBox -->
+            <example:ControlExample Title="TextBox and SearchBox"
+                                    Description="ZidimiTextBox supports placeholders, clean focus visuals, and clear buttons. ZidimiSearchBox includes instant search mechanics.">
+                <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="User Name" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <text:ZidimiTextBox Placeholder="Enter your full name..."/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Search Query" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <search:ZidimiSearchBox Placeholder="Search records, files or settings..."/>
+                        </StackPanel>
+                    </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- Standard TextBox with Placeholder -->
+<text:ZidimiTextBox Placeholder="Enter your full name..."/>
+
+<!-- SearchBox with built-in search icon and clear button -->
+<search:ZidimiSearchBox Placeholder="Search records, files or settings..."/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: PasswordBox & NumberBox -->
+            <example:ControlExample Title="PasswordBox and NumberBox"
+                                    Description="ZidimiPasswordBox includes a password reveal button. ZidimiNumberBox provides precision numeric stepping with up/down arrows.">
+                <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Password" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <pwd:ZidimiPasswordBox Password="Secr3tPassword!"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Item Quantity" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6"/>
+                            <num:ZidimiNumberBox Value="1" Minimum="1" Maximum="100" Step="1"/>
+                        </StackPanel>
+                    </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- PasswordBox with reveal toggle -->
+<pwd:ZidimiPasswordBox Password="Secr3tPassword!"/>
+
+<!-- NumberBox with spin buttons and constraints -->
+<num:ZidimiNumberBox Value="1" Minimum="1" Maximum="100" Step="1"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: OtpBox -->
+            <example:ControlExample Title="OtpBox"
+                                    Description="Specialized verification code control with auto-advancing input segments and paste support.">
+                <StackPanel HorizontalAlignment="Left">
+                        <TextBlock Text="Two-Factor Authentication Code (6 Digits)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                        <otp:ZidimiOtpBox Length="6"/>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<otp:ZidimiOtpBox Length="6"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 4: CodeBlock -->
+            <example:ControlExample Title="CodeBlock with Syntax Highlighting"
+                                    Description="Modern syntax highlighting editor with line numbers, language tag badge, and one-click clipboard copy.">
+                <code:ZidimiCodeBlock Code="public record User(string Name, string Email);&#x0a;var user = new User(&quot;Alex&quot;, &quot;alex@zidimi.io&quot;);&#x0a;Console.WriteLine($&quot;Hello, {user.Name}!&quot;);"
+                                          CodeLanguage="csharp"
+                                          Title="C# Snippet"
+                                          ShowHeader="True"
+                                          ShowLineNumbers="True"
+                                          ShowCopyButton="True"/>
+                <example:ControlExample.Code><![CDATA[<code:ZidimiCodeBlock Code="public record User(string Name, string Email);"
+                      CodeLanguage="csharp"
+                      Title="C# Snippet"
+                      ShowHeader="True"
+                      ShowLineNumbers="True"
+                      ShowCopyButton="True"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 5: RichTextBox -->
+            <example:ControlExample Title="RichTextBox with Formatting Toolbar"
+                                    Description="ZidimiRichTextBox provides rich text editing with built-in bold, italic, underline, list tools, live word/character counters, and clear button.">
+                <rich:ZidimiRichTextBox Header="Project Description &amp; Release Notes"
+                                        Placeholder="Write formatted project notes here..."
+                                        HelperText="Formatting keyboard shortcuts: Ctrl+B (Bold), Ctrl+I (Italic), Ctrl+U (Underline)"
+                                        ShowToolbar="True"
+                                        ShowCharacterCount="True"
+                                        ShowClearButton="True"
+                                        Height="190"/>
+                <example:ControlExample.Code><![CDATA[<rich:ZidimiRichTextBox Header="Project Description"
+                        Placeholder="Write formatted notes..."
+                        HelperText="Ctrl+B (Bold), Ctrl+I (Italic)"
+                        ShowToolbar="True"
+                        ShowCharacterCount="True"
+                        ShowClearButton="True"
+                        Height="190"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

@@ -1,0 +1,142 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.LayoutNavigationPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:tab="clr-namespace:Zidimi.UI.Wpf.Controls.TabControl;assembly=Zidimi.UI.Wpf"
+             xmlns:crumb="clr-namespace:Zidimi.UI.Wpf.Controls.Breadcrumb;assembly=Zidimi.UI.Wpf"
+             xmlns:card="clr-namespace:Zidimi.UI.Wpf.Controls.Card;assembly=Zidimi.UI.Wpf"
+             xmlns:acard="clr-namespace:Zidimi.UI.Wpf.Controls.ActionCard;assembly=Zidimi.UI.Wpf"
+             xmlns:stat="clr-namespace:Zidimi.UI.Wpf.Controls.StatCard;assembly=Zidimi.UI.Wpf"
+             xmlns:exp="clr-namespace:Zidimi.UI.Wpf.Controls.Expander;assembly=Zidimi.UI.Wpf"
+             xmlns:div="clr-namespace:Zidimi.UI.Wpf.Controls.Divider;assembly=Zidimi.UI.Wpf"
+             xmlns:glass="clr-namespace:Zidimi.UI.Wpf.Controls.GlassPanel;assembly=Zidimi.UI.Wpf"
+             xmlns:button="clr-namespace:Zidimi.UI.Wpf.Controls.Button;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Navigation &amp; Layout"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Structural and layout elements: Tabs, Breadcrumbs, Content Cards, Glass Panels, and Expanders."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: TabControl & Breadcrumb -->
+            <example:ControlExample Title="TabControl and Breadcrumb"
+                                    Description="ZidimiTabControl presents pages with smooth active underline indicator. ZidimiBreadcrumb shows hierarchical trail.">
+                <StackPanel>
+                        <!-- Breadcrumb -->
+                        <crumb:ZidimiBreadcrumb Path="Workspace/Projects/Zidimi SDK" Margin="0,0,0,20"/>
+
+                        <!-- TabControl -->
+                        <tab:ZidimiTabControl Height="140">
+                            <tab:ZidimiTabItem Header="Account Settings">
+                                <TextBlock Text="Manage credentials, two-factor authentication, and active sessions." Foreground="{DynamicResource TextSecondaryBrush}" Margin="16"/>
+                            </tab:ZidimiTabItem>
+                            <tab:ZidimiTabItem Header="Security Policies">
+                                <TextBlock Text="Role-based access controls and encrypted storage tokens." Foreground="{DynamicResource TextSecondaryBrush}" Margin="16"/>
+                            </tab:ZidimiTabItem>
+                            <tab:ZidimiTabItem Header="Audit Logs">
+                                <TextBlock Text="Immutable system operation event records." Foreground="{DynamicResource TextSecondaryBrush}" Margin="16"/>
+                            </tab:ZidimiTabItem>
+                        </tab:ZidimiTabControl>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Breadcrumb Trail -->
+<crumb:ZidimiBreadcrumb Path="Workspace/Projects/Zidimi SDK"/>
+
+<!-- Modern TabControl -->
+<tab:ZidimiTabControl>
+    <tab:ZidimiTabItem Header="Account Settings">
+        <TextBlock Text="Account details..."/>
+    </tab:ZidimiTabItem>
+</tab:ZidimiTabControl>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: Cards & StatCard -->
+            <example:ControlExample Title="Card, ActionCard, and StatCard"
+                                    Description="ZidimiCard provides container elevation. ZidimiActionCard adds interactive hover motion. ZidimiStatCard presents KPI metrics.">
+                <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Standard Card -->
+                        <card:ZidimiCard Grid.Column="0" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="Standard Card" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Clean surface border styling." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </card:ZidimiCard>
+
+                        <!-- Action Card -->
+                        <acard:ZidimiActionCard Grid.Column="2" Padding="16">
+                            <StackPanel>
+                                <TextBlock Text="Interactive ActionCard" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Hover for elevation effect." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </acard:ZidimiActionCard>
+
+                        <!-- StatCard -->
+                        <stat:ZidimiStatCard Grid.Column="4"
+                                             Title="Active Clusters"
+                                             Value="99.98%"
+                                             Subtitle="High availability SLA"
+                                             IconData="{DynamicResource Icon.Navigation.Performance}"/>
+                    </Grid>
+                <example:ControlExample.Code><![CDATA[<card:ZidimiCard Padding="16">
+    <TextBlock Text="Standard Card"/>
+</card:ZidimiCard>
+
+<acard:ZidimiActionCard Padding="16">
+    <TextBlock Text="Interactive ActionCard"/>
+</acard:ZidimiActionCard>
+
+<stat:ZidimiStatCard Title="Active Clusters" Value="99.98%" IconData="{StaticResource Icon.Navigation.Performance}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: Expander, Divider & GlassPanel -->
+            <example:ControlExample Title="Expander, Divider, and GlassPanel"
+                                    Description="ZidimiExpander smoothly toggles details. ZidimiDivider separates sections. ZidimiGlassPanel applies frosted acrylic effects.">
+                <StackPanel>
+                        <exp:ZidimiExpander Header="Advanced Configuration Options" IsExpanded="True" Margin="0,0,0,16">
+                            <StackPanel Margin="16">
+                                <TextBlock Text="Network socket timeout: 3000ms" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                <TextBlock Text="Retry policy: Exponential backoff (max 5 attempts)" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </exp:ZidimiExpander>
+
+                        <div:ZidimiDivider Text="Section Divider" Margin="0,0,0,16"/>
+
+                        <!-- GlassPanel -->
+                        <glass:ZidimiGlassPanel Padding="20" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="Frosted GlassPanel" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                <TextBlock Text="Translucent background with noise blur filter." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </glass:ZidimiGlassPanel>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Expander -->
+<exp:ZidimiExpander Header="Advanced Options">
+    <TextBlock Text="Content details..."/>
+</exp:ZidimiExpander>
+
+<!-- Divider with Text -->
+<div:ZidimiDivider Text="Section Divider"/>
+
+<!-- GlassPanel Acrylic -->
+<glass:ZidimiGlassPanel Padding="20" CornerRadius="8">
+    <TextBlock Text="Frosted GlassPanel"/>
+</glass:ZidimiGlassPanel>]]></example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

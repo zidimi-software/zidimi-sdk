@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Zidimi.Gallery/Zidimi.Gallery.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Zidimi.Core/Zidimi.Core.csproj" />
+    <Project Path="src/Zidimi.Windows/Zidimi.Windows.csproj" />
+    <Project Path="src/Zidimi.UI.Wpf/Zidimi.UI.Wpf.csproj" />
+    <Project Path="src/Zidimi.HtmlRender/Zidimi.HtmlRender.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Zidimi.Core.Tests/Zidimi.Core.Tests.csproj" />
+    <Project Path="tests/Zidimi.Windows.Tests/Zidimi.Windows.Tests.csproj" />
+    <Project Path="tests/Zidimi.UI.Wpf.Tests/Zidimi.UI.Wpf.Tests.csproj" />
+    <Project Path="tests/Zidimi.Gallery.Tests/Zidimi.Gallery.Tests.csproj" />
+    <Project Path="tests/Zidimi.HtmlRender.Tests/Zidimi.HtmlRender.Tests.csproj" />
+  </Folder>
+</Solution>

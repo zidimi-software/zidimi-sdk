@@ -1,0 +1,30 @@
+[Meta]
+Code=vi-VN
+Name=Vietnamese
+NativeName=Tiếng Việt
+Version=1
+
+[App]
+Title=Zidimi UI Component Gallery
+Subtitle=Bộ công cụ SDK & Thư viện Giao diện dùng chung
+
+[Common]
+Dashboard=Bảng điều khiển
+Controls=Điều khiển & Giao diện
+Applications=Phần mềm đã cài
+Drives=Ổ đĩa & Bộ nhớ
+IconsTokens=Biểu tượng & Bảng màu
+Optimize=Tối ưu bộ nhớ
+Refresh=Làm mới
+ToggleTheme=Đổi giao diện
+Search=Tìm kiếm...
+Yes=Có
+No=Không
+Ok=Đồng ý
+Cancel=Hủy
+
+[Window]
+Minimize=Thu nhỏ
+Maximize=Phóng to
+Restore=Khôi phục
+Close=Đóng

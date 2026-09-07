@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer"
+                    xmlns:scrollbar="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollBar">
+
+    <Style TargetType="{x:Type controls:ZidimiScrollViewer}">
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:ZidimiScrollViewer}">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+                                                Grid.Row="0"
+                                                Grid.Column="0"
+                                                Margin="{TemplateBinding Padding}"
+                                                CanContentScroll="{TemplateBinding CanContentScroll}"
+                                                Content="{TemplateBinding Content}"
+                                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+
+                        <!-- Custom vertical ZidimiScrollBar -->
+                        <scrollbar:ZidimiScrollBar x:Name="PART_VerticalScrollBar"
+                                                  Grid.Row="0"
+                                                  Grid.Column="1"
+                                                  Orientation="Vertical"
+                                                  Maximum="{TemplateBinding ScrollableHeight}"
+                                                  ViewportSize="{TemplateBinding ViewportHeight}"
+                                                  Value="{Binding VerticalOffset,
+                                                                  RelativeSource={RelativeSource TemplatedParent},
+                                                                  Mode=OneWay}"
+                                                  Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" />
+
+                        <!-- Custom horizontal ZidimiScrollBar -->
+                        <scrollbar:ZidimiScrollBar x:Name="PART_HorizontalScrollBar"
+                                                  Grid.Row="1"
+                                                  Grid.Column="0"
+                                                  Orientation="Horizontal"
+                                                  Maximum="{TemplateBinding ScrollableWidth}"
+                                                  ViewportSize="{TemplateBinding ViewportWidth}"
+                                                  Value="{Binding HorizontalOffset,
+                                                                  RelativeSource={RelativeSource TemplatedParent},
+                                                                  Mode=OneWay}"
+                                                  Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" />
+
+                        <!-- Corner block between scrollbars -->
+                        <Border Grid.Row="1" Grid.Column="1"
+                                Background="{TemplateBinding Background}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

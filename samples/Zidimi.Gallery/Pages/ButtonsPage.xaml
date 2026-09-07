@@ -1,0 +1,205 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.ButtonsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:button="clr-namespace:Zidimi.UI.Wpf.Controls.Button;assembly=Zidimi.UI.Wpf"
+             xmlns:progbtn="clr-namespace:Zidimi.UI.Wpf.Controls.ProgressButton;assembly=Zidimi.UI.Wpf"
+             xmlns:link="clr-namespace:Zidimi.UI.Wpf.Controls.HyperlinkButton;assembly=Zidimi.UI.Wpf"
+             xmlns:seg="clr-namespace:Zidimi.UI.Wpf.Controls.SegmentedControl;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:menu="clr-namespace:Zidimi.UI.Wpf.Controls.Menu;assembly=Zidimi.UI.Wpf"
+             xmlns:devider="clr-namespace:Zidimi.UI.Wpf.Controls.Divider;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Buttons &amp; Actions"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Interactive controls that trigger immediate actions, options, or navigation."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: Button Styles & Variants -->
+            <example:ControlExample Title="Standard Button Variants"
+                                    Description="ZidimiButton provides cohesive styles: Primary, Secondary, Subtle, Danger, and Accent.">
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <button:ZidimiButton Content="Primary" Style="{DynamicResource ZidimiPrimaryButtonStyle}" Margin="0,0,12,12"/>
+                        <button:ZidimiButton Content="Secondary" Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,12,12"/>
+                        <button:ZidimiButton Content="Subtle" Style="{DynamicResource ZidimiSubtleButtonStyle}" Margin="0,0,12,12"/>
+                        <button:ZidimiButton Content="Danger" Style="{DynamicResource ZidimiDangerButtonStyle}" Margin="0,0,12,12"/>
+                        <button:ZidimiButton Content="Disabled" IsEnabled="False" Margin="0,0,12,12"/>
+                    </WrapPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Primary Action -->
+<button:ZidimiButton Content="Primary" Style="{DynamicResource ZidimiPrimaryButtonStyle}"/>
+
+<!-- Secondary / Outline -->
+<button:ZidimiButton Content="Secondary" Style="{DynamicResource ZidimiSecondaryButtonStyle}"/>
+
+<!-- Subtle Ghost -->
+<button:ZidimiButton Content="Subtle" Style="{DynamicResource ZidimiSubtleButtonStyle}"/>
+
+<!-- Danger / Destructive -->
+<button:ZidimiButton Content="Danger" Style="{DynamicResource ZidimiDangerButtonStyle}"/>
+
+<!-- Disabled State -->
+<button:ZidimiButton Content="Disabled" IsEnabled="False"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: Buttons with Icons -->
+            <example:ControlExample Title="Buttons with Vector Icons"
+                                    Description="Combine vector geometries with button content for clear visual cues.">
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <button:ZidimiButton Style="{DynamicResource ZidimiPrimaryButtonStyle}" Margin="0,0,12,12">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{DynamicResource Icon.Action.Launch}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Launch Action" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </button:ZidimiButton>
+
+                        <button:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}" Margin="0,0,12,12">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{DynamicResource Icon.Action.Download}" Fill="{DynamicResource TextPrimaryBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Download" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </button:ZidimiButton>
+
+                        <button:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}" Padding="8" Margin="0,0,12,12">
+                            <Path Data="{DynamicResource Icon.Action.Settings}" Fill="{DynamicResource TextPrimaryBrush}" Width="16" Height="16" Stretch="Uniform"/>
+                        </button:ZidimiButton>
+                    </WrapPanel>
+                <example:ControlExample.Code><![CDATA[<button:ZidimiButton Style="{DynamicResource ZidimiPrimaryButtonStyle}">
+    <StackPanel Orientation="Horizontal">
+        <Path Data="{StaticResource Icon.Action.Launch}" Fill="White" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0"/>
+        <TextBlock Text="Launch Action"/>
+    </StackPanel>
+</button:ZidimiButton>
+
+<button:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}">
+    <StackPanel Orientation="Horizontal">
+        <Path Data="{StaticResource Icon.Action.Download}" Fill="{DynamicResource TextPrimaryBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0"/>
+        <TextBlock Text="Download"/>
+    </StackPanel>
+</button:ZidimiButton>
+
+<!-- Icon Only -->
+<button:ZidimiButton Style="{DynamicResource ZidimiSecondaryButtonStyle}" Padding="8">
+    <Path Data="{StaticResource Icon.Action.Settings}" Fill="{DynamicResource TextPrimaryBrush}" Width="16" Height="16" Stretch="Uniform"/>
+</button:ZidimiButton>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: SplitButton & ProgressButton -->
+            <example:ControlExample Title="SplitButton and ProgressButton"
+                                    Description="SplitButton allows primary command with a dropdown flyout; ProgressButton displays loading state with spinner.">
+                <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <button:ZidimiSplitButton Content="Save Document"
+                                                  Margin="0,0,16,12">
+                            <button:ZidimiSplitButton.Menu>
+                            <menu:ZidimiContextMenu>
+                                <menu:ZidimiMenuItem Header="Save As..."/>
+                                <menu:ZidimiMenuItem Header="Export PDF"/>
+                                <menu:ZidimiMenuSeparator Style="{DynamicResource ZidimiMenuSeparatorStyle1}"/>
+                                <Separator/>
+                                <menu:ZidimiMenuItem Header="Save Template"/>
+                            </menu:ZidimiContextMenu>
+                            </button:ZidimiSplitButton.Menu>
+                        </button:ZidimiSplitButton>
+
+                        <progbtn:ZidimiProgressButton x:Name="DemoProgressBtn"
+                                                      Content="Click to Process"
+                                                      Margin="0,0,16,12"
+                                                      Click="OnProgressButtonClick"/>
+
+                        <link:ZidimiHyperlinkButton Content="Learn more about Zidimi SDK"
+                                                    ShowExternalGlyph="True"
+                                                    Margin="0,0,16,12"/>
+                    </WrapPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Split Button with Dropdown -->
+<split:ZidimiSplitButton Content="Save Document">
+    <split:ZidimiSplitButton.Menu>
+        <ContextMenu>
+            <MenuItem Header="Save As..."/>
+            <MenuItem Header="Export PDF"/>
+            <Separator/>
+            <MenuItem Header="Save Template"/>
+        </ContextMenu>
+    </split:ZidimiSplitButton.Menu>
+</split:ZidimiSplitButton>
+
+<!-- Progress Button with built-in loader -->
+<progbtn:ZidimiProgressButton Content="Click to Process" IsLoading="{Binding IsBusy}"/>
+
+<!-- Hyperlink Button -->
+<link:ZidimiHyperlinkButton Content="Learn more about Zidimi SDK"
+                            NavigateUri="https://github.com"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 4: SegmentedControl -->
+            <example:ControlExample Title="SegmentedControl"
+                                    Description="Allows switching between mutually exclusive options in a compact horizontal bar.">
+                <StackPanel>
+                        <seg:ZidimiSegmentedControl SelectedIndex="0" HorizontalAlignment="Left">
+                            <seg:ZidimiSegmentedItem Content="Day"/>
+                            <seg:ZidimiSegmentedItem Content="Week"/>
+                            <seg:ZidimiSegmentedItem Content="Month"/>
+                            <seg:ZidimiSegmentedItem Content="Year"/>
+                        </seg:ZidimiSegmentedControl>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<seg:ZidimiSegmentedControl SelectedIndex="0">
+    <seg:ZidimiSegmentedItem Content="Day"/>
+    <seg:ZidimiSegmentedItem Content="Week"/>
+    <seg:ZidimiSegmentedItem Content="Month"/>
+    <seg:ZidimiSegmentedItem Content="Year"/>
+</seg:ZidimiSegmentedControl>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 5: Menu Bar -->
+            <example:ControlExample Title="Application Menu Bar"
+                                    Description="ZidimiMenu renders horizontal application command bars with nested menus, icons, separators, and keyboard shortcuts.">
+                <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="6">
+                    <menu:ZidimiMenu>
+                        <menu:ZidimiMenuItem Header="File">
+                            <menu:ZidimiMenuItem Header="New Project" InputGestureText="Ctrl+N"/>
+                            <menu:ZidimiMenuItem Header="Open File..." InputGestureText="Ctrl+O"/>
+                            <menu:ZidimiMenuSeparator/>
+                            <menu:ZidimiMenuItem Header="Save All" InputGestureText="Ctrl+Shift+S"/>
+                            <menu:ZidimiMenuSeparator/>
+                            <menu:ZidimiMenuItem Header="Exit" InputGestureText="Alt+F4"/>
+                        </menu:ZidimiMenuItem>
+                        <menu:ZidimiMenuItem Header="Edit">
+                            <menu:ZidimiMenuItem Header="Undo" InputGestureText="Ctrl+Z"/>
+                            <menu:ZidimiMenuItem Header="Redo" InputGestureText="Ctrl+Y"/>
+                            <menu:ZidimiMenuSeparator/>
+                            <menu:ZidimiMenuItem Header="Cut" InputGestureText="Ctrl+X"/>
+                            <menu:ZidimiMenuItem Header="Copy" InputGestureText="Ctrl+C"/>
+                            <menu:ZidimiMenuItem Header="Paste" InputGestureText="Ctrl+V"/>
+                        </menu:ZidimiMenuItem>
+                        <menu:ZidimiMenuItem Header="View">
+                            <menu:ZidimiMenuItem Header="Command Palette" InputGestureText="Ctrl+Shift+P"/>
+                            <menu:ZidimiMenuItem Header="Toggle Fullscreen" InputGestureText="F11"/>
+                        </menu:ZidimiMenuItem>
+                        <menu:ZidimiMenuItem Header="Help">
+                            <menu:ZidimiMenuItem Header="Documentation"/>
+                            <menu:ZidimiMenuItem Header="About Zidimi SDK"/>
+                        </menu:ZidimiMenuItem>
+                    </menu:ZidimiMenu>
+                </Border>
+                <example:ControlExample.Code><![CDATA[<menu:ZidimiMenu>
+    <menu:ZidimiMenuItem Header="File">
+        <menu:ZidimiMenuItem Header="New Project" InputGestureText="Ctrl+N"/>
+        <menu:ZidimiMenuItem Header="Open File..." InputGestureText="Ctrl+O"/>
+        <menu:ZidimiMenuSeparator/>
+        <menu:ZidimiMenuItem Header="Exit"/>
+    </menu:ZidimiMenuItem>
+    <menu:ZidimiMenuItem Header="Edit">
+        <menu:ZidimiMenuItem Header="Undo" InputGestureText="Ctrl+Z"/>
+        <menu:ZidimiMenuItem Header="Redo" InputGestureText="Ctrl+Y"/>
+    </menu:ZidimiMenuItem>
+</menu:ZidimiMenu>]]></example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

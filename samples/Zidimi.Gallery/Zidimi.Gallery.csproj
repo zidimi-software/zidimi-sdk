@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Zidimi.Gallery</RootNamespace>
+    <AssemblyName>Zidimi.Gallery</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <Product>Zidimi UI Component Gallery</Product>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Zidimi.Core\Zidimi.Core.csproj" />
+    <ProjectReference Include="..\..\src\Zidimi.Windows\Zidimi.Windows.csproj" />
+    <ProjectReference Include="..\..\src\Zidimi.UI.Wpf\Zidimi.UI.Wpf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\Sample.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zidimi.Gallery.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Languages\*.lng">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

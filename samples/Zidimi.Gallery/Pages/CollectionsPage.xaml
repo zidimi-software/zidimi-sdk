@@ -1,0 +1,176 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.CollectionsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:grid="clr-namespace:Zidimi.UI.Wpf.Controls.DataGrid;assembly=Zidimi.UI.Wpf"
+             xmlns:list="clr-namespace:Zidimi.UI.Wpf.Controls.ListView;assembly=Zidimi.UI.Wpf"
+             xmlns:tree="clr-namespace:Zidimi.UI.Wpf.Controls.TreeView;assembly=Zidimi.UI.Wpf"
+             xmlns:page="clr-namespace:Zidimi.UI.Wpf.Controls.Pagination;assembly=Zidimi.UI.Wpf"
+             xmlns:time="clr-namespace:Zidimi.UI.Wpf.Controls.Timeline;assembly=Zidimi.UI.Wpf"
+             xmlns:badge="clr-namespace:Zidimi.UI.Wpf.Controls.Badge;assembly=Zidimi.UI.Wpf"
+             xmlns:bar="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollBar;assembly=Zidimi.UI.Wpf"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1100">
+            <!-- Page Header -->
+            <TextBlock Text="Collections &amp; Data"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Controls for presenting, sorting, navigating, and paginating tabular or hierarchical datasets."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Example 1: DataGrid -->
+            <example:ControlExample Title="DataGrid"
+                                    Description="ZidimiDataGrid applies clean surface styling, column sorting headers, and harmonious cell states.">
+                <grid:ZidimiDataGrid x:Name="DemoDataGrid"
+                                         AutoGenerateColumns="False"
+                                         CanUserAddRows="False"
+                                         Height="180"
+                                         HeadersVisibility="Column">
+                        <grid:ZidimiDataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Service Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="140"/>
+                            <DataGridTextColumn Header="Latency" Binding="{Binding Latency}" Width="100"/>
+                        </grid:ZidimiDataGrid.Columns>
+                    </grid:ZidimiDataGrid>
+                <example:ControlExample.Code><![CDATA[<grid:ZidimiDataGrid AutoGenerateColumns="False"
+                     CanUserAddRows="False"
+                     HeadersVisibility="Column">
+    <grid:ZidimiDataGrid.Columns>
+        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+        <DataGridTextColumn Header="Service Name" Binding="{Binding Name}" Width="*"/>
+        <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="140"/>
+        <DataGridTextColumn Header="Latency" Binding="{Binding Latency}" Width="100"/>
+    </grid:ZidimiDataGrid.Columns>
+</grid:ZidimiDataGrid>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 2: TreeView & ListView -->
+            <example:ControlExample Title="TreeView and ListView"
+                                    Description="ZidimiTreeView renders hierarchical nodes with smooth expander chevrons. ZidimiListView formats selection lists.">
+                <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- TreeView -->
+                        <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8" Height="200">
+                            <tree:ZidimiTreeView>
+                                <tree:ZidimiTreeViewItem Header="src/" IsExpanded="True">
+                                    <tree:ZidimiTreeViewItem Header="Zidimi.Core/"/>
+                                    <tree:ZidimiTreeViewItem Header="Zidimi.UI.Wpf/" IsExpanded="True">
+                                        <tree:ZidimiTreeViewItem Header="Controls/"/>
+                                        <tree:ZidimiTreeViewItem Header="Themes/"/>
+                                    </tree:ZidimiTreeViewItem>
+                                </tree:ZidimiTreeViewItem>
+                                <tree:ZidimiTreeViewItem Header="tests/"/>
+                            </tree:ZidimiTreeView>
+                        </Border>
+
+                        <!-- ListView -->
+                        <Border Grid.Column="2" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8" Height="200">
+                            <list:ZidimiListView SelectedIndex="0">
+                                <list:ZidimiListViewItem Content="Authentication Microservice"/>
+                                <list:ZidimiListViewItem Content="Database Cluster Master"/>
+                                <list:ZidimiListViewItem Content="Redis Cache Worker"/>
+                                <list:ZidimiListViewItem Content="Blob Storage Synchronizer"/>
+                            </list:ZidimiListView>
+                        </Border>
+                    </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- Hierarchical TreeView -->
+<tree:ZidimiTreeView>
+    <tree:ZidimiTreeViewItem Header="Project Root" IsExpanded="True">
+        <tree:ZidimiTreeViewItem Header="Source Code/"/>
+        <tree:ZidimiTreeViewItem Header="Resources/"/>
+    </tree:ZidimiTreeViewItem>
+</tree:ZidimiTreeView>
+
+<!-- Styled ListView -->
+<list:ZidimiListView SelectedIndex="0">
+    <list:ZidimiListViewItem Content="Authentication Microservice"/>
+    <list:ZidimiListViewItem Content="Database Cluster Master"/>
+</list:ZidimiListView>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 3: Pagination & Timeline -->
+            <example:ControlExample Title="Pagination and Timeline"
+                                    Description="ZidimiPagination provides responsive page navigation. ZidimiTimeline renders chronological event logs.">
+                <StackPanel>
+                        <page:ZidimiPagination TotalPages="10" PageIndex="1" TotalCount="100" Margin="0,0,0,24" HorizontalAlignment="Left"/>
+
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                            <time:ZidimiTimeline>
+                                <time:ZidimiTimelineItem Title="Release v1.0.0 Tagged" Time="10:00 AM" Description="Production build finalized."/>
+                                <time:ZidimiTimelineItem Title="Automated QA Passed" Time="09:30 AM" Description="109 tests passed with 100% success rate."/>
+                                <time:ZidimiTimelineItem Title="Commit Signed" Time="08:45 AM" Description="Signed by developer core team."/>
+                            </time:ZidimiTimeline>
+                        </Border>
+                    </StackPanel>
+                <example:ControlExample.Code><![CDATA[<!-- Pagination Control -->
+<page:ZidimiPagination TotalPages="10" PageIndex="1" TotalCount="100"/>
+
+<!-- Timeline Milestones -->
+<time:ZidimiTimeline>
+    <time:ZidimiTimelineItem Title="Release v1.0.0 Tagged" Time="10:00 AM" Description="Production build finalized."/>
+    <time:ZidimiTimelineItem Title="Automated QA Passed" Time="09:30 AM" Description="All test suites passed."/>
+</time:ZidimiTimeline>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Example 4: ScrollBar -->
+            <example:ControlExample Title="Standalone ScrollBar"
+                                    Description="ZidimiScrollBar renders custom pill thumb scrollbars for both horizontal and vertical orientations with responsive drag physics.">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="32"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Horizontal ScrollBar" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                        <bar:ZidimiScrollBar x:Name="DemoHScrollBar"
+                                             Orientation="Horizontal"
+                                             Minimum="0"
+                                             Maximum="100"
+                                             Value="35"
+                                             ViewportSize="20"
+                                             Height="16"
+                                             Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding Value, ElementName=DemoHScrollBar, StringFormat='{}Position: {0:F0}%'}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                            <TextBlock Text="Vertical" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{Binding Value, ElementName=DemoVScrollBar, StringFormat='{}{0:F0}'}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <bar:ZidimiScrollBar x:Name="DemoVScrollBar"
+                                             Orientation="Vertical"
+                                             Minimum="0"
+                                             Maximum="100"
+                                             Value="60"
+                                             ViewportSize="25"
+                                             Height="120"
+                                             Width="16"/>
+                    </StackPanel>
+                </Grid>
+                <example:ControlExample.Code><![CDATA[<!-- Horizontal Custom ScrollBar -->
+<bar:ZidimiScrollBar Orientation="Horizontal" Minimum="0" Maximum="100" Value="35" ViewportSize="20"/>
+
+<!-- Vertical Custom ScrollBar -->
+<bar:ZidimiScrollBar Orientation="Vertical" Minimum="0" Maximum="100" Value="60" ViewportSize="25" Height="120"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>
+

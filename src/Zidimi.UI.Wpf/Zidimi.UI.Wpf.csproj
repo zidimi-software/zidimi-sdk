@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>Zidimi.UI.Wpf</RootNamespace>
+    <AssemblyName>Zidimi.UI.Wpf</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <Product>Zidimi WPF UI</Product>
+    <Description>Reusable WPF controls, themes, dialogs, localization, Shell-backed browser UI, and Windows-native UI integrations for Zidimi applications.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Zidimi.Core\Zidimi.Core.csproj" />
+    <ProjectReference Include="..\Zidimi.Windows\Zidimi.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Zidimi.UI.Wpf.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Controls\ImageView\Shaders\ZidimiImageEffects.hlsl" />
+  </ItemGroup>
+</Project>
