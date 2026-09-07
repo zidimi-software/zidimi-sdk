@@ -29,6 +29,9 @@ public class ZidimiTextBox : System.Windows.Controls.TextBox
     private static readonly DependencyPropertyKey HasTextPropertyKey =
         DependencyProperty.RegisterReadOnly(nameof(HasText), typeof(bool), typeof(ZidimiTextBox), new PropertyMetadata(false));
 
+    public static readonly DependencyProperty CornerRadiusProperty =
+        DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(ZidimiTextBox), new PropertyMetadata(new CornerRadius(6)));
+
     public static readonly DependencyProperty HasTextProperty = HasTextPropertyKey.DependencyProperty;
 
     public string Header
@@ -63,6 +66,12 @@ public class ZidimiTextBox : System.Windows.Controls.TextBox
 
     public bool HasError => (bool)GetValue(HasErrorProperty);
     public bool HasText => (bool)GetValue(HasTextProperty);
+
+    public CornerRadius CornerRadius
+    {
+        get => (CornerRadius)GetValue(CornerRadiusProperty);
+        set => SetValue(CornerRadiusProperty, value);
+    }
 
     static ZidimiTextBox()
     {

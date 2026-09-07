@@ -9,7 +9,7 @@
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="4,4"/>
+        <Setter Property="Padding" Value="0"/>
         <Setter Property="MinHeight" Value="25"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -23,15 +23,18 @@
                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                    FontSize="12"
                                    FontWeight="SemiBold"
+                                   Visibility="Collapsed"
                                    Margin="0,0,0,6"/>
                         <Border x:Name="InputBorder"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6"
+                                Padding="4"
+                                CornerRadius="{TemplateBinding CornerRadius}"
                                 SnapsToDevicePixels="True">
-                            <!-- FIX 1: tách 2 cột, nút clear chiếm cột Auto thay vì đè lên content -->
-                            <Grid>
+                            
+                            <!-- FIX 1: Split 2 columns, clear button occupies Auto column -->
+                            <Grid Margin="{TemplateBinding Padding}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
@@ -85,7 +88,7 @@
                                    Visibility="Collapsed"/>
                     </StackPanel>
                     <ControlTemplate.Triggers>
-                        <!-- FIX 2: xử lý cả trường hợp null -->
+                        <!-- FIX 2: Process both empty and null cases -->
                         <Trigger Property="Header" Value="">
                             <Setter TargetName="HeaderText" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
@@ -111,7 +114,7 @@
                                 <Condition Property="IsReadOnly" Value="False"/>
                             </MultiTrigger.Conditions>
                             <Setter TargetName="PART_ClearButton" Property="Visibility" Value="Visible"/>
-                            <!-- FIX 1: đã bỏ setter Margin="12,8,36,8" -->
+                            
                         </MultiTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="InputBorder" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
