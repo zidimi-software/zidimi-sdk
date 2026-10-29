@@ -114,6 +114,16 @@ dotnet test Zidimi.slnx -c Release --no-build
 pwsh ./scripts/validate-architecture.ps1
 ```
 
+## Zidimi.Gallery (Sample)
+
+The `samples/Zidimi.Gallery` project demonstrates the component library:
+
+- **IconsPage** — browses 1,500+ vector icons from `Zidimi.UI.Wpf/Themes/Icons.xaml` with search, category filtering, Grid/List views, density control, and XAML export
+  - Async loading with animated `ZidimiProgressRing` — UI stays responsive while parsing icons on a background thread
+  - Geometries are frozen (`Geometry.Freeze()`) for cross-thread safety
+  - Modal detail dialog with vertical scrolling, variant comparison (Outline/Filled), and copyable XAML snippets
+- Other pages showcase controls: Button, SearchBox, SegmentedControl, ModalDialog, CodeBlock, Toast, ProgressRing, Skeleton, etc.
+
 ## Documentation
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — boundaries and engineering rules

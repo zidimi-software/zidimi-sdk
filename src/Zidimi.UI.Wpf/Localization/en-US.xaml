@@ -38,4 +38,5 @@
     <sys:String x:Key="Lng.Shell.SelectItem">Select item</sys:String>
     <sys:String x:Key="Lng.Shell.BrowseMessage">Select a destination folder or file to proceed:</sys:String>
     <sys:String x:Key="Lng.Shell.CopyFailed">Failed to copy to the clipboard: {0}</sys:String>
+    <sys:String x:Key="Lng.SplitButton.MoreActions">More actions</sys:String>
 </ResourceDictionary>

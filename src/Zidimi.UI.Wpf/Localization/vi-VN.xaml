@@ -38,4 +38,5 @@
     <sys:String x:Key="Lng.Shell.SelectItem">Chọn mục</sys:String>
     <sys:String x:Key="Lng.Shell.BrowseMessage">Chọn thư mục hoặc tệp đích để tiếp tục:</sys:String>
     <sys:String x:Key="Lng.Shell.CopyFailed">Không thể sao chép vào bảng tạm: {0}</sys:String>
+    <sys:String x:Key="Lng.SplitButton.MoreActions">Thêm hành động</sys:String>
 </ResourceDictionary>

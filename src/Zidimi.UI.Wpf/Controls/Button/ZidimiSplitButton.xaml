@@ -68,7 +68,7 @@
                                     Foreground="{TemplateBinding Foreground}"
                                     BorderThickness="0"
                                     Cursor="{TemplateBinding Cursor}"
-                                    ToolTip="More actions">
+                                    ToolTip="{DynamicResource Lng.SplitButton.MoreActions}">
                                 <controls:ZidimiButton.Template>
                                     <ControlTemplate TargetType="controls:ZidimiButton">
                                         <Border x:Name="DropHover" Background="Transparent">
@@ -93,6 +93,9 @@
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsMenuOpen" Value="True">
+                            <Setter TargetName="PART_DropDownButton" Property="Opacity" Value="0.62"/>
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Background" Value="{DynamicResource DisabledSurfaceBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource DisabledTextBrush}"/>

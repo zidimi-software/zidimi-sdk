@@ -1,15 +1,27 @@
 using System.Collections.ObjectModel;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using Zidimi.UI.Wpf.Controls.Button;
+using Zidimi.UI.Wpf.Controls.SegmentedControl;
 using Zidimi.UI.Wpf.Controls.ToastPopup;
 
 namespace Zidimi.Gallery.Pages;
 
-public class DisplayIconItem
+public class DisplayIconItem : INotifyPropertyChanged
 {
+    private bool _isGridMode = true;
+    private string _viewMode = "Grid";
+    private string _density = "Comfortable";
+
     public string Name { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
     public string Key { get; set; } = string.Empty;
@@ -22,6 +34,65 @@ public class DisplayIconItem
     public Geometry? OutlineGeometry { get; set; }
     public string FilledKey { get; set; } = string.Empty;
     public Geometry? FilledGeometry { get; set; }
+
+    public bool IsGridMode
+    {
+        get => _isGridMode;
+        set { _isGridMode = value; OnPropertyChanged(); }
+    }
+
+    public string ViewMode
+    {
+        get => _viewMode;
+        set { _viewMode = value; OnPropertyChanged(); UpdateLayout(); }
+    }
+
+    public string Density
+    {
+        get => _density;
+        set { _density = value; OnPropertyChanged(); UpdateLayout(); }
+    }
+
+    public double TileWidth => ViewMode == "List" ? double.NaN : GetTileWidth();
+    public double TileHeight => ViewMode == "List" ? double.NaN : GetTileHeight();
+    public double IconSize => ViewMode == "List" ? 20 : GetIconSize();
+    public bool ShowVariantBadge => Variant != "Standard" && ViewMode == "Grid";
+
+    private double GetTileWidth() => Density switch
+    {
+        "Compact" => 100,
+        "Comfortable" => 120,
+        "Spacious" => 140,
+        _ => 120
+    };
+
+    private double GetTileHeight() => Density switch
+    {
+        "Compact" => 75,
+        "Comfortable" => 90,
+        "Spacious" => 105,
+        _ => 90
+    };
+
+    private double GetIconSize() => Density switch
+    {
+        "Compact" => 20,
+        "Comfortable" => 24,
+        "Spacious" => 28,
+        _ => 24
+    };
+
+    private void UpdateLayout()
+    {
+        OnPropertyChanged(nameof(TileWidth));
+        OnPropertyChanged(nameof(TileHeight));
+        OnPropertyChanged(nameof(IconSize));
+        OnPropertyChanged(nameof(ShowVariantBadge));
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string? name = null) =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }
 
 public partial class IconsPage : UserControl
@@ -33,6 +104,8 @@ public partial class IconsPage : UserControl
     private int _selectedVariantIndex = 0; // 0: All, 1: Outline, 2: Filled
     private string _currentSearch = string.Empty;
     private bool _isInitialized;
+    private string _currentViewMode = "Grid";
+    private string _currentDensity = "Comfortable";
 
     private DisplayIconItem? _activeModalIcon;
 
@@ -40,50 +113,89 @@ public partial class IconsPage : UserControl
     {
         InitializeComponent();
         IconsItemsControl.ItemsSource = FilteredItems;
+        IconsListView.ItemsSource = FilteredItems;
 
         Loaded += OnIconsPageLoaded;
+        KeyDown += OnKeyDown;
     }
 
-    private void OnIconsPageLoaded(object sender, RoutedEventArgs e)
+    private async void OnIconsPageLoaded(object sender, RoutedEventArgs e)
     {
         Loaded -= OnIconsPageLoaded;
-        LoadIconsCatalog();
+        await LoadIconsCatalogAsync();
         BuildCategoryPills();
         _isInitialized = true;
         ApplyFilter();
+        UpdateSubtitle();
+
+        // Hide loading overlay, show content
+        LoadingOverlay.Visibility = Visibility.Collapsed;
+        MainScrollViewer.Visibility = Visibility.Visible;
     }
 
-    private void LoadIconsCatalog()
+    private async Task LoadIconsCatalogAsync()
     {
-        _allDisplayItems.Clear();
+        // Step 1: Quick UI-thread work - load ResourceDictionary and extract keys only
+        var (allKeys, iconsDict) = await Task.Run(() => ExtractIconKeys());
 
-        // 1. Load the central Icons.xaml dictionary dynamically
+        if (allKeys.Count == 0) return;
+
+        // Step 2: Heavy string parsing & categorization on background thread
+        var parsedData = await Task.Run(() => ParseAndCategorizeKeys(allKeys));
+
+        // Step 3: Back on UI thread - retrieve & freeze geometries
+        var displayItems = await RetrieveAndFreezeGeometriesAsync(parsedData, iconsDict);
+
+        // Step 4: Populate collection
+        _allDisplayItems.Clear();
+        _allDisplayItems.AddRange(displayItems);
+    }
+
+    // Runs on background thread - extracts keys from ResourceDictionary (must be on UI thread, so we do it via Dispatcher)
+    private (List<string> keys, ResourceDictionary? dict) ExtractIconKeys()
+    {
         ResourceDictionary? iconsDict = null;
         try
         {
-            iconsDict = new ResourceDictionary
+            // This MUST run on UI thread - use Dispatcher.Invoke
+            iconsDict = Application.Current.Dispatcher.Invoke(() =>
             {
-                Source = new Uri("pack://application:,,,/Zidimi.UI.Wpf;component/Themes/Icons.xaml", UriKind.Absolute)
-            };
+                var dict = new ResourceDictionary
+                {
+                    Source = new Uri("pack://application:,,,/Zidimi.UI.Wpf;component/Themes/Icons.xaml", UriKind.Absolute)
+                };
+                return dict;
+            });
         }
         catch
         {
-            iconsDict = Application.Current.Resources;
+            iconsDict = Application.Current.Dispatcher.Invoke(() => Application.Current.Resources);
         }
 
-        if (iconsDict == null) return;
+        if (iconsDict == null) return ([], null);
 
-        // 2. Collect and sort all keys in Icons.xaml
         var allKeys = new List<string>();
-        foreach (var keyObj in iconsDict.Keys)
+        // Keys collection access must be on UI thread
+        var keys = Application.Current.Dispatcher.Invoke(() =>
         {
-            if (keyObj is string key && key.StartsWith("Icon."))
+            var keyList = new List<string>();
+            foreach (var keyObj in iconsDict.Keys)
             {
-                allKeys.Add(key);
+                if (keyObj is string key && key.StartsWith("Icon."))
+                {
+                    keyList.Add(key);
+                }
             }
-        }
-        allKeys.Sort();
+            return keyList;
+        });
 
+        keys.Sort();
+        return (keys, iconsDict);
+    }
+
+    // Pure background work - no UI thread dependencies
+    private ParsedIconData ParseAndCategorizeKeys(List<string> allKeys)
+    {
         // 3. Map paired bases (keys ending with .Outline and .Filled)
         var pairedBases = new Dictionary<string, (string? outlineKey, string? filledKey)>(StringComparer.OrdinalIgnoreCase);
         foreach (var key in allKeys)
@@ -102,7 +214,7 @@ public partial class IconsPage : UserControl
             }
         }
 
-        // 4. Filter standalone keys (keys that are neither .Outline nor .Filled and not a base alias)
+        // 4. Filter standalone keys
         var standaloneKeys = new List<string>();
         foreach (var key in allKeys)
         {
@@ -116,7 +228,8 @@ public partial class IconsPage : UserControl
             }
         }
 
-        // 5. Add paired icons (both Outline & Filled variants)
+        // 5. Build paired icon metadata (without geometries)
+        var pairedItems = new List<IconMetadata>();
         foreach (var kvp in pairedBases)
         {
             var baseKey = kvp.Key;
@@ -124,69 +237,166 @@ public partial class IconsPage : UserControl
 
             var (name, category) = ParseIconNameAndCategory(baseKey);
 
-            var outlineGeom = outlineKey != null ? (iconsDict[outlineKey] as Geometry ?? Application.Current.TryFindResource(outlineKey) as Geometry) : null;
-            var filledGeom = filledKey != null ? (iconsDict[filledKey] as Geometry ?? Application.Current.TryFindResource(filledKey) as Geometry) : null;
-
-            if (outlineKey != null && outlineGeom != null)
+            if (outlineKey != null)
             {
-                _allDisplayItems.Add(new DisplayIconItem
+                pairedItems.Add(new IconMetadata
                 {
                     Name = name,
                     Category = category,
                     Key = outlineKey,
                     Variant = "Outline",
-                    Geometry = outlineGeom,
                     OppositeKey = filledKey,
-                    OppositeGeometry = filledGeom,
                     OutlineKey = outlineKey,
-                    OutlineGeometry = outlineGeom,
-                    FilledKey = filledKey ?? string.Empty,
-                    FilledGeometry = filledGeom
+                    FilledKey = filledKey ?? string.Empty
                 });
             }
 
-            if (filledKey != null && filledGeom != null)
+            if (filledKey != null)
             {
-                _allDisplayItems.Add(new DisplayIconItem
+                pairedItems.Add(new IconMetadata
                 {
                     Name = name,
                     Category = category,
                     Key = filledKey,
                     Variant = "Filled",
-                    Geometry = filledGeom,
                     OppositeKey = outlineKey,
-                    OppositeGeometry = outlineGeom,
                     OutlineKey = outlineKey ?? string.Empty,
-                    OutlineGeometry = outlineGeom,
-                    FilledKey = filledKey,
-                    FilledGeometry = filledGeom
+                    FilledKey = filledKey
                 });
             }
         }
 
-        // 6. Add standalone icons (Format, Tools, Chrome, Charts, etc.)
+        // 6. Build standalone icon metadata
+        var standaloneItems = new List<IconMetadata>();
         foreach (var key in standaloneKeys)
         {
-            var geom = iconsDict[key] as Geometry ?? Application.Current.TryFindResource(key) as Geometry;
-            if (geom == null) continue;
-
             var (name, category) = ParseIconNameAndCategory(key);
-
-            _allDisplayItems.Add(new DisplayIconItem
+            standaloneItems.Add(new IconMetadata
             {
                 Name = name,
                 Category = category,
                 Key = key,
                 Variant = "Standard",
-                Geometry = geom,
                 OppositeKey = null,
-                OppositeGeometry = null,
                 OutlineKey = key,
-                OutlineGeometry = geom,
-                FilledKey = string.Empty,
-                FilledGeometry = null
+                FilledKey = string.Empty
             });
         }
+
+        return new ParsedIconData
+        {
+            PairedItems = pairedItems,
+            StandaloneItems = standaloneItems
+        };
+    }
+
+    // Runs on UI thread - retrieves geometries and freezes them for cross-thread safety
+    private async Task<List<DisplayIconItem>> RetrieveAndFreezeGeometriesAsync(ParsedIconData parsedData, ResourceDictionary? iconsDict)
+    {
+        var result = new List<DisplayIconItem>();
+
+        // Retrieve paired geometries
+        foreach (var meta in parsedData.PairedItems)
+        {
+            var outlineGeom = await Application.Current.Dispatcher.InvokeAsync(() =>
+                GetFrozenGeometry(meta.OutlineKey, iconsDict)).Task.ConfigureAwait(true);
+
+            var filledGeom = await Application.Current.Dispatcher.InvokeAsync(() =>
+                GetFrozenGeometry(meta.FilledKey, iconsDict)).Task.ConfigureAwait(true);
+
+            if (outlineGeom != null && meta.Variant == "Outline")
+            {
+                result.Add(new DisplayIconItem
+                {
+                    Name = meta.Name,
+                    Category = meta.Category,
+                    Key = meta.Key,
+                    Variant = "Outline",
+                    Geometry = outlineGeom,
+                    OppositeKey = meta.OppositeKey,
+                    OppositeGeometry = filledGeom,
+                    OutlineKey = meta.OutlineKey,
+                    OutlineGeometry = outlineGeom,
+                    FilledKey = meta.FilledKey,
+                    FilledGeometry = filledGeom
+                });
+            }
+
+            if (filledGeom != null && meta.Variant == "Filled")
+            {
+                result.Add(new DisplayIconItem
+                {
+                    Name = meta.Name,
+                    Category = meta.Category,
+                    Key = meta.Key,
+                    Variant = "Filled",
+                    Geometry = filledGeom,
+                    OppositeKey = meta.OppositeKey,
+                    OppositeGeometry = outlineGeom,
+                    OutlineKey = meta.OutlineKey,
+                    OutlineGeometry = outlineGeom,
+                    FilledKey = meta.FilledKey,
+                    FilledGeometry = filledGeom
+                });
+            }
+        }
+
+        // Retrieve standalone geometries
+        foreach (var meta in parsedData.StandaloneItems)
+        {
+            var geom = await Application.Current.Dispatcher.InvokeAsync(() =>
+                GetFrozenGeometry(meta.Key, iconsDict)).Task.ConfigureAwait(true);
+
+            if (geom != null)
+            {
+                result.Add(new DisplayIconItem
+                {
+                    Name = meta.Name,
+                    Category = meta.Category,
+                    Key = meta.Key,
+                    Variant = "Standard",
+                    Geometry = geom,
+                    OppositeKey = null,
+                    OppositeGeometry = null,
+                    OutlineKey = meta.Key,
+                    OutlineGeometry = geom,
+                    FilledKey = string.Empty,
+                    FilledGeometry = null
+                });
+            }
+        }
+
+        return result;
+    }
+
+    private Geometry? GetFrozenGeometry(string key, ResourceDictionary? iconsDict)
+    {
+        if (string.IsNullOrEmpty(key)) return null;
+
+        var geom = iconsDict?[key] as Geometry ?? Application.Current.TryFindResource(key) as Geometry;
+        if (geom != null && geom.CanFreeze)
+        {
+            geom.Freeze(); // Makes it thread-safe for cross-thread access
+        }
+        return geom;
+    }
+
+    // Helper classes for background parsing
+    private sealed class ParsedIconData
+    {
+        public List<IconMetadata> PairedItems { get; set; } = [];
+        public List<IconMetadata> StandaloneItems { get; set; } = [];
+    }
+
+    private sealed class IconMetadata
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
+        public string Key { get; set; } = string.Empty;
+        public string Variant { get; set; } = string.Empty; // "Outline", "Filled", "Standard"
+        public string? OppositeKey { get; set; }
+        public string OutlineKey { get; set; } = string.Empty;
+        public string FilledKey { get; set; } = string.Empty;
     }
 
     private static (string name, string category) ParseIconNameAndCategory(string key)
@@ -227,6 +437,69 @@ public partial class IconsPage : UserControl
             "Format" => "Formatting",
             "Tool" or "Cleanup" => "System Tools",
             "Chrome" => "Window Controls",
+            "Database" => "Database",
+            "Search" => "Search & Filter",
+            "ComboBox" or "CheckBox" or "RadioButton" => "Form Controls",
+            "Tab" or "Toast" => "UI Components",
+            "Profile" => "User Profile",
+            "Menu" => "Menus & Navigation",
+            "Sun" or "Moon" => "Theme & Time",
+            "Extensions" => "Extensions",
+            "Progress" => "Progress & Loading",
+            "Process" => "Process & Tasks",
+            "Quarantine" => "Security",
+            "Restore" => "Backup & Restore",
+            "Download" or "Upload" => "File Transfer",
+            "Find" => "Find & Replace",
+            "Memory" or "Cpu" or "Gpu" or "Battery" or "Network" or "Bluetooth" or "Display" or "Usb" => "Hardware",
+            "Storage" or "Drive" or "Architecture" => "System",
+            "Thermometer" or "Fan" or "Motherboard" or "Wifi" or "Ethernet" or "Router" or "Server" or "Printer" or "Camera" or "Smartphone" or "Laptop" => "Hardware",
+            "Keyboard" or "Mouse" => "Peripherals",
+            "Heart" or "ThumbsUp" or "Star" or "Bookmark" or "Tag" or "Calendar" or "Clock" or "Alarm" or "Timer" or "Stopwatch" or "Hourglass" => "System",
+            "Vulnerability" or "Fingerprint" or "Incognito" or "Certificate" or "Firewall" or "Key" or "Lock" or "Unlock" or "Shield" or "Scan" => "Security",
+            "Code" or "GitBranch" or "GitCommit" or "GitPullRequest" or "Api" or "FileCode" => "Developer",
+            "Bold" or "Italic" or "Underline" or "Strikethrough" or "AlignLeft" or "AlignCenter" or "AlignRight" or "AlignJustify" or "ListBulleted" or "ListNumbered" or "Clear" or "Undo" or "Redo" => "Text Formatting",
+            "DocumentText" or "ClipboardList" or "Layers" or "Archive" or "Inbox" => "Content & Files",
+            "Chat" or "Megaphone" or "Mention" => "Communication",
+            "Lightbulb" or "Compass" or "MapPin" or "Zap" or "Flame" or "Sliders" => "System",
+            "Wallet" or "CreditCard" or "Cart" or "Receipt" or "Crown" or "Diamond" or "Gift" => "Finance",
+            "Facebook" or "Messenger" or "Instagram" or "Twitter" or "X" or "YouTube" or "TikTok" or "LinkedIn" or "Discord" or "Telegram" or "WhatsApp" => "Social Media",
+            "Play" or "Pause" or "Stop" or "Forward" or "Rewind" or "VolumeHigh" or "VolumeMute" or "Microphone" or "Music" or "PlayCircle" or "PauseCircle" => "Media Playback",
+            "Image" or "Video" or "Audio" or "Pdf" or "Text" or "Zip" or "Ppt" or "Photoshop" or "Word" or "FileDoc" or "FileImage" or "FileCarver" => "File Types",
+            "Bucket" or "Cloud" => "Cloud & Sync",
+            "Error" or "Warning" or "Info" or "Question" or "Check" or "Close" or "Success" => "Status & Feedback",
+            "NewFolder" or "FolderPlus" => "File Management",
+            "Partition" or "HardDrive" or "RecycleBin" => "Storage",
+            "Desktop" or "Advanced" => "System",
+            "Rename" or "ZoomIn" or "ZoomOut" => "View Tools",
+            "ImageTools" => "Image Editing",
+            "Startup" => "Startup & Boot",
+            "Theme" => "Appearance",
+            "Parent" => "Navigation",
+            "Reload" or "Back" or "Forward" or "Stop" or "Home" or "ArrowLeft" or "ArrowRight" or "ArrowUp" or "ArrowDown" or "ChevronLeft" or "ChevronRight" or "ChevronUp" or "ChevronDown" => "Navigation",
+            "More" => "Overflow Actions",
+            "Plus" or "Minus" or "SortAsc" or "SortDesc" => "Data Actions",
+            "Fullscreen" => "View",
+            "SelectAll" => "Selection",
+            "DiscImage" => "Media",
+            "StateOn" or "StateOff" => "State Indicators",
+            "Launch" or "Shortcut" => "Launch & Shortcuts",
+            "Cluster" => "Clustering",
+            "Rescan" => "Scanning",
+            "ReloadAll" => "System",
+            "Gear" => "Settings",
+            "Target" => "Targeting",
+            "External" => "External Links",
+            "Hotkeys" => "Keyboard Shortcuts",
+            "Restart" => "System",
+            "CheckCircle" => "Status & Feedback",
+            "Help" => "Help & Info",
+            "History" => "History",
+            "Terminal" => "Developer",
+            "Power" => "Power & Energy",
+            "Rocket" => "Launch",
+            "Sparkles" => "AI & Magic",
+            "Bug" => "Debugging",
             _ => rawCat
         };
     }
@@ -292,6 +565,49 @@ public partial class IconsPage : UserControl
         ApplyFilter();
     }
 
+    private void OnViewModeChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_isInitialized) return;
+        if (ViewModeSegment?.SelectedItem is ZidimiSegmentedItem item && item.Tag is string mode)
+        {
+            _currentViewMode = mode;
+            UpdateViewMode(mode);
+        }
+    }
+
+    private void OnDensityChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!_isInitialized) return;
+        if (DensitySegment?.SelectedItem is ZidimiSegmentedItem item && item.Tag is string density)
+        {
+            _currentDensity = density;
+            UpdateDensity(density);
+        }
+    }
+
+    private void UpdateViewMode(string mode)
+    {
+        _currentViewMode = mode;
+        var isGrid = mode == "Grid";
+
+        IconsItemsControl.Visibility = isGrid ? Visibility.Visible : Visibility.Collapsed;
+        IconsListView.Visibility = isGrid ? Visibility.Collapsed : Visibility.Visible;
+
+        foreach (var item in _allDisplayItems)
+        {
+            item.ViewMode = mode;
+        }
+    }
+
+    private void UpdateDensity(string density)
+    {
+        _currentDensity = density;
+        foreach (var item in _allDisplayItems)
+        {
+            item.Density = density;
+        }
+    }
+
     private void ApplyFilter()
     {
         if (!_isInitialized) return;
@@ -327,13 +643,145 @@ public partial class IconsPage : UserControl
 
         foreach (var item in filtered)
         {
+            item.ViewMode = _currentViewMode;
+            item.Density = _currentDensity;
             FilteredItems.Add(item);
         }
 
+        UpdateCounts();
+        UpdateSubtitle();
+    }
+
+    private void UpdateCounts()
+    {
         if (CountLabel != null)
         {
             CountLabel.Text = $"Showing {FilteredItems.Count} of {_allDisplayItems.Count} icons";
         }
+    }
+
+    private void UpdateSubtitle()
+    {
+        if (SubtitleText != null)
+        {
+            var outlineCount = _allDisplayItems.Count(i => i.Variant == "Outline");
+            var filledCount = _allDisplayItems.Count(i => i.Variant == "Filled");
+            var standardCount = _allDisplayItems.Count(i => i.Variant == "Standard");
+            var pairedCount = outlineCount; // Each pair has one outline + one filled
+
+            SubtitleText.Text = $"{_allDisplayItems.Count} total icons ({pairedCount} paired Outline/Filled, {standardCount} standalone) across {_allDisplayItems.Select(i => i.Category).Distinct().Count()} categories. Click any icon for details and XAML markup.";
+        }
+    }
+
+    private void OnKeyDown(object sender, KeyEventArgs e)
+    {
+        // Ignore if typing in search box
+        if (Keyboard.FocusedElement is TextBox) return;
+
+        switch (e.Key)
+        {
+            case Key.OemQuestion when Keyboard.Modifiers == ModifierKeys.Shift: // Shift+/ = ?
+            case Key.Divide: // / key
+                e.Handled = true;
+                IconSearchBox?.Focus();
+                IconSearchBox?.SelectAll();
+                break;
+
+            case Key.G:
+                e.Handled = true;
+                SetViewMode("Grid");
+                break;
+
+            case Key.L:
+                e.Handled = true;
+                SetViewMode("List");
+                break;
+
+            case Key.D:
+                e.Handled = true;
+                CycleDensity();
+                break;
+
+            case Key.E:
+                e.Handled = true;
+                ExportVisibleIcons();
+                break;
+
+            case Key.Escape:
+                if (IconDetailModal.IsOpen)
+                {
+                    e.Handled = true;
+                    IconDetailModal.CloseWithResult(false);
+                }
+                else if (IconSearchBox?.IsFocused == true)
+                {
+                    e.Handled = true;
+                    IconSearchBox.Clear();
+                    Keyboard.ClearFocus();
+                }
+                break;
+        }
+    }
+
+    private void SetViewMode(string mode)
+    {
+        if (ViewModeSegment?.SelectedItem is ZidimiSegmentedItem current && current.Tag as string == mode) return;
+
+        if (ViewModeSegment?.Items == null) return;
+
+        foreach (ZidimiSegmentedItem item in ViewModeSegment.Items)
+        {
+            if (item.Tag as string == mode)
+            {
+                ViewModeSegment.SelectedItem = item;
+                break;
+            }
+        }
+    }
+
+    private void CycleDensity()
+    {
+        var densities = new[] { "Compact", "Comfortable", "Spacious" };
+        var currentIndex = Array.IndexOf(densities, _currentDensity);
+        var nextIndex = (currentIndex + 1) % densities.Length;
+        var nextDensity = densities[nextIndex];
+
+        if (DensitySegment?.Items == null) return;
+
+        foreach (ZidimiSegmentedItem item in DensitySegment.Items)
+        {
+            if (item.Tag as string == nextDensity)
+            {
+                DensitySegment.SelectedItem = item;
+                break;
+            }
+        }
+    }
+
+    private void OnExportClick(object sender, RoutedEventArgs e)
+    {
+        ExportVisibleIcons();
+    }
+
+    private void ExportVisibleIcons()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("<!-- Exported Icons -->");
+        sb.AppendLine($"<!-- Total: {FilteredItems.Count} icons -->");
+        sb.AppendLine($"<!-- Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss} -->");
+        sb.AppendLine();
+
+        foreach (var item in FilteredItems.OrderBy(i => i.Category).ThenBy(i => i.Name))
+        {
+            sb.AppendLine($"<!-- {item.Name} ({item.Category}) [{item.Variant}] -->");
+            sb.AppendLine($"<Path Data=\"{{StaticResource {item.Key}}}\"");
+            sb.AppendLine($"      Fill=\"{{DynamicResource {(item.Variant == "Filled" ? "AccentBrush" : "TextPrimaryBrush")}}}\"");
+            sb.AppendLine($"      Width=\"20\" Height=\"20\" Stretch=\"Uniform\"/>");
+            sb.AppendLine();
+        }
+
+        Clipboard.SetText(sb.ToString());
+        ShowToast($"Exported {FilteredItems.Count} icons to clipboard!");
     }
 
     private void OnIconTileButtonClick(object sender, RoutedEventArgs e)
@@ -345,26 +793,51 @@ public partial class IconsPage : UserControl
         }
     }
 
-    private Border? ComparisonCard => FindName("ComparisonBorder") as Border;
-    private Border? SinglePreviewCard => FindName("SinglePreviewBorder") as Border;
-    private Path? SinglePreviewPath => FindName("ModalSinglePath") as Path;
-    private TextBlock? SinglePreviewKeyText => FindName("ModalSingleKeyText") as TextBlock;
+    private void OnListViewDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (IconsListView.SelectedItem is DisplayIconItem item)
+        {
+            _activeModalIcon = item;
+            OpenIconModal(item);
+        }
+    }
+
+    private void OnCopyKeyFromListClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.Tag is DisplayIconItem item)
+        {
+            Clipboard.SetText(item.Key);
+            ShowToast($"Copied {item.Key}");
+        }
+    }
+
+    // Use generated fields from IconsPage.g.cs directly (no FindName needed)
+    // Generated field names:
+    // ComparisonBorder, SinglePreviewBorder, ModalSinglePath, ModalSingleKeyText
+    // ModalHeaderIconPath, ModalIconNameText, ModalIconCategoryText, ModalIconKeyText
+    // ModalOutlineIconPath, ModalFilledPath, ModalOutlineKeyTextBlock, ModalFilledKeyText
 
     private void OpenIconModal(DisplayIconItem icon)
     {
         IconDetailModal.Title = $"{icon.Name} ({icon.Category})";
 
+        // Update header
+        if (ModalHeaderIconPath != null) ModalHeaderIconPath.Data = icon.Geometry;
+        if (ModalIconNameText != null) ModalIconNameText.Text = icon.Name;
+        if (ModalIconCategoryText != null) ModalIconCategoryText.Text = icon.Category;
+        if (ModalIconKeyText != null) ModalIconKeyText.Text = icon.Key;
+
         if (icon.HasOppositeVariant)
         {
             // Show paired comparison
-            if (ComparisonCard != null) ComparisonCard.Visibility = Visibility.Visible;
-            if (SinglePreviewCard != null) SinglePreviewCard.Visibility = Visibility.Collapsed;
+            if (ComparisonBorder != null) ComparisonBorder.Visibility = Visibility.Visible;
+            if (SinglePreviewBorder != null) SinglePreviewBorder.Visibility = Visibility.Collapsed;
 
-            ModalOutlinePath.Data = icon.OutlineGeometry;
-            ModalFilledPath.Data = icon.FilledGeometry;
+            if (ModalOutlineIconPath != null) ModalOutlineIconPath.Data = icon.OutlineGeometry;
+            if (ModalFilledPath != null) ModalFilledPath.Data = icon.FilledGeometry;
 
-            ModalOutlineKeyText.Text = icon.OutlineKey;
-            ModalFilledKeyText.Text = icon.FilledKey;
+            if (ModalOutlineKeyTextBlock != null) ModalOutlineKeyTextBlock.Text = icon.OutlineKey;
+            if (ModalFilledKeyText != null) ModalFilledKeyText.Text = icon.FilledKey;
 
             // Generate clean paired XAML snippet
             var xamlCode =
@@ -392,11 +865,11 @@ $@"<!-- 1. Outline Variant (Default / Line) -->
         else
         {
             // Show standalone single preview
-            if (ComparisonCard != null) ComparisonCard.Visibility = Visibility.Collapsed;
-            if (SinglePreviewCard != null) SinglePreviewCard.Visibility = Visibility.Visible;
+            if (ComparisonBorder != null) ComparisonBorder.Visibility = Visibility.Collapsed;
+            if (SinglePreviewBorder != null) SinglePreviewBorder.Visibility = Visibility.Visible;
 
-            if (SinglePreviewPath != null) SinglePreviewPath.Data = icon.Geometry;
-            if (SinglePreviewKeyText != null) SinglePreviewKeyText.Text = icon.Key;
+            if (ModalSinglePath != null) ModalSinglePath.Data = icon.Geometry;
+            if (ModalSingleKeyText != null) ModalSingleKeyText.Text = icon.Key;
 
             var xamlCode =
 $@"<!-- {icon.Name} Icon -->
@@ -438,6 +911,30 @@ $@"<!-- {icon.Name} Icon -->
         if (_activeModalIcon == null) return;
         Clipboard.SetText(_activeModalIcon.Key);
         ShowToast($"Copied {_activeModalIcon.Key}");
+    }
+
+    private void OnCopyOutlineXamlClick(object sender, RoutedEventArgs e)
+    {
+        if (_activeModalIcon == null) return;
+        var xaml = $@"<Path Data=""{{StaticResource {_activeModalIcon.OutlineKey}}}"" Fill=""{{DynamicResource TextPrimaryBrush}}"" Width=""20"" Height=""20"" Stretch=""Uniform""/>";
+        Clipboard.SetText(xaml);
+        ShowToast($"Copied Outline XAML for {_activeModalIcon.OutlineKey}");
+    }
+
+    private void OnCopyFilledXamlClick(object sender, RoutedEventArgs e)
+    {
+        if (_activeModalIcon == null) return;
+        var xaml = $@"<Path Data=""{{StaticResource {_activeModalIcon.FilledKey}}}"" Fill=""{{DynamicResource AccentBrush}}"" Width=""20"" Height=""20"" Stretch=""Uniform""/>";
+        Clipboard.SetText(xaml);
+        ShowToast($"Copied Filled XAML for {_activeModalIcon.FilledKey}");
+    }
+
+    private void OnCopySingleXamlClick(object sender, RoutedEventArgs e)
+    {
+        if (_activeModalIcon == null) return;
+        var xaml = $@"<Path Data=""{{StaticResource {_activeModalIcon.Key}}}"" Fill=""{{DynamicResource TextPrimaryBrush}}"" Width=""20"" Height=""20"" Stretch=""Uniform""/>";
+        Clipboard.SetText(xaml);
+        ShowToast($"Copied XAML for {_activeModalIcon.Key}");
     }
 
     private void OnCopyFullXamlClick(object sender, RoutedEventArgs e)
