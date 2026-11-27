@@ -1,5 +1,3 @@
-using System.IO;
-
 namespace Zidimi.Windows.Shell;
 
 /// <summary>Windows-backed file-system watcher with deterministic subscription cleanup.</summary>
@@ -15,11 +13,11 @@ public sealed class WindowsFileSystemWatcher : IFileSystemChangeWatcher
         RenamedEventHandler renamed,
         ErrorEventHandler error)
     {
-        ArgumentNullException.ThrowIfNull(paths);
-        ArgumentNullException.ThrowIfNull(created);
-        ArgumentNullException.ThrowIfNull(deleted);
-        ArgumentNullException.ThrowIfNull(renamed);
-        ArgumentNullException.ThrowIfNull(error);
+        if (paths is null) throw new ArgumentNullException(nameof(paths));
+        if (created is null) throw new ArgumentNullException(nameof(created));
+        if (deleted is null) throw new ArgumentNullException(nameof(deleted));
+        if (renamed is null) throw new ArgumentNullException(nameof(renamed));
+        if (error is null) throw new ArgumentNullException(nameof(error));
 
         if (_disposed)
             return;

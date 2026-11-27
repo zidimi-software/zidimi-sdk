@@ -1,6 +1,3 @@
-using System.Windows;
-using System.Windows.Controls;
-
 namespace Zidimi.UI.Wpf.Controls.GlassPanel;
 
 /// <summary>

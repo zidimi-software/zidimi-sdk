@@ -1,13 +1,8 @@
+using System.Collections;
+using System.Collections.Specialized;
 using System.Windows.Threading;
 using Zidimi.UI.Wpf.Animations;
 using Zidimi.UI.Wpf.Controls.ToolTip;
-using System.Collections;
-using System.Collections.Specialized;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Shapes;
 using Path = System.Windows.Shapes.Path;
 
 namespace Zidimi.UI.Wpf.Controls.Chart;
@@ -41,7 +36,7 @@ public class PieChartItem : DependencyObject
         set => SetValue(ValueProperty, value);
     }
 
-    private static object CoerceFinite(DependencyObject d, object baseValue) => double.IsFinite((double)baseValue) ? baseValue : 0.0;
+    private static object CoerceFinite(DependencyObject d, object baseValue) => NumericMath.IsFinite((double)baseValue) ? baseValue : 0.0;
 
     public Brush? Brush
     {
@@ -266,16 +261,16 @@ public class ZidimiPieChart : Control
     private static object CoerceUnit(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Clamp(value, 0, 0.9) : 0.0;
+        return NumericMath.IsFinite(value) ? NumericMath.Clamp(value, 0, 0.9) : 0.0;
     }
 
     private static object CoerceMaximumRenderedSlices(DependencyObject d, object baseValue)
-        => Math.Clamp((int)baseValue, 4, 100);
+        => NumericMath.Clamp((int)baseValue, 4, 100);
 
     private static object CoercePositiveFinite(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
+        return NumericMath.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
     }
 
     private static void OnRenderPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -302,9 +297,9 @@ public class ZidimiPieChart : Control
         // Canvas inside the template measures to (0, 0).
         // Ensure adequate space is measured for the circular pie area.
         double chartDimension = 120.0;
-        if (double.IsFinite(Height) && Height > 0)
+        if (NumericMath.IsFinite(Height) && Height > 0)
             chartDimension = Math.Max(chartDimension, Height);
-        else if (double.IsFinite(constraint.Height) && constraint.Height > 0 && !double.IsPositiveInfinity(constraint.Height))
+        else if (NumericMath.IsFinite(constraint.Height) && constraint.Height > 0 && !double.IsPositiveInfinity(constraint.Height))
             chartDimension = Math.Max(chartDimension, constraint.Height);
 
         if (LegendPlacement == Dock.Left || LegendPlacement == Dock.Right)
@@ -312,7 +307,7 @@ public class ZidimiPieChart : Control
             double minWidth = chartDimension + (ShowLegend ? 140.0 : 0.0);
             if (double.IsPositiveInfinity(constraint.Width))
                 desired.Width = Math.Max(desired.Width, minWidth);
-            else if (double.IsFinite(constraint.Width))
+            else if (NumericMath.IsFinite(constraint.Width))
                 desired.Width = Math.Min(constraint.Width, Math.Max(desired.Width, minWidth));
 
             if (double.IsPositiveInfinity(constraint.Height))
@@ -464,7 +459,7 @@ public class ZidimiPieChart : Control
         if (radius <= 0) return;
 
         Point center = new Point(width / 2.0, height / 2.0);
-        double holeRatio = Math.Clamp(HoleRatio, 0.0, 0.9);
+        double holeRatio = NumericMath.Clamp(HoleRatio, 0.0, 0.9);
         double innerRadius = radius * holeRatio;
 
         bool enableInteractions = _numericItems.Count <= 16;

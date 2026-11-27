@@ -1,9 +1,5 @@
 using Zidimi.UI.Wpf.Animations;
 using Zidimi.UI.Wpf.Controls.ToolTip;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Shapes;
 using Path = System.Windows.Shapes.Path;
 
 namespace Zidimi.UI.Wpf.Controls.Chart;
@@ -179,42 +175,42 @@ public class ZidimiGauge : Control
     }
 
     private static object CoerceFinite(DependencyObject d, object baseValue)
-        => double.IsFinite((double)baseValue) ? baseValue : 0.0;
+        => NumericMath.IsFinite((double)baseValue) ? baseValue : 0.0;
 
     private static object CoercePositiveFinite(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
+        return NumericMath.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
     }
 
     private static object CoerceSweep(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
         if (double.IsPositiveInfinity(value)) return 360.0;
-        return double.IsFinite(value) ? Math.Clamp(value, 0.0, 360.0) : 0.0;
+        return NumericMath.IsFinite(value) ? NumericMath.Clamp(value, 0.0, 360.0) : 0.0;
     }
 
     private static object CoerceMinimum(DependencyObject d, object baseValue)
     {
-        var value = double.IsFinite((double)baseValue) ? (double)baseValue : 0.0;
-        if (d is ZidimiGauge gauge && double.IsFinite(gauge.Maximum))
+        var value = NumericMath.IsFinite((double)baseValue) ? (double)baseValue : 0.0;
+        if (d is ZidimiGauge gauge && NumericMath.IsFinite(gauge.Maximum))
             return Math.Min(value, gauge.Maximum);
         return value;
     }
 
     private static object CoerceMaximum(DependencyObject d, object baseValue)
     {
-        var value = double.IsFinite((double)baseValue) ? (double)baseValue : 100.0;
-        if (d is ZidimiGauge gauge && double.IsFinite(gauge.Minimum))
+        var value = NumericMath.IsFinite((double)baseValue) ? (double)baseValue : 100.0;
+        if (d is ZidimiGauge gauge && NumericMath.IsFinite(gauge.Minimum))
             return Math.Max(value, gauge.Minimum);
         return value;
     }
 
     private static object CoerceValue(DependencyObject d, object baseValue)
     {
-        var value = double.IsFinite((double)baseValue) ? (double)baseValue : 0.0;
+        var value = NumericMath.IsFinite((double)baseValue) ? (double)baseValue : 0.0;
         if (d is ZidimiGauge gauge)
-            return Math.Clamp(value, gauge.Minimum, gauge.Maximum);
+            return NumericMath.Clamp(value, gauge.Minimum, gauge.Maximum);
         return value;
     }
 
@@ -236,8 +232,8 @@ public class ZidimiGauge : Control
     private void TriggerSweepAnimation(double targetValue)
     {
         double range = Maximum - Minimum;
-        double safeTarget = double.IsFinite(targetValue) ? targetValue : Minimum;
-        double norm = double.IsFinite(range) && range > 0 ? Math.Clamp((safeTarget - Minimum) / range, 0.0, 1.0) : 0.0;
+        double safeTarget = NumericMath.IsFinite(targetValue) ? targetValue : Minimum;
+        double norm = NumericMath.IsFinite(range) && range > 0 ? NumericMath.Clamp((safeTarget - Minimum) / range, 0.0, 1.0) : 0.0;
         double targetSweep = norm * SweepAngle;
 
         var anim = new System.Windows.Media.Animation.DoubleAnimation
@@ -254,7 +250,7 @@ public class ZidimiGauge : Control
     private void UpdateTooltip()
     {
         double range = Maximum - Minimum;
-        double norm = range > 0 ? Math.Clamp((Value - Minimum) / range, 0.0, 1.0) : 0.0;
+        double norm = range > 0 ? NumericMath.Clamp((Value - Minimum) / range, 0.0, 1.0) : 0.0;
         var progColor = ProgressBrush ?? (TryFindResource("AccentBrush") as Brush) ?? new SolidColorBrush(Color.FromRgb(0x00, 0x78, 0xD4));
 
         ToolTip = ZidimiToolTip.CreateChartBalloon(

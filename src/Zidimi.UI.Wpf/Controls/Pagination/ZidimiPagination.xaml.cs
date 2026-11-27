@@ -1,6 +1,3 @@
-using System.Windows;
-using System.Windows.Controls;
-
 namespace Zidimi.UI.Wpf.Controls.Pagination;
 
 public class PageChangedEventArgs : RoutedEventArgs
@@ -63,7 +60,7 @@ public class ZidimiPagination : Control
     private static object CoercePageIndex(DependencyObject d, object baseValue)
     {
         var pagination = (ZidimiPagination)d;
-        return Math.Clamp((int)baseValue, 1, Math.Max(1, pagination.TotalPages));
+        return NumericMath.Clamp((int)baseValue, 1, Math.Max(1, pagination.TotalPages));
     }
 
     private static void OnPageIndexChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -99,7 +96,7 @@ public class ZidimiPagination : Control
             _ => PageIndex
         };
 
-        target = Math.Clamp(target, 1, TotalPages);
+        target = NumericMath.Clamp(target, 1, TotalPages);
         if (target == PageIndex) return;
 
         SetCurrentValue(PageIndexProperty, target);

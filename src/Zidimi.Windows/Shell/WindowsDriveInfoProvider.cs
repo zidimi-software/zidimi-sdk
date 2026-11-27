@@ -23,7 +23,7 @@ public sealed class WindowsDriveInfoProvider : IDriveInfoProvider
                 var usedBytes = Math.Max(0, totalBytes - freeBytes);
                 var usedPercentage = totalBytes <= 0
                     ? 0d
-                    : Math.Clamp((double)usedBytes / totalBytes * 100d, 0d, 100d);
+                    : Math.Min(100d, Math.Max(0d, (double)usedBytes / totalBytes * 100d));
 
                 drives.Add(new DriveSpaceInfo(
                     DriveName: drive.Name,

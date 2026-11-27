@@ -1,9 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net8.0;net9.0;net10.0;net48</TargetFrameworks>
     <RootNamespace>Zidimi.Core</RootNamespace>
     <AssemblyName>Zidimi.Core</AssemblyName>
     <Product>Zidimi Core SDK</Product>
     <Description>Cross-platform foundation for Zidimi applications: MVVM, logging, settings, localization, formatting, and common utilities.</Description>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="System.Text.Json" />
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+    <PackageReference Include="System.Memory" />
+  </ItemGroup>
 </Project>

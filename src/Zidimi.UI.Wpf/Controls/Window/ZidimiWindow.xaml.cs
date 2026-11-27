@@ -1,6 +1,3 @@
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Shell;
 
 namespace Zidimi.UI.Wpf.Controls.Window;
@@ -21,7 +18,7 @@ public class ZidimiWindow : System.Windows.Window
         typeof(double),
         typeof(ZidimiWindow),
         new FrameworkPropertyMetadata(35d, OnChromeMetricChanged),
-        value => value is double height && double.IsFinite(height) && height >= 0d);
+        value => value is double height && NumericMath.IsFinite(height) && height >= 0d);
 
     public static readonly DependencyProperty ChromeResizeBorderThicknessProperty = DependencyProperty.Register(
         nameof(ChromeResizeBorderThickness),
@@ -198,7 +195,7 @@ public class ZidimiWindow : System.Windows.Window
     }
 
     private static bool IsFiniteAndNonNegative(double value)
-        => double.IsFinite(value) && value >= 0d;
+        => NumericMath.IsFinite(value) && value >= 0d;
 
     private static void OnChromeMetricChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         => ((ZidimiWindow)d).ApplyChrome();

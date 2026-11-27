@@ -1,12 +1,9 @@
+using System.Collections;
+using System.Collections.Specialized;
+using System.Windows.Shapes;
 using System.Windows.Threading;
 using Zidimi.UI.Wpf.Animations;
 using Zidimi.UI.Wpf.Controls.ToolTip;
-using System.Collections;
-using System.Collections.Specialized;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Shapes;
 using Path = System.Windows.Shapes.Path;
 
 namespace Zidimi.UI.Wpf.Controls.Chart;
@@ -180,12 +177,12 @@ public class ZidimiLineChart : Control
     private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => RequestRebuild();
 
     private static object CoerceMaximumRenderedPoints(DependencyObject d, object baseValue)
-        => Math.Clamp((int)baseValue, 16, 5000);
+        => NumericMath.Clamp((int)baseValue, 16, 5000);
 
     private static object CoercePositiveFinite(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
+        return NumericMath.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
     }
 
     private static void OnRenderPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

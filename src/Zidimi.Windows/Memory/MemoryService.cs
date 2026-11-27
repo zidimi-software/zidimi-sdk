@@ -34,7 +34,7 @@ public sealed class MemoryService : IMemoryService
 
     public MemoryTrimResult TrimProcessWorkingSet(int processId)
     {
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(processId);
+        if (processId <= 0) throw new ArgumentOutOfRangeException(nameof(processId));
 
         var processHandle = ProcessNative.OpenProcess(
             NativeProcessAccessRights.SetQuota | NativeProcessAccessRights.QueryInformation,

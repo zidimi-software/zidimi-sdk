@@ -1,7 +1,3 @@
-using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Controls;
-
 namespace Zidimi.UI.Wpf.Controls.Timeline;
 
 public enum TimelineStatus

@@ -38,7 +38,7 @@ public sealed class GlobalWindowHook : IDisposable
     {
         lock (_gate)
         {
-            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_disposed) throw new ObjectDisposedException((this).ToString());
             if (_hookHandle != IntPtr.Zero) return;
 
             _hookHandle = GlobalInputNative.SetWinEventHook(
@@ -59,7 +59,7 @@ public sealed class GlobalWindowHook : IDisposable
     {
         lock (_gate)
         {
-            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_disposed) throw new ObjectDisposedException((this).ToString());
             StopCore(throwOnFailure: true);
         }
     }

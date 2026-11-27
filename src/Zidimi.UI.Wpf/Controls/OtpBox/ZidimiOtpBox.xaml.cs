@@ -1,7 +1,3 @@
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-
 namespace Zidimi.UI.Wpf.Controls.OtpBox;
 
 public class CodeCompletedEventArgs : RoutedEventArgs
@@ -51,7 +47,7 @@ public class ZidimiOtpBox : Control
         RebuildBoxes();
     }
 
-    private static object CoerceLength(DependencyObject d, object baseValue) => Math.Clamp((int)baseValue, 3, 8);
+    private static object CoerceLength(DependencyObject d, object baseValue) => NumericMath.Clamp((int)baseValue, 3, 8);
 
     private static object CoerceCode(DependencyObject d, object baseValue)
     {

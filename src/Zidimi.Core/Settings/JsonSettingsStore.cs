@@ -14,13 +14,13 @@ public class JsonSettingsStore : ISettingsStore
 
     public JsonSettingsStore(string filePath)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
+        if (string.IsNullOrWhiteSpace(filePath)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(filePath));
         _filePath = filePath;
     }
 
     public T Get<T>(string key, T defaultValue)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        if (string.IsNullOrWhiteSpace(key)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(key));
         lock (_valuesGate)
         {
             if (!_values.TryGetValue(key, out var element)) return defaultValue;
@@ -38,20 +38,20 @@ public class JsonSettingsStore : ISettingsStore
 
     public void Set<T>(string key, T value)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        if (string.IsNullOrWhiteSpace(key)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(key));
         lock (_valuesGate)
             _values[key] = JsonSerializer.SerializeToElement(value, JsonOptions);
     }
 
     public bool HasKey(string key)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        if (string.IsNullOrWhiteSpace(key)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(key));
         lock (_valuesGate) return _values.ContainsKey(key);
     }
 
     public void Remove(string key)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        if (string.IsNullOrWhiteSpace(key)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(key));
         lock (_valuesGate) _values.Remove(key);
     }
 
@@ -64,7 +64,11 @@ public class JsonSettingsStore : ISettingsStore
 
             try
             {
+#if NETFRAMEWORK
+                using var stream = new FileStream(
+#else
                 await using var stream = new FileStream(
+#endif
                     _filePath,
                     FileMode.Open,
                     FileAccess.Read,
@@ -82,8 +86,8 @@ public class JsonSettingsStore : ISettingsStore
                 lock (_valuesGate)
                 {
                     _values.Clear();
-                    foreach (var (key, value) in loaded)
-                        _values[key] = value.Clone();
+                    foreach (var kvp in loaded)
+                        _values[kvp.Key] = kvp.Value.Clone();
                 }
             }
             catch (JsonException)
@@ -113,7 +117,11 @@ public class JsonSettingsStore : ISettingsStore
 
             try
             {
+#if NETFRAMEWORK
+                using (var stream = new FileStream(
+#else
                 await using (var stream = new FileStream(
+#endif
                     tempPath,
                     FileMode.CreateNew,
                     FileAccess.Write,
@@ -125,7 +133,12 @@ public class JsonSettingsStore : ISettingsStore
                     await stream.FlushAsync(cancellationToken).ConfigureAwait(false);
                 }
 
+#if NETFRAMEWORK
+                if (File.Exists(_filePath)) File.Delete(_filePath);
+                File.Move(tempPath, _filePath);
+#else
                 File.Move(tempPath, _filePath, overwrite: true);
+#endif
             }
             finally
             {

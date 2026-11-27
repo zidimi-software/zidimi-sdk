@@ -1,4 +1,3 @@
-using System.Windows;
 using Zidimi.UI.Wpf.Controls.Clock;
 
 namespace Zidimi.UI.Wpf.Tests;

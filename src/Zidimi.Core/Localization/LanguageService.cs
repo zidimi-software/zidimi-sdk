@@ -36,7 +36,7 @@ public sealed class LanguageService : ILanguageService
 
     public string GetString(string key, params object[] args)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(key);
+        if (string.IsNullOrWhiteSpace(key)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(key));
 
         string template;
 
@@ -66,7 +66,7 @@ public sealed class LanguageService : ILanguageService
 
     public void SetLanguage(string languageCode)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(languageCode);
+        if (string.IsNullOrWhiteSpace(languageCode)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(languageCode));
 
         var target = _languages.FirstOrDefault(
             language => language.Code.Equals(languageCode, StringComparison.OrdinalIgnoreCase));

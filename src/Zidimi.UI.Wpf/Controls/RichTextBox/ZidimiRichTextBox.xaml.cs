@@ -1,7 +1,5 @@
 using System.IO;
 using System.Text;
-using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Documents;
 using WpfButton = System.Windows.Controls.Button;
 using WpfScrollViewer = System.Windows.Controls.ScrollViewer;

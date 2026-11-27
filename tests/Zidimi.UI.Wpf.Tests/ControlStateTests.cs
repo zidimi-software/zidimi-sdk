@@ -240,7 +240,7 @@ public sealed class ControlStateTests
         await StaTestHost.RunAsync(() =>
         {
             var menu = new Zidimi.UI.Wpf.Controls.Menu.ZidimiContextMenu();
-            Assert.Equal(new CornerRadius(8), menu.CornerRadius);
+            Assert.Equal(new CornerRadius(7), menu.CornerRadius);
 
             var separator = new Zidimi.UI.Wpf.Controls.Menu.ZidimiMenuSeparator();
             Assert.Null(separator.Text);

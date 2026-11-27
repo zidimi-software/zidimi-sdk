@@ -1,4 +1,3 @@
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace Zidimi.UI.Wpf.Controls.ImageView;
@@ -21,13 +20,13 @@ internal static class ZidimiImageProcessor
     {
         if (source is not BitmapSource bitmap) return null;
 
-        brightness = Math.Clamp(brightness, -1, 1);
-        contrast = Math.Clamp(contrast, -1, 1);
-        saturation = Math.Clamp(saturation, 0, 2);
-        grayscale = Math.Clamp(grayscale, 0, 1);
-        sepia = Math.Clamp(sepia, 0, 1);
-        tintOpacity = Math.Clamp(tintOpacity, 0, 1);
-        blurRadius = Math.Clamp(double.IsFinite(blurRadius) ? blurRadius : 0, 0, 24);
+        brightness = NumericMath.Clamp(brightness, -1, 1);
+        contrast = NumericMath.Clamp(contrast, -1, 1);
+        saturation = NumericMath.Clamp(saturation, 0, 2);
+        grayscale = NumericMath.Clamp(grayscale, 0, 1);
+        sepia = NumericMath.Clamp(sepia, 0, 1);
+        tintOpacity = NumericMath.Clamp(tintOpacity, 0, 1);
+        blurRadius = NumericMath.Clamp(NumericMath.IsFinite(blurRadius) ? blurRadius : 0, 0, 24);
 
         bool hasColorEffect = Math.Abs(brightness) > 0.0001
                               || Math.Abs(contrast) > 0.0001
@@ -196,9 +195,9 @@ internal static class ZidimiImageProcessor
         else
         {
             double aFactor = a8 / 255.0;
-            r8 = (byte)Math.Clamp(Math.Round(r * aFactor), 0, a8);
-            g8 = (byte)Math.Clamp(Math.Round(g * aFactor), 0, a8);
-            b8 = (byte)Math.Clamp(Math.Round(b * aFactor), 0, a8);
+            r8 = (byte)NumericMath.Clamp(Math.Round(r * aFactor), 0, a8);
+            g8 = (byte)NumericMath.Clamp(Math.Round(g * aFactor), 0, a8);
+            b8 = (byte)NumericMath.Clamp(Math.Round(b * aFactor), 0, a8);
         }
     }
 
@@ -218,7 +217,7 @@ internal static class ZidimiImageProcessor
                         int sum = 0;
                         for (int k = -radius; k <= radius; k++)
                         {
-                            int sampleX = Math.Clamp(x + k, 0, width - 1);
+                            int sampleX = NumericMath.Clamp(x + k, 0, width - 1);
                             sum += source[row + sampleX * 4 + channel];
                         }
                         horizontal[row + x * 4 + channel] = (byte)(sum / diameter);
@@ -227,7 +226,7 @@ internal static class ZidimiImageProcessor
                 else
                 {
                     int sum = 0;
-                    for (int x = -radius; x <= radius; x++) sum += source[row + Math.Clamp(x, 0, width - 1) * 4 + channel];
+                    for (int x = -radius; x <= radius; x++) sum += source[row + NumericMath.Clamp(x, 0, width - 1) * 4 + channel];
                     for (int x = 0; x < width; x++)
                     {
                         horizontal[row + x * 4 + channel] = (byte)(sum / diameter);
@@ -258,7 +257,7 @@ internal static class ZidimiImageProcessor
                         int sum = 0;
                         for (int k = -radius; k <= radius; k++)
                         {
-                            int sampleY = Math.Clamp(y + k, 0, height - 1);
+                            int sampleY = NumericMath.Clamp(y + k, 0, height - 1);
                             sum += source[sampleY * stride + x * 4 + channel];
                         }
                         output[y * stride + x * 4 + channel] = (byte)(sum / diameter);
@@ -267,7 +266,7 @@ internal static class ZidimiImageProcessor
                 else
                 {
                     int sum = 0;
-                    for (int y = -radius; y <= radius; y++) sum += source[Math.Clamp(y, 0, height - 1) * stride + x * 4 + channel];
+                    for (int y = -radius; y <= radius; y++) sum += source[NumericMath.Clamp(y, 0, height - 1) * stride + x * 4 + channel];
                     for (int y = 0; y < height; y++)
                     {
                         output[y * stride + x * 4 + channel] = (byte)(sum / diameter);
@@ -314,7 +313,7 @@ internal static class ZidimiImageProcessor
                         float value = 0;
                         for (int k = -radius; k <= radius; k++)
                         {
-                            int sampleX = Math.Clamp(x + k, 0, width - 1);
+                            int sampleX = NumericMath.Clamp(x + k, 0, width - 1);
                             value += source[row + sampleX * 4 + channel] * kernel[k + radius];
                         }
                         horizontal[pixel + channel] = ClampByte(value);
@@ -333,7 +332,7 @@ internal static class ZidimiImageProcessor
                         float value = 0;
                         for (int k = -radius; k <= radius; k++)
                         {
-                            int sampleY = Math.Clamp(y + k, 0, height - 1);
+                            int sampleY = NumericMath.Clamp(y + k, 0, height - 1);
                             value += horizontal[sampleY * stride + x * 4 + channel] * kernel[k + radius];
                         }
                         output[pixel + channel] = ClampByte(value);
@@ -364,7 +363,7 @@ internal static class ZidimiImageProcessor
 
     private static byte[]? KawaseBlur(byte[] source, int width, int height, int stride, int radius, CancellationToken token)
     {
-        int passes = Math.Clamp(radius, 2, 6);
+        int passes = NumericMath.Clamp(radius, 2, 6);
         byte[] current = source;
         for (int pass = 0; pass < passes; pass++)
         {
@@ -402,7 +401,7 @@ internal static class ZidimiImageProcessor
 
     private static byte[]? DualKawaseBlur(byte[] source, int width, int height, int stride, int radius, CancellationToken token)
     {
-        int passes = Math.Clamp(radius, 2, 5);
+        int passes = NumericMath.Clamp(radius, 2, 5);
         byte[] current = source;
         for (int pass = 0; pass < passes; pass++)
         {
@@ -485,8 +484,8 @@ internal static class ZidimiImageProcessor
 
                 for (int k = 0; k < count; k++)
                 {
-                    int nx = Math.Clamp(x + dx[k], 0, width - 1);
-                    int ny = Math.Clamp(y + dy[k], 0, height - 1);
+                    int nx = NumericMath.Clamp(x + dx[k], 0, width - 1);
+                    int ny = NumericMath.Clamp(y + dy[k], 0, height - 1);
                     int srcIdx = ny * stride + nx * 4;
                     sumB += source[srcIdx];
                     sumG += source[srcIdx + 1];
@@ -509,7 +508,7 @@ internal static class ZidimiImageProcessor
         var output = new byte[source.Length];
         double cx = width / 2.0;
         double cy = height / 2.0;
-        int samples = Math.Clamp(radius * 2, 6, 24);
+        int samples = NumericMath.Clamp(radius * 2, 6, 24);
         double strength = Math.Min(0.5, radius * 0.04);
 
         for (int y = 0; y < height; y++)
@@ -527,8 +526,8 @@ internal static class ZidimiImageProcessor
                 for (int i = 0; i < samples; i++)
                 {
                     double factor = 1.0 - strength * (i / (double)samples);
-                    int sx = Math.Clamp((int)(cx + dx * factor), 0, width - 1);
-                    int sy = Math.Clamp((int)(cy + dy * factor), 0, height - 1);
+                    int sx = NumericMath.Clamp((int)(cx + dx * factor), 0, width - 1);
+                    int sy = NumericMath.Clamp((int)(cy + dy * factor), 0, height - 1);
                     int srcIdx = sy * stride + sx * 4;
                     sumB += source[srcIdx];
                     sumG += source[srcIdx + 1];
@@ -549,7 +548,7 @@ internal static class ZidimiImageProcessor
     private static byte[]? BilateralBlur(byte[] source, int width, int height, int stride, int radius, CancellationToken token)
     {
         var output = new byte[source.Length];
-        int r = Math.Clamp(radius, 1, 8);
+        int r = NumericMath.Clamp(radius, 1, 8);
         double sigmaSpace = Math.Max(1.0, r / 2.0);
         double sigmaColor = 28.0;
         double twoSpaceSq = 2.0 * sigmaSpace * sigmaSpace;
@@ -580,13 +579,13 @@ internal static class ZidimiImageProcessor
 
                 for (int dy = -r; dy <= r; dy++)
                 {
-                    int ny = Math.Clamp(y + dy, 0, height - 1);
+                    int ny = NumericMath.Clamp(y + dy, 0, height - 1);
                     int nRow = ny * stride;
                     int weightRowOffset = (dy + r) * dim + r;
 
                     for (int dx = -r; dx <= r; dx++)
                     {
-                        int nx = Math.Clamp(x + dx, 0, width - 1);
+                        int nx = NumericMath.Clamp(x + dx, 0, width - 1);
                         int srcIdx = nRow + nx * 4;
 
                         int db = source[srcIdx] - centerB;
@@ -628,7 +627,7 @@ internal static class ZidimiImageProcessor
     private static byte[]? SurfaceBlur(byte[] source, int width, int height, int stride, int radius, CancellationToken token)
     {
         var output = new byte[source.Length];
-        int r = Math.Clamp(radius, 1, 8);
+        int r = NumericMath.Clamp(radius, 1, 8);
         int threshold = 24;
 
         for (int y = 0; y < height; y++)
@@ -646,12 +645,12 @@ internal static class ZidimiImageProcessor
 
                 for (int dy = -r; dy <= r; dy++)
                 {
-                    int ny = Math.Clamp(y + dy, 0, height - 1);
+                    int ny = NumericMath.Clamp(y + dy, 0, height - 1);
                     int nRow = ny * stride;
 
                     for (int dx = -r; dx <= r; dx++)
                     {
-                        int nx = Math.Clamp(x + dx, 0, width - 1);
+                        int nx = NumericMath.Clamp(x + dx, 0, width - 1);
                         int srcIdx = nRow + nx * 4;
 
                         int db = Math.Abs(source[srcIdx] - centerB);
@@ -692,7 +691,7 @@ internal static class ZidimiImageProcessor
     private static byte[]? MedianBlur(byte[] source, int width, int height, int stride, int radius, CancellationToken token)
     {
         var output = new byte[source.Length];
-        int r = Math.Clamp(radius, 1, 4);
+        int r = NumericMath.Clamp(radius, 1, 4);
         int count = (r * 2 + 1) * (r * 2 + 1);
         var bVals = new byte[count];
         var gVals = new byte[count];
@@ -711,11 +710,11 @@ internal static class ZidimiImageProcessor
 
                 for (int dy = -r; dy <= r; dy++)
                 {
-                    int ny = Math.Clamp(y + dy, 0, height - 1);
+                    int ny = NumericMath.Clamp(y + dy, 0, height - 1);
                     int nRow = ny * stride;
                     for (int dx = -r; dx <= r; dx++)
                     {
-                        int nx = Math.Clamp(x + dx, 0, width - 1);
+                        int nx = NumericMath.Clamp(x + dx, 0, width - 1);
                         int srcIdx = nRow + nx * 4;
                         bVals[n] = source[srcIdx];
                         gVals[n] = source[srcIdx + 1];
@@ -752,5 +751,5 @@ internal static class ZidimiImageProcessor
     }
 
     private static double Lerp(double from, double to, double amount) => from + (to - from) * amount;
-    private static byte ClampByte(double value) => (byte)Math.Clamp(Math.Round(value), 0, 255);
+    private static byte ClampByte(double value) => (byte)NumericMath.Clamp(Math.Round(value), 0, 255);
 }

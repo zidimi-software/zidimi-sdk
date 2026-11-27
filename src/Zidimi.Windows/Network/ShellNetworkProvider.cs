@@ -1,4 +1,3 @@
-using System.IO;
 using System.Runtime.InteropServices;
 using Zidimi.Windows.Interop.Network;
 
@@ -26,7 +25,13 @@ public class ShellNetworkProvider : IShellNetworkProvider
                 var discoveredServersTask = Task.Run(EnumerateServers);
                 try
                 {
+#if NETFRAMEWORK
+                    var completed = await Task.WhenAny(discoveredServersTask, Task.Delay(500));
+                    if (completed != discoveredServersTask) throw new TimeoutException();
+                    var discoveredServers = await discoveredServersTask;
+#else
                     var discoveredServers = await discoveredServersTask.WaitAsync(TimeSpan.FromMilliseconds(500));
+#endif
                     foreach (var server in discoveredServers)
                         computers[server.Name] = server;
                 }
@@ -49,7 +54,7 @@ public class ShellNetworkProvider : IShellNetworkProvider
                 {
                     if (share.Path.StartsWith(@"\\"))
                     {
-                        var parts = share.Path.TrimStart('\\').Split('\\', StringSplitOptions.RemoveEmptyEntries);
+                        var parts = share.Path.TrimStart('\\').Split(new[] { '\\' }, StringSplitOptions.RemoveEmptyEntries);
                         if (parts.Length > 0 && !computers.ContainsKey(parts[0]))
                         {
                             computers[parts[0]] = new NetworkComputerInfo(parts[0], $@"\\{parts[0]}");
@@ -143,7 +148,7 @@ public class ShellNetworkProvider : IShellNetworkProvider
                             // STYPE_DISKTREE = 0; ignore hidden admin shares like C$, ADMIN$, IPC$
                             if (info.shi1_type == NetworkResourceNative.STYPE_DISKTREE &&
                                 !string.IsNullOrWhiteSpace(info.shi1_netname) &&
-                                !info.shi1_netname.EndsWith('$'))
+                                !info.shi1_netname.EndsWith("$", StringComparison.Ordinal))
                             {
                                 shares.Add(new NetworkShareInfo(
                                     info.shi1_netname,

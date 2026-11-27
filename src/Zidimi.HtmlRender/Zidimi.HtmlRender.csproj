@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFrameworks>net8.0-windows;net9.0-windows;net10.0-windows;net48</TargetFrameworks>
     <OutputType>Library</OutputType>
     <RootNamespace>Zidimi.HtmlRender</RootNamespace>
     <AssemblyName>Zidimi.HtmlRender</AssemblyName>
@@ -22,5 +22,9 @@
 
   <ItemGroup>
     <PackageReference Include="HtmlKit" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Net.Http" />
   </ItemGroup>
 </Project>

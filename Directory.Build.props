@@ -17,4 +17,8 @@
   <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows')) == false">
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="PolySharp" PrivateAssets="all" />
+  </ItemGroup>
 </Project>

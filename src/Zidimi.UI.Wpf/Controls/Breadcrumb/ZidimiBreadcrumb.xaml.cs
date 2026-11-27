@@ -1,7 +1,4 @@
 using System.Collections.ObjectModel;
-using System.IO;
-using System.Windows;
-using System.Windows.Controls;
 
 namespace Zidimi.UI.Wpf.Controls.Breadcrumb;
 
@@ -109,7 +106,7 @@ public class ZidimiBreadcrumb : Control
         }
 
         var remainder = string.IsNullOrEmpty(root) ? normalized : normalized[root.Length..];
-        foreach (var part in remainder.Split('\\', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var part in remainder.Split(new[] { '\\' }, StringSplitOptions.RemoveEmptyEntries))
         {
             current = string.IsNullOrEmpty(current) ? part : System.IO.Path.Combine(current, part);
             Segments.Add(new BreadcrumbSegment(part, current, index++));

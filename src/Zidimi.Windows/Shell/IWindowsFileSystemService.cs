@@ -1,5 +1,3 @@
-using System.IO;
-
 namespace Zidimi.Windows.Shell;
 
 /// <summary>

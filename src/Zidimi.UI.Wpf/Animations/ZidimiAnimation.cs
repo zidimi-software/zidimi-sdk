@@ -1,5 +1,3 @@
-using System.Windows;
-
 namespace Zidimi.UI.Wpf.Animations;
 
 /// <summary>

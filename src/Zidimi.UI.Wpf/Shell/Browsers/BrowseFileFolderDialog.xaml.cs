@@ -1,11 +1,6 @@
 using System.Collections.ObjectModel;
 using System.IO;
-using System.Runtime.InteropServices;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
 using System.Windows.Interop;
-using System.Windows.Media;
 using Zidimi.UI.Wpf.Controls.Window;
 using Zidimi.UI.Wpf.Shell.Localization;
 using Zidimi.Windows.Shell;
@@ -88,7 +83,9 @@ public partial class BrowseFileFolderDialog : ZidimiWindow
 
             if (SelectedPath.Contains(';'))
             {
-                return SelectedPath.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                return SelectedPath.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(part => part.Trim())
+                    .Where(part => part.Length > 0)
                     .ToList();
             }
 

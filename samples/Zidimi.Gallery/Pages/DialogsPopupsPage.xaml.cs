@@ -1,11 +1,11 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using Zidimi.Gallery.Controls;
 using Zidimi.UI.Wpf.Controls.MessageBox;
+using Zidimi.UI.Wpf.Controls.NotifyIcon;
 using Zidimi.UI.Wpf.Controls.ToastPopup;
 using Zidimi.UI.Wpf.Controls.TrayPopup;
-using Zidimi.UI.Wpf.Controls.NotifyIcon;
-using System.Windows.Media;
 
 namespace Zidimi.Gallery.Pages;
 

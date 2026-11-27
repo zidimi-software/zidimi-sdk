@@ -211,7 +211,11 @@ public sealed class RegistryService : IRegistryService
             var tempPath = outputJsonPath + ".tmp." + Guid.NewGuid().ToString("N");
             try
             {
+#if NETFRAMEWORK
+                using (var stream = new FileStream(
+#else
                 await using (var stream = new FileStream(
+#endif
                     tempPath,
                     FileMode.CreateNew,
                     FileAccess.Write,
@@ -227,7 +231,12 @@ public sealed class RegistryService : IRegistryService
                     await stream.FlushAsync(cancellationToken).ConfigureAwait(false);
                 }
 
+#if NETFRAMEWORK
+                if (File.Exists(outputJsonPath)) File.Delete(outputJsonPath);
+                File.Move(tempPath, outputJsonPath);
+#else
                 File.Move(tempPath, outputJsonPath, overwrite: true);
+#endif
             }
             finally
             {

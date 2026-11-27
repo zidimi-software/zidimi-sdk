@@ -1,10 +1,7 @@
-using Zidimi.UI.Wpf.Animations;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Threading;
+using Zidimi.UI.Wpf.Animations;
 
 namespace Zidimi.UI.Wpf.Controls.Carousel;
 
@@ -234,7 +231,7 @@ public class ZidimiCarousel : ItemsControl
         if (carousel.Items.Count == 0)
             return 0;
 
-        return Math.Clamp((int)baseValue, 0, carousel.Items.Count - 1);
+        return NumericMath.Clamp((int)baseValue, 0, carousel.Items.Count - 1);
     }
 
     private static bool IsPositiveInterval(object value)

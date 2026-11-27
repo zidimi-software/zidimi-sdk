@@ -1,7 +1,3 @@
-using System.Windows;
-using System.Windows.Controls.Primitives;
-using System.Windows.Media;
-
 namespace Zidimi.UI.Wpf.Controls.ScrollBar;
 
 /// <summary>

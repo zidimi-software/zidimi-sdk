@@ -1,9 +1,4 @@
 using System.IO;
-using System.Windows.Media;
-using System.Windows.Threading;
-using Zidimi.UI.Wpf.Shell.Icons;
-using Zidimi.UI.Wpf.Shell.Localization;
-using Zidimi.Windows.Network;
 using Zidimi.Windows.Shell;
 
 namespace Zidimi.UI.Wpf.Shell.Browsers;
@@ -144,7 +139,7 @@ public partial class FileSystemTreeItem
                 child.FullPath.StartsWith(oldParentPath, StringComparison.OrdinalIgnoreCase))
             {
                 var oldChildPath = child.FullPath;
-                child.FullPath = string.Concat(newParentPath, child.FullPath.AsSpan(oldParentPath.Length));
+                child.FullPath = string.Concat(newParentPath, child.FullPath.Substring(oldParentPath.Length));
                 if (child.Tag is string tagStr && string.Equals(tagStr, oldChildPath, StringComparison.OrdinalIgnoreCase))
                 {
                     child.Tag = child.FullPath;

@@ -1,8 +1,5 @@
-using Zidimi.UI.Wpf.Controls.Window;
 using System.ComponentModel;
-using System.Windows;
-using System.Windows.Input;
-using System.Windows.Media;
+using Zidimi.UI.Wpf.Controls.Window;
 
 namespace Zidimi.UI.Wpf.Controls.MessageBox;
 

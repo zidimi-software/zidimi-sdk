@@ -1,7 +1,3 @@
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-
 namespace Zidimi.UI.Wpf.Controls.PasswordBox;
 
 /// <summary>Password input box with an integrated show/hide toggle.</summary>

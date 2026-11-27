@@ -1,8 +1,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Reflection;
-using System.Windows;
-using System.Windows.Media;
+using System.Runtime.InteropServices;
 using System.Windows.Media.Effects;
 using Zidimi.Windows.Graphics;
 
@@ -98,7 +97,7 @@ internal sealed class ZidimiGpuImageEffect : ShaderEffect
 
     private static PixelShader? CreateShader()
     {
-        if (!OperatingSystem.IsWindows() || RenderCapability.Tier < 0x10000)
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows) || RenderCapability.Tier < 0x10000)
             return null;
 
         try

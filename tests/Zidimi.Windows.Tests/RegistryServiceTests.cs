@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Microsoft.Win32;
-using Win32Registry = Microsoft.Win32.Registry;
 using Zidimi.Windows.Registry;
+using Win32Registry = Microsoft.Win32.Registry;
 
 namespace Zidimi.Windows.Tests;
 

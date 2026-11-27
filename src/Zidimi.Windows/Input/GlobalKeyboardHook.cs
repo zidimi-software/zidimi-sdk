@@ -22,7 +22,7 @@ public sealed class GlobalKeyboardHook : NativeHookBase
     public void RegisterHotKey(GlobalKeyModifiers modifiers, int virtualKeyCode, Action callback)
     {
         ThrowIfDisposed();
-        ArgumentNullException.ThrowIfNull(callback);
+        if (callback is null) throw new ArgumentNullException(nameof(callback));
         if (virtualKeyCode is < 0 or > 0xFF) throw new ArgumentOutOfRangeException(nameof(virtualKeyCode));
 
         lock (_hotKeyGate)

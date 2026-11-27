@@ -1,5 +1,3 @@
-using System.IO;
-
 namespace Zidimi.Windows.Shell;
 
 /// <summary>Abstraction over Windows file-system change notifications used by UI consumers.</summary>

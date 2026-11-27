@@ -1,4 +1,5 @@
 using System.IO;
+using Zidimi.Core.Helpers;
 using Zidimi.Windows.Shell;
 
 namespace Zidimi.UI.Wpf.Shell.Browsers;
@@ -183,7 +184,7 @@ internal static class FileSystemBrowserOperations
     }
 
     private static string NormalizePath(string path)
-        => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+        => PathHelper.NormalizePath(path);
 
     private static bool PathsEqual(string left, string right)
         => string.Equals(left, right, StringComparison.OrdinalIgnoreCase);
@@ -192,7 +193,7 @@ internal static class FileSystemBrowserOperations
     {
         if (PathsEqual(ancestor, candidate)) return true;
 
-        string prefix = ancestor.EndsWith(Path.DirectorySeparatorChar)
+        string prefix = ancestor.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal)
             ? ancestor
             : ancestor + Path.DirectorySeparatorChar;
 

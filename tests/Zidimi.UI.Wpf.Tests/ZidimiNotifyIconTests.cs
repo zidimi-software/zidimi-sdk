@@ -1,4 +1,3 @@
-using System.Windows.Controls;
 using System.Windows.Input;
 using Zidimi.UI.Wpf.Controls.Menu;
 using Zidimi.UI.Wpf.Controls.NotifyIcon;

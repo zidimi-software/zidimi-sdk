@@ -15,8 +15,8 @@ public sealed class FileAppLogger : IAppLogger, IAsyncDisposable, IDisposable
 
     public FileAppLogger(string logDirectory, string appPrefix = "zidimi", LogLevel minLevel = LogLevel.Information)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(logDirectory);
-        ArgumentException.ThrowIfNullOrWhiteSpace(appPrefix);
+        if (string.IsNullOrWhiteSpace(logDirectory)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(logDirectory));
+        if (string.IsNullOrWhiteSpace(appPrefix)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(appPrefix));
         _logDirectory = logDirectory;
         _appPrefix = appPrefix;
         _minLevel = minLevel;
@@ -81,7 +81,12 @@ public sealed class FileAppLogger : IAppLogger, IAsyncDisposable, IDisposable
         {
             Directory.CreateDirectory(_logDirectory);
             string filePath = Path.Combine(_logDirectory, $"{_appPrefix}_{DateTime.Now:yyyyMMdd}.log");
+#if NETFRAMEWORK
+            File.AppendAllLines(filePath, entries, Encoding.UTF8);
+            await Task.CompletedTask.ConfigureAwait(false);
+#else
             await File.AppendAllLinesAsync(filePath, entries, Encoding.UTF8).ConfigureAwait(false);
+#endif
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Security.SecurityException or ArgumentException or NotSupportedException)
         {

@@ -59,7 +59,7 @@ public static class ByteSizeFormatter
             return false;
 
         double scaled = value * multiplier;
-        if (!double.IsFinite(scaled) || scaled < long.MinValue || scaled > long.MaxValue)
+        if (double.IsNaN(scaled) || double.IsInfinity(scaled) || scaled < long.MinValue || scaled > long.MaxValue)
             return false;
 
         bytes = checked((long)Math.Round(scaled, MidpointRounding.AwayFromZero));

@@ -1,4 +1,3 @@
-using System.IO;
 using System.Runtime.InteropServices;
 using Zidimi.Windows.Interop.Shell;
 
@@ -114,7 +113,7 @@ public sealed class WindowsFileSystemService : IWindowsFileSystemService
 
     public void CreateDirectory(string path)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(path));
         Directory.CreateDirectory(path);
     }
 

@@ -54,6 +54,12 @@ public static class PathHelper
             return false;
         }
 
+#if NETFRAMEWORK
+        var parentWithSep = parent.EndsWith(Path.DirectorySeparatorChar.ToString(), StringComparison.Ordinal)
+            ? parent
+            : parent + Path.DirectorySeparatorChar;
+        return child.StartsWith(parentWithSep, StringComparison.OrdinalIgnoreCase) && child.Length > parentWithSep.Length;
+#else
         var relativePath = Path.GetRelativePath(parent, child);
 
         if (relativePath is "." or "")
@@ -64,6 +70,7 @@ public static class PathHelper
         return !relativePath.Equals("..", StringComparison.Ordinal)
             && !relativePath.StartsWith($"..{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
             && !Path.IsPathRooted(relativePath);
+#endif
     }
 
     public static void EnsureDirectoryExists(string path, bool pathIsDirectory = false)

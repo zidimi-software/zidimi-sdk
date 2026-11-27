@@ -1,13 +1,10 @@
-using System.Windows.Threading;
-using Zidimi.UI.Wpf.Animations;
-using Zidimi.UI.Wpf.Controls.ToolTip;
 using System.Collections;
 using System.Collections.Specialized;
 using System.Globalization;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Shapes;
+using System.Windows.Threading;
+using Zidimi.UI.Wpf.Animations;
+using Zidimi.UI.Wpf.Controls.ToolTip;
 
 namespace Zidimi.UI.Wpf.Controls.Chart;
 
@@ -37,7 +34,7 @@ public class BarChartItem : DependencyObject
         set => SetValue(ValueProperty, value);
     }
 
-    private static object CoerceFinite(DependencyObject d, object baseValue) => double.IsFinite((double)baseValue) ? baseValue : 0.0;
+    private static object CoerceFinite(DependencyObject d, object baseValue) => NumericMath.IsFinite((double)baseValue) ? baseValue : 0.0;
 
     public Brush? Brush
     {
@@ -201,12 +198,12 @@ public class ZidimiBarChart : Control
     private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => RequestRebuild();
 
     private static object CoerceMaximumRenderedBars(DependencyObject d, object baseValue)
-        => Math.Clamp((int)baseValue, 8, 2000);
+        => NumericMath.Clamp((int)baseValue, 8, 2000);
 
     private static object CoercePositiveFinite(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
+        return NumericMath.IsFinite(value) ? Math.Max(0.1, value) : 0.1;
     }
 
     private static void OnRenderPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

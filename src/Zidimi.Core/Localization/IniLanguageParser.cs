@@ -17,13 +17,13 @@ public static class IniLanguageParser
             var trimmed = line.Trim();
 
             if (string.IsNullOrWhiteSpace(trimmed)
-                || trimmed.StartsWith(';')
-                || trimmed.StartsWith('#'))
+                || trimmed.StartsWith(";", StringComparison.Ordinal)
+                || trimmed.StartsWith("#", StringComparison.Ordinal))
             {
                 continue;
             }
 
-            if (trimmed.StartsWith('[') && trimmed.EndsWith(']'))
+            if (trimmed.StartsWith("[", StringComparison.Ordinal) && trimmed.EndsWith("]", StringComparison.Ordinal))
             {
                 currentSection = trimmed[1..^1].Trim();
                 continue;
@@ -37,8 +37,8 @@ public static class IniLanguageParser
 
             var key = trimmed[..equalsIndex].Trim();
             var value = trimmed[(equalsIndex + 1)..].Trim()
-                .Replace(@"\n", "\n", StringComparison.Ordinal)
-                .Replace(@"\t", "\t", StringComparison.Ordinal);
+                .Replace(@"\n", "\n")
+                .Replace(@"\t", "\t");
 
             values[key] = value;
 
@@ -56,10 +56,16 @@ public static class IniLanguageParser
         string filePath,
         CancellationToken cancellationToken = default)
     {
+#if NETFRAMEWORK
+        cancellationToken.ThrowIfCancellationRequested();
+        var content = File.ReadAllText(filePath, Encoding.UTF8);
+        await Task.CompletedTask.ConfigureAwait(false);
+#else
         var content = await File.ReadAllTextAsync(
             filePath,
             Encoding.UTF8,
             cancellationToken).ConfigureAwait(false);
+#endif
 
         return Parse(content);
     }

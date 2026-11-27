@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFrameworks>net8.0-windows;net9.0-windows;net10.0-windows;net48</TargetFrameworks>
     <RootNamespace>Zidimi.UI.Wpf</RootNamespace>
     <AssemblyName>Zidimi.UI.Wpf</AssemblyName>
     <UseWPF>true</UseWPF>

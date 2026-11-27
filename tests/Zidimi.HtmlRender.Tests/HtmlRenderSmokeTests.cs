@@ -1,6 +1,3 @@
-using System;
-using System.Threading;
-using System.Threading.Tasks;
 using Xunit;
 using WinFormsRender = Zidimi.HtmlRender.WinForms.HtmlRender;
 using WpfRender = Zidimi.HtmlRender.Wpf.HtmlRender;

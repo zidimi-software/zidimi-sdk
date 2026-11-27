@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
-using System.Threading;
 using Zidimi.Windows.Interop.Input;
 using Zidimi.Windows.Interop.Processes;
 
@@ -43,7 +42,7 @@ public sealed class GlobalRawInputHook : IDisposable
     {
         lock (_gate)
         {
-            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_disposed) throw new ObjectDisposedException((this).ToString());
             if (_windowHandle != IntPtr.Zero) return;
             if (_thread is { IsAlive: true }) return;
 
@@ -62,7 +61,7 @@ public sealed class GlobalRawInputHook : IDisposable
     {
         lock (_gate)
         {
-            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_disposed) throw new ObjectDisposedException((this).ToString());
             StopCore();
         }
     }

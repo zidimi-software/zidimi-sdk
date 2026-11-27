@@ -30,7 +30,11 @@ public sealed class SystemHardwareInfoProvider : ISystemHardwareInfoProvider
             UserName: Environment.UserName,
             GraphicsAdapterName: ReadFirstWmiValue("SELECT Name FROM Win32_VideoController", "Name")
                 ?? "Standard Graphics Adapter",
+#if NETFRAMEWORK
+            SystemUptime: TimeSpan.FromMilliseconds((uint)Environment.TickCount));
+#else
             SystemUptime: TimeSpan.FromMilliseconds(Environment.TickCount64));
+#endif
     }
 
     private static string? ReadFirstWmiValue(string query, string propertyName)

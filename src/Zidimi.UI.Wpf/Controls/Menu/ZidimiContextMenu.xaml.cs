@@ -1,6 +1,3 @@
-using System.Windows;
-using System.Windows.Controls;
-
 namespace Zidimi.UI.Wpf.Controls.Menu;
 
 /// <summary>
@@ -13,7 +10,7 @@ public class ZidimiContextMenu : System.Windows.Controls.ContextMenu
             nameof(CornerRadius),
             typeof(CornerRadius),
             typeof(ZidimiContextMenu),
-            new PropertyMetadata(new CornerRadius(8)));
+            new PropertyMetadata(new CornerRadius(7)));
 
     public CornerRadius CornerRadius
     {

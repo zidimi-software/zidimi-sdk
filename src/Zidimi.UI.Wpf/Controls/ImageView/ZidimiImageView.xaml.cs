@@ -1,10 +1,5 @@
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Zidimi.UI.Wpf.Animations;
-using Zidimi.UI.Wpf.Helpers;
 
 namespace Zidimi.UI.Wpf.Controls.ImageView;
 
@@ -569,7 +564,7 @@ public class ZidimiImageView : ContentControl
         scale = Math.Min(scale, height / Math.Max(1e-9, tl + bl));
         scale = Math.Min(scale, height / Math.Max(1e-9, tr + br));
         if (double.IsNaN(scale) || double.IsInfinity(scale)) scale = 1.0;
-        scale = Math.Clamp(scale, 0.0, 1.0);
+        scale = NumericMath.Clamp(scale, 0.0, 1.0);
 
         return new CornerRadius(tl * scale, tr * scale, br * scale, bl * scale);
     }
@@ -577,19 +572,19 @@ public class ZidimiImageView : ContentControl
     private static object CoerceNonNegativeFinite(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Max(0, value) : 0.0;
+        return NumericMath.IsFinite(value) ? Math.Max(0, value) : 0.0;
     }
 
     private static object CoerceUnit(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Clamp(value, 0, 1) : 0.0;
+        return NumericMath.IsFinite(value) ? NumericMath.Clamp(value, 0, 1) : 0.0;
     }
 
     private static object CoerceSignedUnit(DependencyObject d, object baseValue)
     {
         var value = (double)baseValue;
-        return double.IsFinite(value) ? Math.Clamp(value, -1, 1) : 0.0;
+        return NumericMath.IsFinite(value) ? NumericMath.Clamp(value, -1, 1) : 0.0;
     }
 
     protected override void OnVisualParentChanged(DependencyObject? oldParent)

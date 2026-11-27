@@ -1,8 +1,5 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using Zidimi.UI.Wpf.Shell.Localization;
 
 namespace Zidimi.UI.Wpf.Shell.Browsers;

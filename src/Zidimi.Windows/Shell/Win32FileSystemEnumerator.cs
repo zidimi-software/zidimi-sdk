@@ -1,5 +1,3 @@
-using System.IO;
-using System.Runtime.InteropServices;
 using Zidimi.Windows.Interop.Shell;
 
 namespace Zidimi.Windows.Shell;

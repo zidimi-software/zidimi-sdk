@@ -6,3 +6,4 @@ global using System.Windows.Controls.Primitives;
 global using System.Windows.Data;
 global using System.Windows.Input;
 global using System.Windows.Media;
+global using Zidimi.UI.Wpf.Helpers;

@@ -138,6 +138,6 @@ internal sealed class FileSystemBrowserController : IDisposable
 
     private void ThrowIfDisposed()
     {
-        ObjectDisposedException.ThrowIf(_disposed, this);
+        if (_disposed) throw new ObjectDisposedException((this).ToString());
     }
 }

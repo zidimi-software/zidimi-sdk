@@ -1,10 +1,6 @@
 using System.Collections.ObjectModel;
-using System.IO;
-using Zidimi.Core.Mvvm;
-using System.Windows.Media;
 using System.Windows.Threading;
-using Zidimi.UI.Wpf.Shell.Icons;
-using Zidimi.UI.Wpf.Shell.Localization;
+using Zidimi.Core.Mvvm;
 using Zidimi.Windows.Network;
 using Zidimi.Windows.Shell;
 

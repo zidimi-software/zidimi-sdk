@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Documents;
 using Zidimi.UI.Wpf.Controls.RichTextBox;
 
 namespace Zidimi.UI.Wpf.Tests;

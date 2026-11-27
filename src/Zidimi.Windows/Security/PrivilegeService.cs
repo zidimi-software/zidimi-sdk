@@ -23,7 +23,11 @@ public sealed class PrivilegeService : IPrivilegeService
         string? executablePath = null,
         string? arguments = null)
     {
+#if NETFRAMEWORK
+        var path = executablePath ?? System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
+#else
         var path = executablePath ?? Environment.ProcessPath;
+#endif
 
         if (string.IsNullOrWhiteSpace(path))
         {
@@ -61,7 +65,7 @@ public sealed class PrivilegeService : IPrivilegeService
 
     public PrivilegeOperationResult EnablePrivilege(string privilegeName)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(privilegeName);
+        if (string.IsNullOrWhiteSpace(privilegeName)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(privilegeName));
 
         if (!SecurityNative.OpenProcessToken(
                 ProcessNative.GetCurrentProcess(),

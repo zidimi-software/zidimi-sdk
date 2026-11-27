@@ -11,7 +11,11 @@ public class ObservableRangeCollection<T> : ObservableCollection<T>
 {
     public void AddRange(IEnumerable<T> items)
     {
-        ArgumentNullException.ThrowIfNull(items);
+#if NETFRAMEWORK
+        if (items is null) throw new ArgumentNullException(nameof(items));
+#else
+        if (items is null) throw new ArgumentNullException(nameof(items));
+#endif
 
         var added = ReferenceEquals(items, this)
             ? items.ToArray()
@@ -29,7 +33,11 @@ public class ObservableRangeCollection<T> : ObservableCollection<T>
 
     public void ReplaceAll(IEnumerable<T> items)
     {
-        ArgumentNullException.ThrowIfNull(items);
+#if NETFRAMEWORK
+        if (items is null) throw new ArgumentNullException(nameof(items));
+#else
+        if (items is null) throw new ArgumentNullException(nameof(items));
+#endif
         var replacement = ReferenceEquals(items, this)
             ? items.ToArray()
             : items as ICollection<T> ?? items.ToArray();

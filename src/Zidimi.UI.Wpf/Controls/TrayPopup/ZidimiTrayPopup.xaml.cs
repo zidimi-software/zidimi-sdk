@@ -1,7 +1,3 @@
-using System.Windows;
-using System.Windows.Controls.Primitives;
-using System.Windows.Input;
-
 namespace Zidimi.UI.Wpf.Controls.TrayPopup;
 
 public partial class ZidimiTrayPopup : Popup

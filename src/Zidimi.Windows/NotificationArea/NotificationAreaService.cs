@@ -106,7 +106,7 @@ public sealed class NotificationAreaService : INotificationAreaService
         data.UFlags = NotificationAreaNative.NifInfo;
         data.SzInfoTitle = title ?? string.Empty;
         data.SzInfo = message ?? string.Empty;
-        data.UTimeoutOrVersion = (uint)Math.Clamp(timeoutMilliseconds, 1000, 30000);
+        data.UTimeoutOrVersion = (uint)Math.Min(30000, Math.Max(1000, timeoutMilliseconds));
         data.DwInfoFlags = icon switch
         {
             NotificationAreaBalloonIcon.Info => NotificationAreaNative.NiifInfo,

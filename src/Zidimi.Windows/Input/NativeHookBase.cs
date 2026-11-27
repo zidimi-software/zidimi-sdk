@@ -18,7 +18,7 @@ public abstract class NativeHookBase : IDisposable
 
     protected abstract int HookId { get; }
 
-    protected void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(_disposed, this);
+    protected void ThrowIfDisposed() { if (_disposed) throw new ObjectDisposedException((this).ToString()); }
 
     public event EventHandler<Zidimi.Windows.Input.GlobalHookErrorEventArgs>? CallbackError;
 
@@ -44,7 +44,7 @@ public abstract class NativeHookBase : IDisposable
     {
         lock (_lifecycleGate)
         {
-            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_disposed) throw new ObjectDisposedException((this).ToString());
             if (_hookHandle != IntPtr.Zero) return;
 
             _hookHandle = InputNative.SetWindowsHookEx(
@@ -62,7 +62,7 @@ public abstract class NativeHookBase : IDisposable
     {
         lock (_lifecycleGate)
         {
-            ObjectDisposedException.ThrowIf(_disposed, this);
+            if (_disposed) throw new ObjectDisposedException((this).ToString());
             StopCore(throwOnFailure: true);
         }
     }

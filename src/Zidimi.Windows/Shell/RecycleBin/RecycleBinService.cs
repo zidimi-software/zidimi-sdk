@@ -6,7 +6,7 @@ public sealed class RecycleBinService : IRecycleBinService
 {
     public RecycleBinResult MoveToRecycleBin(string path)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(path));
 
         if (!File.Exists(path) && !Directory.Exists(path))
         {

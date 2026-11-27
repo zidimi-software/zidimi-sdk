@@ -1,6 +1,5 @@
 using System.Windows;
 using Zidimi.Gallery.Controls;
-using Zidimi.Gallery.Pages;
 using Zidimi.UI.Wpf.Controls.ToastPopup;
 
 namespace Zidimi.Gallery.Tests;

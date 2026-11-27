@@ -15,7 +15,7 @@ public static class ProcessRunner
         TimeSpan? timeout = null,
         CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
+        if (string.IsNullOrWhiteSpace(fileName)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(fileName));
 
         using var process = new Process
         {
@@ -71,7 +71,11 @@ public static class ProcessRunner
 
         try
         {
+#if NETFRAMEWORK
+            await WaitForExitCoreAsync(process, linkedSource.Token).ConfigureAwait(false);
+#else
             await process.WaitForExitAsync(linkedSource.Token).ConfigureAwait(false);
+#endif
         }
         catch (OperationCanceledException) when (
             timeout.HasValue
@@ -104,7 +108,11 @@ public static class ProcessRunner
         {
             if (!process.HasExited)
             {
+#if NETFRAMEWORK
+                process.Kill();
+#else
                 process.Kill(entireProcessTree: true);
+#endif
             }
         }
         catch (Exception exception) when (
@@ -115,4 +123,21 @@ public static class ProcessRunner
             // Best-effort cleanup. Preserve the original cancellation/timeout exception.
         }
     }
+
+#if NETFRAMEWORK
+    private static Task WaitForExitCoreAsync(Process process, CancellationToken cancellationToken)
+    {
+        if (process.HasExited)
+            return Task.CompletedTask;
+
+        var tcs = new TaskCompletionSource<object?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        process.EnableRaisingEvents = true;
+        process.Exited += (_, _) => tcs.TrySetResult(null);
+        if (process.HasExited)
+            tcs.TrySetResult(null);
+
+        using var reg = cancellationToken.Register(() => tcs.TrySetCanceled(cancellationToken));
+        return tcs.Task;
+    }
+#endif
 }

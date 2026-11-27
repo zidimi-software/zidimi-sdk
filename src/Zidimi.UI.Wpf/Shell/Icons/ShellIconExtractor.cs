@@ -1,5 +1,4 @@
 using System.Collections.Concurrent;
-using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
 using Zidimi.Windows.Shell;

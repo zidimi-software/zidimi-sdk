@@ -34,6 +34,6 @@ public abstract class DisposableBase : IDisposable, IAsyncDisposable
 
     protected virtual ValueTask DisposeAsyncCore()
     {
-        return ValueTask.CompletedTask;
+        return default;
     }
 }

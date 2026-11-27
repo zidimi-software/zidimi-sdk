@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices;
-using System.Runtime.InteropServices.ComTypes;
 
 namespace Zidimi.Windows.Interop.Shell;
 
@@ -22,9 +21,9 @@ internal enum FINDEX_SEARCH_OPS
 internal struct WIN32_FIND_DATA
 {
     internal uint dwFileAttributes;
-    internal FILETIME ftCreationTime;
-    internal FILETIME ftLastAccessTime;
-    internal FILETIME ftLastWriteTime;
+    internal System.Runtime.InteropServices.ComTypes.FILETIME ftCreationTime;
+    internal System.Runtime.InteropServices.ComTypes.FILETIME ftLastAccessTime;
+    internal System.Runtime.InteropServices.ComTypes.FILETIME ftLastWriteTime;
     internal uint nFileSizeHigh;
     internal uint nFileSizeLow;
     internal uint dwReserved0;

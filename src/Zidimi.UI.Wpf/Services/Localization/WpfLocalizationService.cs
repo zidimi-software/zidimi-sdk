@@ -36,7 +36,7 @@ public sealed class WpfLocalizationService : IWpfLocalizationService
 
     public void SetCulture(string cultureCode)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(cultureCode);
+        if (string.IsNullOrWhiteSpace(cultureCode)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(cultureCode));
 
         _ = CultureInfo.GetCultureInfo(cultureCode);
 

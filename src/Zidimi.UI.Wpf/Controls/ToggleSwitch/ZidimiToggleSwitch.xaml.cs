@@ -1,6 +1,3 @@
-using System.Windows;
-using System.Windows.Controls.Primitives;
-
 namespace Zidimi.UI.Wpf.Controls.ToggleSwitch;
 
 /// <summary>

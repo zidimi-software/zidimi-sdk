@@ -11,13 +11,17 @@ public sealed class SafeFileSystemEnumerator : ISafeFileSystemEnumerator
         SafeFileSystemEnumerationOptions? options = null,
         CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(rootPath);
+        if (string.IsNullOrWhiteSpace(rootPath)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(rootPath));
         options ??= new SafeFileSystemEnumerationOptions();
         ValidateOptions(options);
 
         if (!Directory.Exists(rootPath)) yield break;
 
+#if NETFRAMEWORK
+        var comparer = StringComparer.OrdinalIgnoreCase;
+#else
         var comparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+#endif
         var visitedDirectories = new HashSet<string>(comparer);
         var root = new DirectoryInfo(rootPath);
 
@@ -185,6 +189,7 @@ public sealed class SafeFileSystemEnumerator : ISafeFileSystemEnumerator
         try
         {
             string identityPath = directory.FullName;
+#if !NETFRAMEWORK
             if (options.FollowReparsePoints && attributes.HasFlag(FileAttributes.ReparsePoint))
             {
                 var target = directory.ResolveLinkTarget(returnFinalTarget: true);
@@ -192,6 +197,9 @@ public sealed class SafeFileSystemEnumerator : ISafeFileSystemEnumerator
             }
 
             identityPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(identityPath));
+#else
+            identityPath = Path.GetFullPath(identityPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+#endif
             return visited.Add(identityPath);
         }
         catch (Exception exception) when (IsRecoverable(exception) || exception is ArgumentException or NotSupportedException)
@@ -207,7 +215,12 @@ public sealed class SafeFileSystemEnumerator : ISafeFileSystemEnumerator
             throw new ArgumentOutOfRangeException(nameof(options), "MaxDepth must be null or non-negative.");
         if (options.ProgressInterval <= 0)
             throw new ArgumentOutOfRangeException(nameof(options), "ProgressInterval must be positive.");
-        ArgumentException.ThrowIfNullOrWhiteSpace(options.SearchPattern);
+#if NETFRAMEWORK
+        if (string.IsNullOrWhiteSpace(options.SearchPattern))
+            throw new ArgumentException("SearchPattern cannot be null or whitespace.", nameof(options));
+#else
+        if (string.IsNullOrWhiteSpace(options.SearchPattern)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(options.SearchPattern));
+#endif
     }
 
     private static bool ShouldInclude(FileAttributes attributes, SafeFileSystemEnumerationOptions options)

@@ -1,9 +1,4 @@
-using System.IO;
-using System.Windows.Media;
-using System.Windows.Threading;
 using Zidimi.UI.Wpf.Shell.Icons;
-using Zidimi.UI.Wpf.Shell.Localization;
-using Zidimi.Windows.Network;
 using Zidimi.Windows.Shell;
 
 namespace Zidimi.UI.Wpf.Shell.Browsers;

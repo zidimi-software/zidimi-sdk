@@ -1,4 +1,3 @@
-using System.IO;
 using System.Runtime.InteropServices;
 using Zidimi.Windows.Interop.Shell;
 
@@ -11,7 +10,7 @@ public sealed class ShellIconProvider : IShellIconProvider
 {
     public ShellIconHandle? GetIcon(string path, bool large = false, bool openFolder = false)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(path));
 
         var fileInfo = new NativeShellFileInfo();
         var flags = NativeShellGetFileInfoFlags.Icon

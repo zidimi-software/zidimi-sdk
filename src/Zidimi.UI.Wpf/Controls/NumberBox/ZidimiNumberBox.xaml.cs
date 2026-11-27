@@ -1,7 +1,3 @@
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
-
 namespace Zidimi.UI.Wpf.Controls.NumberBox;
 
 /// <summary>Numeric input with integrated increment and decrement buttons.</summary>
@@ -48,8 +44,8 @@ public class ZidimiNumberBox : Control
         if (_downButton != null) _downButton.Click += OnDownButtonClick;
     }
 
-    private static bool IsFinite(object value) => double.IsFinite((double)value);
-    private static bool IsPositiveFinite(object value) => double.IsFinite((double)value) && (double)value > 0;
+    private static bool IsFinite(object value) => NumericMath.IsFinite((double)value);
+    private static bool IsPositiveFinite(object value) => NumericMath.IsFinite((double)value) && (double)value > 0;
 
     private static object CoerceMinimum(DependencyObject d, object baseValue)
         => Math.Min((double)baseValue, ((ZidimiNumberBox)d).Maximum);
@@ -60,7 +56,7 @@ public class ZidimiNumberBox : Control
     private static object CoerceValue(DependencyObject d, object baseValue)
     {
         var box = (ZidimiNumberBox)d;
-        return Math.Clamp((double)baseValue, box.Minimum, box.Maximum);
+        return NumericMath.Clamp((double)baseValue, box.Minimum, box.Maximum);
     }
 
     private static void OnMinimumChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -80,13 +76,13 @@ public class ZidimiNumberBox : Control
     private void OnUpButtonClick(object sender, RoutedEventArgs e)
     {
         var next = Value + Step;
-        SetCurrentValue(ValueProperty, double.IsFinite(next) ? Math.Min(Maximum, next) : Maximum);
+        SetCurrentValue(ValueProperty, NumericMath.IsFinite(next) ? Math.Min(Maximum, next) : Maximum);
     }
 
     private void OnDownButtonClick(object sender, RoutedEventArgs e)
     {
         var next = Value - Step;
-        SetCurrentValue(ValueProperty, double.IsFinite(next) ? Math.Max(Minimum, next) : Minimum);
+        SetCurrentValue(ValueProperty, NumericMath.IsFinite(next) ? Math.Max(Minimum, next) : Minimum);
     }
 
     private void DetachTemplatePartHandlers()

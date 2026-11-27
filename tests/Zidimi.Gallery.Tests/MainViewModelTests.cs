@@ -1,4 +1,3 @@
-using Zidimi.Gallery.Pages;
 using Zidimi.Gallery.ViewModels;
 using Zidimi.UI.Wpf.Services.Themes;
 

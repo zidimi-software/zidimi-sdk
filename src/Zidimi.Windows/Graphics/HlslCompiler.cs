@@ -12,9 +12,9 @@ public static class HlslCompiler
 
     public static byte[] CompilePixelShader(string source, string entryPoint = "main", string profile = "ps_3_0")
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(source);
-        ArgumentException.ThrowIfNullOrWhiteSpace(entryPoint);
-        ArgumentException.ThrowIfNullOrWhiteSpace(profile);
+        if (string.IsNullOrWhiteSpace(source)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(source));
+        if (string.IsNullOrWhiteSpace(entryPoint)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(entryPoint));
+        if (string.IsNullOrWhiteSpace(profile)) throw new ArgumentException("Value cannot be null or whitespace.", nameof(profile));
 
         var sourceBytes = Encoding.UTF8.GetBytes(source + "\0");
         var sourcePointer = Marshal.AllocHGlobal(sourceBytes.Length);

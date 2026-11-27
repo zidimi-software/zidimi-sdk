@@ -1,9 +1,5 @@
 using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Media.Animation;
-using Zidimi.UI.Wpf.Animations;
 
 namespace Zidimi.UI.Wpf.Controls.Carousel;
 
@@ -46,7 +42,7 @@ internal sealed class CarouselTransitionEngine
             return;
         }
 
-        int index = Math.Clamp(selectedIndex, 0, items.Count - 1);
+        int index = NumericMath.Clamp(selectedIndex, 0, items.Count - 1);
         _presenterA.Content = items[index];
         _presenterA.Opacity = 1;
         ResetTransform(_transformA, _scaleA);
@@ -70,8 +66,8 @@ internal sealed class CarouselTransitionEngine
             return;
 
         int count = items.Count;
-        int safeNew = Math.Clamp(newIndex, 0, count - 1);
-        int safeOld = Math.Clamp(oldIndex, 0, count - 1);
+        int safeNew = NumericMath.Clamp(newIndex, 0, count - 1);
+        int safeOld = NumericMath.Clamp(oldIndex, 0, count - 1);
         UpdateIndicators(indicators, safeNew);
 
         bool isForward = safeNew > safeOld;

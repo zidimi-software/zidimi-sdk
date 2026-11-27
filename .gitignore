@@ -8,6 +8,7 @@ TestResults/
 .vs/
 .idea/
 *.user
+*_wpftmp.csproj
 *.suo
 *.userosscache
 *.sln.docstates

@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using System.Collections.Concurrent;
@@ -470,7 +470,7 @@ namespace Zidimi.HtmlRender.Core.Network
             var direct = NativeMethods.CFStringGetCStringPtr(cfString, NativeMethods.KCFStringEncodingUtf8);
             if (direct != IntPtr.Zero)
             {
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETFRAMEWORK
                 return Marshal.PtrToStringAnsi(direct);
 #else
                 return Marshal.PtrToStringUTF8(direct);
