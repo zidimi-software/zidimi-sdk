@@ -7,6 +7,50 @@ public class ZidimiPasswordBox : Control
         DependencyProperty.Register(nameof(Password), typeof(string), typeof(ZidimiPasswordBox),
             new FrameworkPropertyMetadata(string.Empty, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnPasswordChanged));
 
+    public static readonly DependencyProperty HeaderProperty =
+        DependencyProperty.Register(nameof(Header), typeof(string), typeof(ZidimiPasswordBox), new PropertyMetadata(string.Empty));
+
+    public static readonly DependencyProperty PlaceholderProperty =
+        DependencyProperty.Register(nameof(Placeholder), typeof(string), typeof(ZidimiPasswordBox), new PropertyMetadata(string.Empty));
+
+    public static readonly DependencyProperty HelperTextProperty =
+        DependencyProperty.Register(nameof(HelperText), typeof(string), typeof(ZidimiPasswordBox), new PropertyMetadata(string.Empty));
+
+    public static readonly DependencyProperty ErrorTextProperty =
+        DependencyProperty.Register(nameof(ErrorText), typeof(string), typeof(ZidimiPasswordBox),
+            new PropertyMetadata(string.Empty, OnErrorTextChanged));
+
+    private static readonly DependencyPropertyKey HasErrorPropertyKey =
+        DependencyProperty.RegisterReadOnly(nameof(HasError), typeof(bool), typeof(ZidimiPasswordBox), new PropertyMetadata(false));
+
+    public static readonly DependencyProperty HasErrorProperty = HasErrorPropertyKey.DependencyProperty;
+
+    public string Header
+    {
+        get => (string)GetValue(HeaderProperty);
+        set => SetValue(HeaderProperty, value);
+    }
+
+    public string Placeholder
+    {
+        get => (string)GetValue(PlaceholderProperty);
+        set => SetValue(PlaceholderProperty, value);
+    }
+
+    public string HelperText
+    {
+        get => (string)GetValue(HelperTextProperty);
+        set => SetValue(HelperTextProperty, value);
+    }
+
+    public string ErrorText
+    {
+        get => (string)GetValue(ErrorTextProperty);
+        set => SetValue(ErrorTextProperty, value);
+    }
+
+    public bool HasError => (bool)GetValue(HasErrorProperty);
+
     public static readonly DependencyProperty IsPasswordRevealedProperty =
         DependencyProperty.Register(nameof(IsPasswordRevealed), typeof(bool), typeof(ZidimiPasswordBox),
             new PropertyMetadata(false, OnIsPasswordRevealedChanged));
@@ -143,5 +187,19 @@ public class ZidimiPasswordBox : Control
         {
             _passwordBox.Focus();
         }
+    }
+
+    private static void OnErrorTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is ZidimiPasswordBox textBox)
+        {
+            textBox.SetValue(HasErrorPropertyKey, !string.IsNullOrWhiteSpace(e.NewValue as string));
+        }
+    }
+
+    /// <summary>Clears the password.</summary>
+    public void Clear()
+    {
+        Password = string.Empty;
     }
 }

@@ -7,6 +7,9 @@
     <Color x:Key="SurfaceColor">#171E29</Color>
     <Color x:Key="SurfaceSecondaryColor">#202938</Color>
     <Color x:Key="BorderColor">#2B3545</Color>
+    <!-- The border of a field is a little stronger than the border of a card. -->
+    <Color x:Key="ControlBorderColor">#3D3B37</Color>
+    <Color x:Key="StrongBorderColor">#45433E</Color>
 
     <!-- Text -->
     <Color x:Key="TextPrimaryColor">#F2F5FA</Color>
@@ -22,6 +25,7 @@
     <Color x:Key="SuccessColor">#39C98A</Color>
     <Color x:Key="WarningColor">#F0B34C</Color>
     <Color x:Key="DangerColor">#F17676</Color>
+    <Color x:Key="DangerTextColor">#FF8DA1</Color>
     <Color x:Key="OnDangerColor">#0F131B</Color>
 
     <!-- Disabled -->
@@ -34,6 +38,8 @@
     <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
     <SolidColorBrush x:Key="SurfaceSecondaryBrush" Color="{StaticResource SurfaceSecondaryColor}" />
     <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlBorderColor}" />
+    <SolidColorBrush x:Key="StrongBorderBrush" Color="{StaticResource StrongBorderColor}" />
 
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
@@ -46,6 +52,7 @@
     <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
     <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="DangerTextBrush" Color="{StaticResource DangerTextColor}" />
     <SolidColorBrush x:Key="OnDangerBrush" Color="{StaticResource OnDangerColor}" />
 
     <SolidColorBrush x:Key="DisabledSurfaceBrush" Color="{StaticResource DisabledSurfaceColor}" />

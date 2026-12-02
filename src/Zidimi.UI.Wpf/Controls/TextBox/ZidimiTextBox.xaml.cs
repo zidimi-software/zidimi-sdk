@@ -30,7 +30,7 @@ public class ZidimiTextBox : System.Windows.Controls.TextBox
         DependencyProperty.RegisterReadOnly(nameof(HasText), typeof(bool), typeof(ZidimiTextBox), new PropertyMetadata(false));
 
     public static readonly DependencyProperty CornerRadiusProperty =
-        DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(ZidimiTextBox), new PropertyMetadata(new CornerRadius(6)));
+        DependencyProperty.Register(nameof(CornerRadius), typeof(CornerRadius), typeof(ZidimiTextBox), new PropertyMetadata(new CornerRadius(10)));
 
     public static readonly DependencyProperty HasTextProperty = HasTextPropertyKey.DependencyProperty;
 
