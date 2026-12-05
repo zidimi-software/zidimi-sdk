@@ -5,8 +5,8 @@
                        xmlns:controls="clr-namespace:Zidimi.UI.Wpf.Controls.MessageBox"
                        xmlns:btn="clr-namespace:Zidimi.UI.Wpf.Controls.Button"
                        Title="Zidimi"
-                       Width="360"
-                       MaxWidth="580"
+                       Width="340"
+                       MaxWidth="560"
                        SizeToContent="Height"
                        ResizeMode="NoResize"
                        ShowInTaskbar="False"
@@ -16,7 +16,7 @@
                        SnapsToDevicePixels="True"
                        PreviewKeyDown="OnPreviewKeyDown"
                        Closing="OnClosing">
-    <Grid Margin="16">
+    <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -29,15 +29,15 @@
             </Grid.ColumnDefinitions>
 
             <Border x:Name="MessageIconContainer"
-                    Width="42"
-                    Height="42"
-                    Margin="0,1,16,0"
-                    CornerRadius="21"
+                    Width="36"
+                    Height="36"
+                    Margin="0,1,12,0"
+                    CornerRadius="18"
                     Background="{DynamicResource SurfaceSecondaryBrush}"
                     VerticalAlignment="Top">
                 <Path x:Name="MessageIcon"
-                      Width="22"
-                      Height="22"
+                      Width="20"
+                      Height="20"
                       Stretch="Uniform"
                       HorizontalAlignment="Center"
                       VerticalAlignment="Center"/>
@@ -53,28 +53,28 @@
         </Grid>
 
         <StackPanel Grid.Row="1"
-                    Margin="0,16,0,0"
+                    Margin="0,12,0,0"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right">
             <btn:ZidimiButton x:Name="YesButton"
                               Content="{DynamicResource Lng.Common.Yes}"
-                              MinWidth="64"
+                              MinWidth="60"
                               Style="{DynamicResource ZidimiButtonStyle}"
                               Click="OnYesClick"/>
             <btn:ZidimiButton x:Name="NoButton"
                               Content="{DynamicResource Lng.Common.No}"
-                              MinWidth="64"
+                              MinWidth="60"
                               Margin="8,0,0,0"
                               Style="{DynamicResource ZidimiSecondaryButtonStyle}"
                               Click="OnNoClick"/>
             <btn:ZidimiButton x:Name="OkButton"
                               Content="{DynamicResource Lng.Common.OK}"
-                              MinWidth="64"
+                              MinWidth="60"
                               Style="{DynamicResource ZidimiButtonStyle}"
                               Click="OnOkClick"/>
             <btn:ZidimiButton x:Name="CancelButton"
                               Content="{DynamicResource Lng.Common.Cancel}"
-                              MinWidth="64"
+                              MinWidth="60"
                               Margin="8,0,0,0"
                               Style="{DynamicResource ZidimiSecondaryButtonStyle}"
                               Click="OnCancelClick"/>

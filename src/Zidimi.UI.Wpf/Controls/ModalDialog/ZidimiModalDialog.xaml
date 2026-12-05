@@ -26,7 +26,7 @@
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="12"
-                                Padding="24"
+                                Padding="18"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center">
                             <Border.Effect>
@@ -42,13 +42,13 @@
                                 </Grid.RowDefinitions>
 
                                 <!-- Header: Icon + Title -->
-                                <StackPanel x:Name="PART_HeaderWrap" Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+                                <StackPanel x:Name="PART_HeaderWrap" Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
                                     <Border x:Name="IconWrap"
-                                            Width="38"
-                                            Height="38"
-                                            CornerRadius="10"
+                                            Width="36"
+                                            Height="36"
+                                            CornerRadius="9"
                                             Background="{DynamicResource AccentSoftBrush}"
-                                            Margin="0,0,12,0"
+                                            Margin="0,0,10,0"
                                             VerticalAlignment="Center">
                                         <Path Data="{TemplateBinding Icon}"
                                               Fill="{DynamicResource AccentBrush}"
@@ -73,13 +73,15 @@
                                            FontSize="13"
                                            Foreground="{DynamicResource TextSecondaryBrush}"
                                            TextWrapping="Wrap"
-                                           Margin="0,0,0,12"
+                                           Margin="0,0,0,10"
                                            LineHeight="20"/>
 
                                 <!-- Custom Body / UserControl Slot -->
-                                <ContentPresenter Grid.Row="2"
-                                                  Content="{TemplateBinding Content}"
-                                                  Margin="0,0,0,16"/>
+                                <!-- Custom content owns its internal spacing. When the SDK footer is
+                                     shown, the trigger below adds only a small separation. -->
+                                <ContentPresenter x:Name="PART_ContentPresenter"
+                                                  Grid.Row="2"
+                                                  Content="{TemplateBinding Content}"/>
 
                                 <!-- Action Buttons Footer -->
                                 <Grid x:Name="PART_FooterGrid" Grid.Row="3">
@@ -113,8 +115,14 @@
                         <Trigger Property="Message" Value="">
                             <Setter TargetName="PART_MessageText" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
+                        <Trigger Property="ShowDefaultButtons" Value="True">
+                            <Setter TargetName="PART_ContentPresenter" Property="Margin" Value="0,0,0,10"/>
+                        </Trigger>
                         <Trigger Property="ShowDefaultButtons" Value="False">
                             <Setter TargetName="DefaultButtons" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="Content" Value="{x:Null}">
+                            <Setter TargetName="PART_ContentPresenter" Property="Margin" Value="0"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
