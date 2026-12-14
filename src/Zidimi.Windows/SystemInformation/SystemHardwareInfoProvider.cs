@@ -46,7 +46,7 @@ public sealed class SystemHardwareInfoProvider : ISystemHardwareInfoProvider
             foreach (var item in results)
             {
                 var value = item[propertyName]?.ToString();
-                if (!string.IsNullOrWhiteSpace(value)) return value.Trim();
+                if (value is not null && !string.IsNullOrWhiteSpace(value)) return value.Trim();
             }
         }
         catch (ManagementException) { return null; }

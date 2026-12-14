@@ -407,7 +407,7 @@ public class ZidimiCodeBlock : Control
 
     private void UpdateLineNumbers(string? code)
     {
-        if (string.IsNullOrEmpty(code))
+        if (code is null || string.IsNullOrEmpty(code))
         {
             SetValue(LineCountPropertyKey, 0);
             SetValue(LineNumbersPropertyKey, string.Empty);

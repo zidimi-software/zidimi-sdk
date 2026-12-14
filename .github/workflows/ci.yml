@@ -25,10 +25,10 @@ jobs:
         run: ./scripts/validate-architecture.ps1
 
       - name: Restore
-        run: dotnet restore Zidimi.slnx
+        run: dotnet restore Zidimi-sdk.slnx
 
       - name: Build
-        run: dotnet build Zidimi.slnx --configuration Release --no-restore
+        run: dotnet build Zidimi-sdk.slnx --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test Zidimi.slnx --configuration Release --no-build --verbosity normal
+        run: dotnet test Zidimi-sdk.slnx --configuration Release --no-build --verbosity normal

@@ -108,9 +108,9 @@ Requirements:
 - Windows for the WPF sample/runtime
 
 ```powershell
-dotnet restore Zidimi.slnx
-dotnet build Zidimi.slnx -c Release --no-restore
-dotnet test Zidimi.slnx -c Release --no-build
+dotnet restore Zidimi-sdk.slnx
+dotnet build Zidimi-sdk.slnx -c Release --no-restore
+dotnet test Zidimi-sdk.slnx -c Release --no-build
 pwsh ./scripts/validate-architecture.ps1
 ```
 

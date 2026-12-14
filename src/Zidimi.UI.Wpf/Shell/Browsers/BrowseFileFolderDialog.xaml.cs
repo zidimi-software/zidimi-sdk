@@ -349,7 +349,9 @@ public partial class BrowseFileFolderDialog : ZidimiWindow
         };
 
         if (owner != null) dialog.Owner = owner;
-        if (!string.IsNullOrEmpty(initialPath) && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
+        if (initialPath is not null
+            && !string.IsNullOrEmpty(initialPath)
+            && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
             dialog.SelectedPath = initialPath;
 
         return dialog.ShowDialog() == true ? dialog.SelectedPath : null;
@@ -373,7 +375,9 @@ public partial class BrowseFileFolderDialog : ZidimiWindow
         };
 
         if (owner != null) dialog.Owner = owner;
-        if (!string.IsNullOrEmpty(initialPath) && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
+        if (initialPath is not null
+            && !string.IsNullOrEmpty(initialPath)
+            && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
             dialog.SelectedPath = initialPath;
 
         return dialog.ShowDialog() == true ? dialog.ResultPaths : Array.Empty<string>();

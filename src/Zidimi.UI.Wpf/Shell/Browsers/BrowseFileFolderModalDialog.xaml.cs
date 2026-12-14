@@ -352,7 +352,7 @@ public class BrowseFileFolderModalDialog : ZidimiModalDialog
             IncludeFiles,
             ShowNewFolderButton);
 
-        if (string.IsNullOrEmpty(selected)) return;
+        if (selected is null || string.IsNullOrEmpty(selected)) return;
         SelectedPath = selected;
         CloseWithResult(true);
     }
@@ -440,7 +440,9 @@ public class BrowseFileFolderModalDialog : ZidimiModalDialog
 
     public async Task<string?> ShowAsync(string? initialPath = null)
     {
-        if (!string.IsNullOrEmpty(initialPath) && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
+        if (initialPath is not null
+            && !string.IsNullOrEmpty(initialPath)
+            && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
         {
             SelectedPath = initialPath;
             if (_treeView != null) await JumpToPathAsync(initialPath);
@@ -453,7 +455,9 @@ public class BrowseFileFolderModalDialog : ZidimiModalDialog
     public async Task<IReadOnlyList<string>> ShowMultiAsync(string? initialPath = null)
     {
         ShowCheckBoxes = true;
-        if (!string.IsNullOrEmpty(initialPath) && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
+        if (initialPath is not null
+            && !string.IsNullOrEmpty(initialPath)
+            && WindowsServices.FileSystem.GetPathKind(initialPath) != WindowsPathKind.Missing)
         {
             SelectedPath = initialPath;
             if (_treeView != null) await JumpToPathAsync(initialPath);

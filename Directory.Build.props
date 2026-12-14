@@ -3,7 +3,7 @@
     <Company>Zidimi</Company>
     <Authors>Zidimi</Authors>
     <Copyright>Copyright © Zidimi</Copyright>
-    <VersionPrefix>1.0.0</VersionPrefix>
+    <VersionPrefix>1.0.1</VersionPrefix>
     <LangVersion>14.0</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

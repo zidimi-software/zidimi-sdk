@@ -15,8 +15,8 @@ public partial class FileSystemTreeItem
         {
             var desktop = _fileSystem.GetKnownFolderPath(WindowsKnownFolder.Desktop);
             var commonDesktop = _fileSystem.GetKnownFolderPath(WindowsKnownFolder.CommonDesktop);
-            if (!string.IsNullOrWhiteSpace(desktop)) paths.Add(desktop);
-            if (!string.IsNullOrWhiteSpace(commonDesktop)) paths.Add(commonDesktop);
+            if (desktop is not null && !string.IsNullOrWhiteSpace(desktop)) paths.Add(desktop);
+            if (commonDesktop is not null && !string.IsNullOrWhiteSpace(commonDesktop)) paths.Add(commonDesktop);
         }
         else if (ItemType is FileSystemItemType.Folder
                               or FileSystemItemType.Drive

@@ -167,7 +167,7 @@ internal static class FileSystemBrowserOperations
 
     private static string ResolveTargetDirectory(string? selectedPath, IWindowsFileSystemService fileSystem)
     {
-        if (string.IsNullOrWhiteSpace(selectedPath))
+        if (selectedPath is null || string.IsNullOrWhiteSpace(selectedPath))
             return fileSystem.GetKnownFolderPath(WindowsKnownFolder.Desktop)
                 ?? throw new DirectoryNotFoundException("The Windows Desktop folder could not be resolved.");
 
@@ -177,7 +177,7 @@ internal static class FileSystemBrowserOperations
         if (fileSystem.GetPathKind(selectedPath) == WindowsPathKind.File)
         {
             var parent = Path.GetDirectoryName(selectedPath);
-            if (!string.IsNullOrWhiteSpace(parent)) return parent;
+            if (parent is not null && !string.IsNullOrWhiteSpace(parent)) return parent;
         }
 
         throw new DirectoryNotFoundException($"The selected location does not exist: {selectedPath}");
@@ -256,7 +256,9 @@ internal static class FileSystemBrowserOperations
     private static void AddSpecialFolder(WindowsKnownFolder folder, ICollection<string> paths, IWindowsFileSystemService fileSystem)
     {
         var path = fileSystem.GetKnownFolderPath(folder);
-        if (!string.IsNullOrWhiteSpace(path) && fileSystem.GetPathKind(path) == WindowsPathKind.Directory)
+        if (path is not null
+            && !string.IsNullOrWhiteSpace(path)
+            && fileSystem.GetPathKind(path) == WindowsPathKind.Directory)
             paths.Add(path);
     }
 

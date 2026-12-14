@@ -91,7 +91,7 @@ public class ZidimiBreadcrumb : Control
     private void RebuildSegments(string? path)
     {
         Segments.Clear();
-        if (string.IsNullOrWhiteSpace(path)) return;
+        if (path is null || string.IsNullOrWhiteSpace(path)) return;
 
         var normalized = path.Trim().Replace('/', '\\');
         string root = System.IO.Path.GetPathRoot(normalized) ?? string.Empty;

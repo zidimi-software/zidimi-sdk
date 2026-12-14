@@ -53,7 +53,9 @@ internal sealed class FileSystemBrowserController : IDisposable
     {
         LoadRootHierarchy(includeFiles);
         var generation = _generation;
-        if (string.IsNullOrWhiteSpace(pathToRestore) || _fileSystem.GetPathKind(pathToRestore) == WindowsPathKind.Missing)
+        if (pathToRestore is null
+            || string.IsNullOrWhiteSpace(pathToRestore)
+            || _fileSystem.GetPathKind(pathToRestore) == WindowsPathKind.Missing)
             return null;
 
         var item = await NavigateToPathAsync(pathToRestore, generation);

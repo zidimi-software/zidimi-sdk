@@ -76,7 +76,7 @@ public sealed class InstalledApplicationProvider : IInstalledApplicationProvider
                     }
 
                     var displayName = ReadString(applicationKey, "DisplayName");
-                    if (string.IsNullOrWhiteSpace(displayName))
+                    if (displayName is null || string.IsNullOrWhiteSpace(displayName))
                     {
                         continue;
                     }

@@ -235,13 +235,17 @@ public class ShellNetworkProvider : IShellNetworkProvider
                             for (int i = 0; i < count; i++)
                             {
                                 var netRes = Marshal.PtrToStructure<NETRESOURCE>(current);
-                                if (!string.IsNullOrWhiteSpace(netRes.lpRemoteName) && seenPaths.Add(netRes.lpRemoteName))
+                                var remoteName = netRes.lpRemoteName;
+                                var localName = netRes.lpLocalName;
+                                if (remoteName is not null
+                                    && !string.IsNullOrWhiteSpace(remoteName)
+                                    && seenPaths.Add(remoteName))
                                 {
-                                    var displayName = !string.IsNullOrWhiteSpace(netRes.lpLocalName)
-                                        ? $"{netRes.lpLocalName} ({netRes.lpRemoteName})"
-                                        : netRes.lpRemoteName;
+                                    var displayName = localName is not null && !string.IsNullOrWhiteSpace(localName)
+                                        ? $"{localName} ({remoteName})"
+                                        : remoteName;
 
-                                    shares.Add(new NetworkShareInfo(displayName, netRes.lpRemoteName, netRes.lpComment));
+                                    shares.Add(new NetworkShareInfo(displayName, remoteName, netRes.lpComment));
                                 }
                                 current += structSize;
                             }

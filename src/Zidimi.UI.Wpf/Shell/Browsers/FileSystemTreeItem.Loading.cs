@@ -95,7 +95,9 @@ public partial class FileSystemTreeItem
         if (ItemType == FileSystemItemType.Desktop)
         {
             var userPath = _fileSystem.GetKnownFolderPath(WindowsKnownFolder.UserProfile);
-            if (!string.IsNullOrWhiteSpace(userPath) && _fileSystem.GetPathKind(userPath) == WindowsPathKind.Directory)
+            if (userPath is not null
+                && !string.IsNullOrWhiteSpace(userPath)
+                && _fileSystem.GetPathKind(userPath) == WindowsPathKind.Directory)
             {
                 string userName = new DirectoryInfo(userPath).Name;
                 list.Add(CreateChild(
@@ -136,7 +138,9 @@ public partial class FileSystemTreeItem
             void AddLibrary(WindowsKnownFolder folder, string defaultName)
             {
                 var path = _fileSystem.GetKnownFolderPath(folder);
-                if (string.IsNullOrWhiteSpace(path) || _fileSystem.GetPathKind(path) != WindowsPathKind.Directory) return;
+                if (path is null
+                    || string.IsNullOrWhiteSpace(path)
+                    || _fileSystem.GetPathKind(path) != WindowsPathKind.Directory) return;
                 var dirName = Path.GetFileName(path);
                 if (string.IsNullOrWhiteSpace(dirName)) dirName = defaultName;
 
@@ -235,7 +239,9 @@ public partial class FileSystemTreeItem
 
         void ScanDesktopFolder(string? folderPath)
         {
-            if (string.IsNullOrWhiteSpace(folderPath) || _fileSystem.GetPathKind(folderPath) != WindowsPathKind.Directory) return;
+            if (folderPath is null
+                || string.IsNullOrWhiteSpace(folderPath)
+                || _fileSystem.GetPathKind(folderPath) != WindowsPathKind.Directory) return;
             try
             {
                 foreach (var entry in _fileSystem.EnumerateEntries(folderPath, IncludeFiles))
