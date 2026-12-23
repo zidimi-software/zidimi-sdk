@@ -58,5 +58,9 @@
     <SolidColorBrush x:Key="DisabledSurfaceBrush" Color="{StaticResource DisabledSurfaceColor}" />
     <SolidColorBrush x:Key="DisabledTextBrush" Color="{StaticResource DisabledTextColor}" />
 
+    <!-- Window caption buttons: translucent so they read on any caption background. -->
+    <SolidColorBrush x:Key="WindowChromeHoverBrush" Color="#1A000000" />
+    <SolidColorBrush x:Key="WindowChromePressedBrush" Color="#2E000000" />
+
     <SolidColorBrush x:Key="DialogOverlayBrush" Color="#59000000" />
 </ResourceDictionary>
