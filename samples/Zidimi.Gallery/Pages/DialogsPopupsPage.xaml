@@ -151,12 +151,12 @@ ZidimiMessageBox.Show(
                         </StackPanel>
                     <example:ControlExample.Code><![CDATA[<card:ZidimiCard>
     <card:ZidimiCard.ContextMenu>
-        <ContextMenu>
-            <MenuItem Header="Inspect Element"/>
-            <MenuItem Header="Copy Selection"/>
-            <Separator/>
-            <MenuItem Header="Export as JSON"/>
-        </ContextMenu>
+        <menu:ZidimiContextMenu>
+            <menu:ZidimiMenuItem Header="Inspect Element"/>
+            <menu:ZidimiMenuItem Header="Copy Selection"/>
+            <menu:ZidimiMenuSeparator/>
+            <menu:ZidimiMenuItem Header="Export as JSON"/>
+        </menu:ZidimiContextMenu>
     </card:ZidimiCard.ContextMenu>
 </card:ZidimiCard>]]></example:ControlExample.Code>
                 </example:ControlExample>

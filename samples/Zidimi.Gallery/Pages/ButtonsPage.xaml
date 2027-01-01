@@ -100,7 +100,7 @@
                             <menu:ZidimiContextMenu>
                                 <menu:ZidimiMenuItem Header="Save As..."/>
                                 <menu:ZidimiMenuItem Header="Export PDF"/>
-                                <menu:ZidimiMenuSeparator Style="{DynamicResource ZidimiMenuSeparatorStyle1}"/>
+                                <menu:ZidimiMenuSeparator/>
                                 <Separator/>
                                 <menu:ZidimiMenuItem Header="Save Template"/>
                             </menu:ZidimiContextMenu>
@@ -119,12 +119,12 @@
                 <example:ControlExample.Code><![CDATA[<!-- Split Button with Dropdown -->
 <split:ZidimiSplitButton Content="Save Document">
     <split:ZidimiSplitButton.Menu>
-        <ContextMenu>
-            <MenuItem Header="Save As..."/>
-            <MenuItem Header="Export PDF"/>
-            <Separator/>
-            <MenuItem Header="Save Template"/>
-        </ContextMenu>
+        <menu:ZidimiContextMenu>
+            <menu:ZidimiMenuItem Header="Save As..."/>
+            <menu:ZidimiMenuItem Header="Export PDF"/>
+            <menu:ZidimiMenuSeparator/>
+            <menu:ZidimiMenuItem Header="Save Template"/>
+        </menu:ZidimiContextMenu>
     </split:ZidimiSplitButton.Menu>
 </split:ZidimiSplitButton>
 

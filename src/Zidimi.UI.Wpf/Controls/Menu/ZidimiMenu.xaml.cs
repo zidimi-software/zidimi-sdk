@@ -34,4 +34,15 @@ public class ZidimiMenu : System.Windows.Controls.Menu
     {
         return item is ZidimiMenuItem || item is Separator;
     }
+
+    protected override void PrepareContainerForItemOverride(DependencyObject element, object item)
+    {
+        base.PrepareContainerForItemOverride(element, item);
+
+        // Separators placed directly in the horizontal menu bar draw a vertical divider.
+        if (element is ZidimiMenuSeparator separator)
+        {
+            separator.IsVertical = true;
+        }
+    }
 }
