@@ -4,6 +4,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $core = Join-Path $root 'src/Zidimi.Core'
 $windows = Join-Path $root 'src/Zidimi.Windows'
 $ui = Join-Path $root 'src/Zidimi.UI.Wpf'
+$winforms = Join-Path $root 'src/Zidimi.UI.WinForms'
 $gallery = Join-Path $root 'samples/Zidimi.Gallery'
 
 function Assert-PathExists([string]$path, [string]$message) {
@@ -27,6 +28,7 @@ Assert-PathExists $gallery 'Gallery project is missing.'
 
 $coreCs = Get-ChildItem $core -Recurse -Filter *.cs -File | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }
 $uiCs = Get-ChildItem $ui -Recurse -Filter *.cs -File | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }
+$winformsCs = Get-ChildItem $winforms -Recurse -Filter *.cs -File | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }
 $windowsCs = Get-ChildItem $windows -Recurse -Filter *.cs -File | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' }
 
 # Core must stay platform-neutral. System.Windows.Input.ICommand is part of the shared command abstraction,
@@ -65,6 +67,19 @@ $coreProject = Get-Content (Join-Path $core 'Zidimi.Core.csproj') -Raw
 $windowsProject = Get-Content (Join-Path $windows 'Zidimi.Windows.csproj') -Raw
 $uiProject = Get-Content (Join-Path $ui 'Zidimi.UI.Wpf.csproj') -Raw
 $galleryProject = Get-Content (Join-Path $gallery 'Zidimi.Gallery.csproj') -Raw
+$winformsProject = Get-Content (Join-Path $winforms 'Zidimi.UI.WinForms.csproj') -Raw
+
+# WinForms UI follows the same boundary: public Zidimi.Windows services only, no raw native declarations.
+Assert-NoPattern $winformsCs @(
+    '\[DllImport\s*\(',
+    '\[LibraryImport\s*\(',
+    'user32\.dll|kernel32\.dll|shell32\.dll|advapi32\.dll|gdi32\.dll|dwmapi\.dll|iphlpapi\.dll',
+    'using\s+System\.Management',
+    'Zidimi\.Windows\.Interop\.'
+) 'WinForms UI layer references Windows-native implementation details directly'
+
+if ($winformsProject -notmatch 'ProjectReference.*Zidimi\.Core') { throw 'Zidimi.UI.WinForms must reference Zidimi.Core.' }
+if ($winformsProject -notmatch 'TargetFrameworks>.*net8\.0-windows.*net9\.0-windows.*net10\.0-windows.*net48') { throw 'Zidimi.UI.WinForms must target net8.0, net9.0, net10.0 and net48.' }
 
 if ($coreProject -match 'ProjectReference.*Zidimi\.(Windows|UI\.Wpf)') { throw 'Zidimi.Core must not reference Windows or WPF projects.' }
 if ($windowsProject -match 'ProjectReference.*Zidimi\.(Core|UI\.Wpf)') { throw 'Zidimi.Windows must not reference Core or WPF projects.' }

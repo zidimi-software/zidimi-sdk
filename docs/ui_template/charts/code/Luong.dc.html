@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Luồng &amp; quan hệ</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}
+.h{cursor:pointer;transition:translate .25s,scale .25s,opacity .2s,stroke-width .2s,filter .2s}
+svg:has(.h:hover) .h:not(:hover){opacity:.35!important}
+.h:hover{filter:brightness(1.1) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.h.hbu{transform-box:fill-box;transform-origin:50% 100%}.h.hbu:hover{scale:1.14 1.04}
+.h.hbr{transform-box:fill-box;transform-origin:0 50%}.h.hbr:hover{scale:1.03 1.25}
+.h.hbl{transform-box:fill-box;transform-origin:100% 50%}.h.hbl:hover{scale:1.03 1.25}
+.h.hpt{transform-box:fill-box;transform-origin:center}.h.hpt:hover{scale:1.6}
+.h.hbx{transform-box:fill-box;transform-origin:center}.h.hbx:hover{scale:1.08}
+.bd .tg{opacity:0;pointer-events:none;transition:opacity .15s}.bd:hover .tg{opacity:1}
+.lb{pointer-events:none}
+.h.d0:hover{translate:7.0px 0.0px}
+.h.d1:hover{translate:6.8px 1.8px}
+.h.d2:hover{translate:6.1px 3.5px}
+.h.d3:hover{translate:4.9px 4.9px}
+.h.d4:hover{translate:3.5px 6.1px}
+.h.d5:hover{translate:1.8px 6.8px}
+.h.d6:hover{translate:0.0px 7.0px}
+.h.d7:hover{translate:-1.8px 6.8px}
+.h.d8:hover{translate:-3.5px 6.1px}
+.h.d9:hover{translate:-4.9px 4.9px}
+.h.d10:hover{translate:-6.1px 3.5px}
+.h.d11:hover{translate:-6.8px 1.8px}
+.h.d12:hover{translate:-7.0px 0.0px}
+.h.d13:hover{translate:-6.8px -1.8px}
+.h.d14:hover{translate:-6.1px -3.5px}
+.h.d15:hover{translate:-4.9px -4.9px}
+.h.d16:hover{translate:-3.5px -6.1px}
+.h.d17:hover{translate:-1.8px -6.8px}
+.h.d18:hover{translate:-0.0px -7.0px}
+.h.d19:hover{translate:1.8px -6.8px}
+.h.d20:hover{translate:3.5px -6.1px}
+.h.d21:hover{translate:4.9px -4.9px}
+.h.d22:hover{translate:6.1px -3.5px}
+.h.d23:hover{translate:6.8px -1.8px}
+.h.w1:hover{stroke-width:2px!important}
+.h.w2:hover{stroke-width:4px!important}
+.h.w3:hover{stroke-width:5px!important}
+.h.w4:hover{stroke-width:6px!important}
+.h.w5:hover{stroke-width:8px!important}
+.h.w6:hover{stroke-width:9px!important}
+.h.w7:hover{stroke-width:10px!important}
+.h.w8:hover{stroke-width:12px!important}
+.h.w9:hover{stroke-width:13px!important}
+.h.w10:hover{stroke-width:14px!important}
+.h.w11:hover{stroke-width:16px!important}
+.h.w12:hover{stroke-width:17px!important}
+.h.w13:hover{stroke-width:19px!important}
+.h.w14:hover{stroke-width:20px!important}
+.h.w15:hover{stroke-width:21px!important}
+.h.w16:hover{stroke-width:23px!important}
+.h.w17:hover{stroke-width:24px!important}
+.h.w18:hover{stroke-width:25px!important}
+
+.anim .a{animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
+.anim .up,.anim .down,.anim .right,.anim .left,.anim .pop,.anim .wipe{transform-box:fill-box}
+.anim .up{animation-name:aUp;transform-origin:50% 100%}
+.anim .down{animation-name:aUp;transform-origin:50% 0}
+.anim .right{animation-name:aRight;transform-origin:0 50%}
+.anim .left{animation-name:aRight;transform-origin:100% 50%}
+.anim .pop{animation-name:aPop;transform-origin:center}
+.anim .spin{animation-name:aSpin;transform-box:view-box;transform-origin:120px 75px}
+.anim .draw{animation-name:aDraw;stroke-dasharray:1 1}
+.anim .wipe{animation-name:aWipe}
+.anim .fade{animation-name:aFade}
+.anim .wave{animation:aWave 2.4s ease-in-out infinite alternate}
+.anim .bounce{animation:aBounce .9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:50% 140px}
+.anim .needle{animation:aNeedle 3s ease-in-out infinite alternate;transform-box:view-box;transform-origin:120px 105px}
+.anim .float{animation:aFloat 2.4s ease-in-out infinite alternate}
+.anim .pulse{animation:aPulse 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes aUp{0%{transform:scaleY(0)}20%,100%{transform:scaleY(1)}}
+@keyframes aRight{0%{transform:scaleX(0)}20%,100%{transform:scaleX(1)}}
+@keyframes aPop{0%{transform:scale(0)}14%{transform:scale(1.18)}20%,100%{transform:scale(1)}}
+@keyframes aSpin{0%{transform:rotate(-120deg) scale(0)}22%,100%{transform:rotate(0) scale(1)}}
+@keyframes aDraw{0%{stroke-dashoffset:1}25%,100%{stroke-dashoffset:0}}
+@keyframes aWipe{0%{clip-path:inset(-10% 100% -10% -10%)}25%,100%{clip-path:inset(-10% -10% -10% -10%)}}
+@keyframes aFade{0%,8%{filter:opacity(0)}24%,100%{filter:opacity(1)}}
+@keyframes aWave{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+@keyframes aBounce{from{transform:scaleY(.6)}to{transform:scaleY(1.05)}}
+@keyframes aNeedle{from{transform:rotate(-55deg)}to{transform:rotate(22deg)}}
+@keyframes aFloat{from{transform:translateY(-2.5px)}to{transform:translateY(2.5px)}}
+@keyframes aPulse{from{transform:scale(.85)}to{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}
+</style>
+</helmet>
+<div class="anim" style="width:1280px;height:684px;box-sizing:border-box;padding:48px;background:#f4f5f7;color:#17181c;font-family:system-ui,'Segoe UI',sans-serif">
+<h1 style="margin:0;height:72px;font-size:36px">Luồng &amp; quan hệ <span style="color:#686c76;font-weight:400">(7)</span></h1>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div style="height:250px;box-sizing:border-box;background:#fff;border:1px solid #e3e5ea;border-radius:14px;padding:12px">
+<svg viewBox="0 0 240 150" width="258" height="161" style="display:block;overflow:visible;margin-bottom:8px" role="img" aria-label="Sankey"><path d="M28 20C120 20 120 10 212 10V45C120 45 120 55 28 55Z" style="fill:#257de0;stroke:none;stroke-width:0;fill-opacity:0.45;stroke-linejoin:round;stroke-linecap:round" class="a wipe h"><title>35</title></path><path d="M28 55C120 55 120 62 212 62V87C120 87 120 80 28 80Z" style="fill: #257de0; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.02s;" class="a wipe h"><title>25</title></path><path d="M28 90C120 90 120 45 212 45V61C120 61 120 106 28 106Z" style="fill: #f47230; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.04s;" class="a wipe h"><title>16</title></path><path d="M28 106C120 106 120 94 212 94V128C120 128 120 140 28 140Z" style="fill: #f47230; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.07s;" class="a wipe h"><title>34</title></path><rect x="18" y="20" width="10" height="60" rx="2" style="fill: #257de0; opacity: 1; animation-delay: 0.18s;" class="a pop h hbx"><title>60</title></rect><rect x="18" y="90" width="10" height="50" rx="2" style="fill: #f47230; opacity: 1; animation-delay: 0.22s;" class="a pop h hbx"><title>50</title></rect><rect x="212" y="10" width="10" height="51" rx="2" style="fill: #00b894; opacity: 1; animation-delay: 0.27s;" class="a pop h hbx"><title>51</title></rect><rect x="212" y="62" width="10" height="25" rx="2" style="fill: #f2a600; opacity: 1; animation-delay: 0.32s;" class="a pop h hbx"><title>25</title></rect><rect x="212" y="94" width="10" height="34" rx="2" style="fill: #ee7fac; opacity: 1; animation-delay: 0.36s;" class="a pop h hbx"><title>34</title></rect><g class="lb a fade" style="paint-order:stroke;stroke:#ffffff;stroke-width:2px"><text x="32" y="53" text-anchor="start" style="font-size:8px;fill:#686c76;fill:#17181c">A 60</text><text x="32" y="118" text-anchor="start" style="font-size:8px;fill:#686c76;fill:#17181c">B 50</text><text x="208" y="38" text-anchor="end" style="font-size:8px;fill:#686c76;fill:#17181c">C 51</text><text x="208" y="77" text-anchor="end" style="font-size:8px;fill:#686c76;fill:#17181c">D 25</text><text x="208" y="114" text-anchor="end" style="font-size:8px;fill:#686c76;fill:#17181c">E 34</text></g></svg>
+<b style="display:block;font-size:15px">Sankey</b>
+<span style="display:block;font-size:12px;line-height:1.4;color:#5c606a">Sankey · Dòng tiền, năng lượng, traffic</span>
+</div>
+<div style="height:250px;box-sizing:border-box;background:#fff;border:1px solid #e3e5ea;border-radius:14px;padding:12px">
+<svg viewBox="0 0 240 150" width="258" height="161" style="display:block;overflow:visible;margin-bottom:8px" role="img" aria-label="Alluvial"><path d="M20 15C67.5 15 67.5 15 115 15V45C67.5 45 67.5 45 20 45Z" style="fill:#257de0;stroke:none;stroke-width:0;fill-opacity:0.45;stroke-linejoin:round;stroke-linecap:round" class="a wipe h"><title>30</title></path><path d="M20 50C67.5 50 67.5 85 115 85V110C67.5 110 67.5 75 20 75Z" style="fill: #f47230; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.02s;" class="a wipe h"><title>25</title></path><path d="M20 100C67.5 100 67.5 115 115 115V140C67.5 140 67.5 125 20 125Z" style="fill: #00b894; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.04s;" class="a wipe h"><title>25</title></path><path d="M115 15C162.5 15 162.5 45 210 45V75C162.5 75 162.5 45 115 45Z" style="fill: #257de0; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.07s;" class="a wipe h"><title>30</title></path><path d="M115 50C162.5 50 162.5 10 210 10V35C162.5 35 162.5 75 115 75Z" style="fill: #f47230; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.09s;" class="a wipe h"><title>25</title></path><path d="M115 100C162.5 100 162.5 100 210 100V125C162.5 125 162.5 125 115 125Z" style="fill: #00b894; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.11s;" class="a wipe h"><title>25</title></path><rect x="15" y="8" width="8" height="135" rx="2" style="fill:#686c76;opacity:0.3"></rect><rect x="110" y="8" width="8" height="135" rx="2" style="fill:#686c76;opacity:0.3"></rect><rect x="210" y="8" width="8" height="135" rx="2" style="fill:#686c76;opacity:0.3"></rect><g class="lb a fade" style="paint-order:stroke;stroke:#ffffff;stroke-width:2px"><text x="19" y="152" text-anchor="middle" style="font-size:8px;fill:#686c76;">2024</text><text x="114" y="152" text-anchor="middle" style="font-size:8px;fill:#686c76;">2025</text><text x="209" y="152" text-anchor="middle" style="font-size:8px;fill:#686c76;">2026</text></g></svg>
+<b style="display:block;font-size:15px">Alluvial</b>
+<span style="display:block;font-size:12px;line-height:1.4;color:#5c606a">Phù sa · Nhóm dịch chuyển qua các kỳ</span>
+</div>
+<div style="height:250px;box-sizing:border-box;background:#fff;border:1px solid #e3e5ea;border-radius:14px;padding:12px">
+<svg viewBox="0 0 240 150" width="258" height="161" style="display:block;overflow:visible;margin-bottom:8px" role="img" aria-label="Chord"><path d="M186,75A66 66 0 0 1 146.96,135.24" style="fill:none;stroke:#257de0;stroke-width:8;fill-opacity:1;stroke-linejoin:round;stroke-linecap:round" pathLength="1" class="a draw h w8"></path><path d="M140.44,137.76A66 66 0 0 1 71.07,119.29" style="fill: none; stroke: #f47230; stroke-width: 8; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.04s;" pathLength="1" class="a draw h w8"></path><path d="M66.65,113.86A66 66 0 0 1 62.74,42.18" style="fill: none; stroke: #00b894; stroke-width: 8; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.09s;" pathLength="1" class="a draw h w8"></path><path d="M66.53,36.31A66 66 0 0 1 133.47,10.39" style="fill: none; stroke: #f2a600; stroke-width: 8; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.14s;" pathLength="1" class="a draw h w8"></path><path d="M140.24,12.18A66 66 0 0 1 185.61,67.81" style="fill: none; stroke: #ee7fac; stroke-width: 8; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.18s;" pathLength="1" class="a draw h w8"></path><path d="M178.8,86.92Q120 75 65.76,100.64A60 60 0 0 1 60.25,80.49Q120 75 171.15,106.36A60 60 0 0 0 178.8,86.92Z" style="fill: #257de0; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.09s;" class="a spin h"></path><path d="M165.89,113.65Q120 75 80.78,29.59A60 60 0 0 1 98.73,18.9Q120 75 149.85,127.05A60 60 0 0 0 165.89,113.65Z" style="fill: #257de0; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.11s;" class="a spin h"></path><path d="M124.24,134.85Q120 75 60.75,65.54A60 60 0 0 1 67.59,45.79Q120 75 103.46,132.68A60 60 0 0 0 124.24,134.85Z" style="fill: #f47230; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.13s;" class="a spin h"></path><path d="M61.74,89.35Q120 75 153.26,25.06A60 60 0 0 1 168.37,39.5Q120 75 60.35,68.51A60 60 0 0 0 61.74,89.35Z" style="fill: #00b894; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.14s;" class="a spin h"></path><path d="M101.56,17.9Q120 75 175.65,52.57A60 60 0 0 1 179.97,73.01Q120 75 122.26,15.04A60 60 0 0 0 101.56,17.9Z" style="fill: #f2a600; stroke: none; stroke-width: 0; fill-opacity: 0.45; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.16s;" class="a spin h"></path><g class="lb a fade" style="paint-order:stroke;stroke:#ffffff;stroke-width:2px"><text x="185.67" y="120.09" text-anchor="middle" style="font-size:8px;fill:#686c76;">A</text><text x="100.31" y="153.47" text-anchor="middle" style="font-size:8px;fill:#686c76;">B</text><text x="42.14" y="82.65" text-anchor="middle" style="font-size:8px;fill:#686c76;">C</text><text x="91.48" y="5.4" text-anchor="middle" style="font-size:8px;fill:#686c76;">D</text><text x="180.2" y="28.4" text-anchor="middle" style="font-size:8px;fill:#686c76;">E</text></g></svg>
+<b style="display:block;font-size:15px">Chord</b>
+<span style="display:block;font-size:12px;line-height:1.4;color:#5c606a">Hợp âm · Quan hệ qua lại giữa nhóm</span>
+</div>
+<div style="height:250px;box-sizing:border-box;background:#fff;border:1px solid #e3e5ea;border-radius:14px;padding:12px">
+<svg viewBox="0 0 240 150" width="258" height="161" style="display:block;overflow:visible;margin-bottom:8px" role="img" aria-label="Network graph"><line x1="40" y1="40" x2="90" y2="25" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="40" y1="40" x2="85" y2="85" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="90" y1="25" x2="140" y2="65" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="85" y1="85" x2="140" y2="65" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="140" y1="65" x2="195" y2="30" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="140" y1="65" x2="205" y2="100" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="140" y1="65" x2="145" y2="125" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="85" y1="85" x2="50" y2="120" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="205" y1="100" x2="145" y2="125" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><line x1="40" y1="40" x2="50" y2="120" style="stroke:#686c76;stroke-width:1.2;stroke-linecap:round"></line><circle cx="40" cy="40" r="8" style="fill:#257de0;opacity:1" class="a pulse h hpt"><title>Node 1</title></circle><circle cx="90" cy="25" r="8" style="fill: #f47230; opacity: 1; animation-delay: 0.04s;" class="a pulse h hpt"><title>Node 2</title></circle><circle cx="85" cy="85" r="8" style="fill: #00b894; opacity: 1; animation-delay: 0.09s;" class="a pulse h hpt"><title>Node 3</title></circle><circle cx="140" cy="65" r="13" style="fill: #f2a600; opacity: 1; animation-delay: 0.14s;" class="a pulse h hbx"><title>Node 4</title></circle><circle cx="195" cy="30" r="8" style="fill: #257de0; opacity: 1; animation-delay: 0.18s;" class="a pulse h hpt"><title>Node 5</title></circle><circle cx="205" cy="100" r="8" style="fill: #f47230; opacity: 1; animation-delay: 0.22s;" class="a pulse h hpt"><title>Node 6</title></circle><circle cx="145" cy="125" r="8" style="fill: #00b894; opacity: 1; animation-delay: 0.27s;" class="a pulse h hpt"><title>Node 7</title></circle><circle cx="50" cy="120" r="8" style="fill: #f2a600; opacity: 1; animation-delay: 0.32s;" class="a pulse h hpt"><title>Node 8</title></circle><g class="lb a fade" style="paint-order:stroke;stroke:#ffffff;stroke-width:2px"><text x="40" y="28" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 1</text><text x="90" y="13" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 2</text><text x="85" y="73" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 3</text><text x="140" y="48" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 4</text><text x="195" y="18" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 5</text><text x="205" y="88" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 6</text><text x="145" y="113" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 7</text><text x="50" y="108" text-anchor="middle" style="font-size:8px;fill:#686c76;">Node 8</text></g></svg>
+<b style="display:block;font-size:15px">Network graph</b>
+<span style="display:block;font-size:12px;line-height:1.4;color:#5c606a">Đồ thị mạng · Topology mạng, quan hệ</span>
+</div>
+<div style="height:250px;box-sizing:border-box;background:#fff;border:1px solid #e3e5ea;border-radius:14px;padding:12px">
+<svg viewBox="0 0 240 150" width="258" height="161" style="display:block;overflow:visible;margin-bottom:8px" role="img" aria-label="Arc diagram"><path d="M20 115A37.5 37.5 0 0 1 95 115" style="fill:none;stroke:#257de0;stroke-width:2;fill-opacity:1;stroke-linejoin:round;stroke-linecap:round" pathLength="1" class="a draw h w2"></path><path d="M45 115A12.5 12.5 0 0 1 70 115" style="fill: none; stroke: #f47230; stroke-width: 2; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.04s;" pathLength="1" class="a draw h w2"></path><path d="M70 115A50 50 0 0 1 170 115" style="fill: none; stroke: #00b894; stroke-width: 2; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.09s;" pathLength="1" class="a draw h w2"></path><path d="M95 115A50 50 0 0 1 195 115" style="fill: none; stroke: #f2a600; stroke-width: 2; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.14s;" pathLength="1" class="a draw h w2"></path><path d="M145 115A37.5 37.5 0 0 1 220 115" style="fill: none; stroke: #ee7fac; stroke-width: 2; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.18s;" pathLength="1" class="a draw h w2"></path><path d="M20 115A100 100 0 0 1 220 115" style="fill: none; stroke: #008a17; stroke-width: 2; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.22s;" pathLength="1" class="a draw h w2"></path><path d="M120 115A12.5 12.5 0 0 1 145 115" style="fill: none; stroke: #6a4ce2; stroke-width: 2; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.27s;" pathLength="1" class="a draw h w2"></path><circle cx="20" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.32s;" class="a pop h hpt"><title>N0</title></circle><circle cx="45" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.36s;" class="a pop h hpt"><title>N1</title></circle><circle cx="70" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.4s;" class="a pop h hpt"><title>N2</title></circle><circle cx="95" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.45s;" class="a pop h hpt"><title>N3</title></circle><circle cx="120" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.49s;" class="a pop h hpt"><title>N4</title></circle><circle cx="145" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.54s;" class="a pop h hpt"><title>N5</title></circle><circle cx="170" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.58s;" class="a pop h hpt"><title>N6</title></circle><circle cx="195" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.63s;" class="a pop h hpt"><title>N7</title></circle><circle cx="220" cy="115" r="5" style="fill: #17181c; opacity: 1; animation-delay: 0.67s;" class="a pop h hpt"><title>N8</title></circle><g class="lb a fade" style="paint-order:stroke;stroke:#ffffff;stroke-width:2px"><text x="20" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N0</text><text x="45" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N1</text><text x="70" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N2</text><text x="95" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N3</text><text x="120" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N4</text><text x="145" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N5</text><text x="170" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N6</text><text x="195" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N7</text><text x="220" y="130" text-anchor="middle" style="font-size:8px;fill:#686c76;">N8</text></g></svg>
+<b style="display:block;font-size:15px">Arc diagram</b>
+<span style="display:block;font-size:12px;line-height:1.4;color:#5c606a">Cung nối · Quan hệ trên một trục</span>
+</div>
+<div style="height:250px;box-sizing:border-box;background:#fff;border:1px solid #e3e5ea;border-radius:14px;padding:12px">
+<svg viewBox="0 0 240 150" width="258" height="161" style="display:block;overflow:visible;margin-bottom:8px" role="img" aria-label="Tree"><path d="M120,18C120 41.5 65 41.5 65,65" style="fill:none;stroke:#686c76;stroke-width:1.5;fill-opacity:1;stroke-linejoin:round;stroke-linecap:round" pathLength="1" class="a draw"></path><path d="M120,18C120 41.5 175 41.5 175,65" style="fill: none; stroke: #686c76; stroke-width: 1.5; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.04s;" pathLength="1" class="a draw"></path><path d="M65,65C65 92.5 35 92.5 35,120" style="fill: none; stroke: #686c76; stroke-width: 1.5; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.09s;" pathLength="1" class="a draw"></path><path d="M65,65C65 92.5 95 92.5 95,120" style="fill: none; stroke: #686c76; stroke-width: 1.5; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.14s;" pathLength="1" class="a draw"></path><path d="M175,65C175 92.5 145 92.5 145,120" style="fill: none; stroke: #686c76; stroke-width: 1.5; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.18s;" pathLength="1" class="a draw"></path><path d="M175,65C175 92.5 205 92.5 205,120" style="fill: none; stroke: #686c76; stroke-width: 1.5; fill-opacity: 1; stroke-linejoin: round; stroke-linecap: round; animation-delay: 0.22s;" pathLength="1" class="a draw"></path><rect x="102" y="9" width="36" height="18" rx="6" style="fill: #257de0; opacity: 1; animation-delay: 0.27s;" class="a pop h hbx"><title>Nút 0</title></rect><rect x="47" y="56" width="36" height="18" rx="6" style="fill: #f47230; opacity: 1; animation-delay: 0.32s;" class="a pop h hbx"><title>Nút 1</title></rect><rect x="157" y="56" width="36" height="18" rx="6" style="fill: #f47230; opacity: 1; animation-delay: 0.36s;" class="a pop h hbx"><title>Nút 2</title></rect><rect x="17" y="111" width="36" height="18" rx="6" style="fill: #00b894; opacity: 1; animation-delay: 0.4s;" class="a pop h hbx"><title>Nút 3</title></rect><rect x="77" y="111" width="36" height="18" rx="6" style="fill: #00b894; opacity: 1; animation-delay: 0.45s;" class="a pop h hbx"><title>Nút 4</title></rect><rect x="127" y="111" width="36" height="18" rx="6" style="fill: #00b894; opacity: 1; animation-delay: 0.49s;" class="a pop h hbx"><title>Nút 5</title></rect><rect x="187" y="111" width="36" height="18" rx="6" style="fill: #00b894; opacity: 1; animation-delay: 0.54s;" class="a pop h hbx"><title>Nút 6</title></rect><g class="lb a fade" style="paint-order:stroke;stroke:#ffffff;stroke-width:2px"><text x="120" y="21" text-anchor="middle" style="font-size:8px;fill:#686c76;fill:#fff;stroke:none;font-weight:600">CEO</text><text x="65" y="68" text-anchor="middle" style="font-size:8px;fill:#686c76;fill:#fff;stroke:none;font-weight:600">Dev</text><text x="175" y="68" text-anchor="middle" style="font-size:8px;fill:#686c76;fill:#fff;stroke:none;font-weight:600">Ops</text><text x="35" y="123" text-anchor="middle" style="font-size:8px;fill:#686c76;fill:#fff;stroke:none;font-weight:600">FE</text><text x="95" y="123" text-anchor="middle" style="font-size:8px;fill:#686c76;fill:#fff;stroke:none;font-weight:600">BE</text><text x="145" y="123" text-anchor="middle" style="font-size:8px;fill:#686c76;fill:#fff;stroke:none;font-weight:600">Net</text><text x="205" y="123" text-anchor="middle" style="font-size:8px;fill:#686c76;fill:#fff;stroke:none;font-weight:600">Sys</text></g></svg>
+<b style="display:block;font-size:15px">Tree</b>
+<span style="display:block;font-size:12px;line-height:1.4;color:#5c606a">Sơ đồ cây · Tổ chức, cây thư mục</span>
+</div>
+<div style="height:250px;box-sizing:border-box;background:#fff;border:1px solid #e3e5ea;border-radius:14px;padding:12px">
+<svg viewBox="0 0 240 150" width="258" height="161" style="display:block;overflow:visible;margin-bottom:8px" role="img" aria-label="Dendrogram"><path d="M25 140V105H55V140M85 140V90H115V140M40 105V65H100V90M145 140V115H175V140M160 115V80H215V140M70 65V25H188V80" style="fill:none;stroke:#6a4ce2;stroke-width:2;fill-opacity:1;stroke-linejoin:round;stroke-linecap:round" pathLength="1" class="a draw h w2"></path><g class="lb a fade" style="paint-order:stroke;stroke:#ffffff;stroke-width:2px"><text x="25" y="150" text-anchor="middle" style="font-size:8px;fill:#686c76;">A</text><text x="55" y="150" text-anchor="middle" style="font-size:8px;fill:#686c76;">B</text><text x="85" y="150" text-anchor="middle" style="font-size:8px;fill:#686c76;">C</text><text x="115" y="150" text-anchor="middle" style="font-size:8px;fill:#686c76;">D</text><text x="145" y="150" text-anchor="middle" style="font-size:8px;fill:#686c76;">E</text><text x="175" y="150" text-anchor="middle" style="font-size:8px;fill:#686c76;">F</text><text x="215" y="150" text-anchor="middle" style="font-size:8px;fill:#686c76;">G</text></g></svg>
+<b style="display:block;font-size:15px">Dendrogram</b>
+<span style="display:block;font-size:12px;line-height:1.4;color:#5c606a">Cây phân cụm · Gom nhóm tương đồng</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":684}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zidimi UI WinForms Light Theme -->
+<Theme Name="Light" DisplayName="Light Theme">
+  <!-- Primary Colors -->
+  <Color Name="Primary" Value="#6366F1" />
+  <Color Name="PrimaryHover" Value="#4F46E5" />
+  <Color Name="PrimaryPress" Value="#4338CA" />
+  <Color Name="PrimaryAlt" Value="#8B5CF6" />
+  <Color Name="PrimaryAltHover" Value="#7C3AED" />
+  <Color Name="PrimaryAltPress" Value="#6D28D9" />
+
+  <!-- Foreground Colors -->
+  <Color Name="Foreground" Value="#1E293B" />
+  <Color Name="ForegroundHover" Value="#334155" />
+  <Color Name="ForegroundPress" Value="#475569" />
+  <Color Name="ForegroundPressMuted" Value="#64748B" />
+
+  <!-- Border Colors -->
+  <Color Name="Border" Value="#E2E8F0" />
+  <Color Name="BorderHover" Value="#CBD5E1" />
+  <Color Name="BorderPress" Value="#94A3B8" />
+
+  <!-- Background Colors -->
+  <Color Name="Background" Value="#FFFFFF" />
+  <Color Name="BackgroundSecondary" Value="#F8FAFC" />
+  <Color Name="BackgroundTertiary" Value="#F1F5F9" />
+  <Color Name="BackgroundHover" Value="#F1F5F9" />
+  <Color Name="BackgroundPress" Value="#E2E8F0" />
+
+  <!-- Text Colors -->
+  <Color Name="TextPrimary" Value="#0F172A" />
+  <Color Name="TextSecondary" Value="#475569" />
+  <Color Name="TextDisabled" Value="#94A3B8" />
+  <Color Name="TextOnPrimary" Value="#FFFFFF" />
+
+  <!-- Semantic Colors -->
+  <Color Name="Success" Value="#10B981" />
+  <Color Name="SuccessHover" Value="#059669" />
+  <Color Name="SuccessPress" Value="#047857" />
+  <Color Name="Warning" Value="#F59E0B" />
+  <Color Name="WarningHover" Value="#D97706" />
+  <Color Name="WarningPress" Value="#B45309" />
+  <Color Name="Error" Value="#EF4444" />
+  <Color Name="ErrorHover" Value="#DC2626" />
+  <Color Name="ErrorPress" Value="#B91C1C" />
+  <Color Name="Info" Value="#3B82F6" />
+  <Color Name="InfoHover" Value="#2563EB" />
+  <Color Name="InfoPress" Value="#1D4ED8" />
+
+  <!-- Progress Colors -->
+  <Color Name="ProgressBar" Value="#6366F1" />
+  <Color Name="ProgressBarBase" Value="#E2E8F0" />
+  <Color Name="ProgressBarBorder" Value="#CBD5E1" />
+
+  <!-- Toggle Colors -->
+  <Color Name="ToggleOn" Value="#6366F1" />
+  <Color Name="ToggleOff" Value="#94A3B8" />
+  <Color Name="ToggleLever" Value="#FFFFFF" />
+  <Color Name="ToggleTrackOn" Value="#6366F1" />
+  <Color Name="ToggleTrackOff" Value="#E2E8F0" />
+
+  <!-- Gauge Colors -->
+  <Color Name="GaugeBar" Value="#6366F1" />
+  <Color Name="GaugeBase" Value="#E2E8F0" />
+  <Color Name="GaugeBackground" Value="#F8FAFC" />
+
+  <!-- Form Colors -->
+  <Color Name="FormTitleBar" Value="#FFFFFF" />
+  <Color Name="FormTitleText" Value="#0F172A" />
+  <Color Name="FormBorder" Value="#E2E8F0" />
+  <Color Name="FormAccent" Value="#6366F1" />
+  <Color Name="FormCaptionButtonHover" Value="#F1F5F9" />
+  <Color Name="FormCloseButtonHover" Value="#FEE2E2" />
+  <Color Name="FormBackground" Value="#FFFFFF" />
+
+  <!-- Scrollbar Colors -->
+  <Color Name="ScrollBarThumb" Value="#CBD5E1" />
+  <Color Name="ScrollBarThumbHover" Value="#94A3B8" />
+  <Color Name="ScrollBarThumbPress" Value="#64748B" />
+  <Color Name="ScrollBarTrack" Value="#F1F5F9" />
+
+  <!-- Card Colors -->
+  <Color Name="CardBackground" Value="#FFFFFF" />
+  <Color Name="CardBorder" Value="#E2E8F0" />
+  <Color Name="CardShadow" Value="#0000001A" />
+
+  <!-- Divider Colors -->
+  <Color Name="Divider" Value="#E2E8F0" />
+
+  <!-- Focus Colors -->
+  <Color Name="FocusRing" Value="#6366F1" />
+  <Color Name="FocusRingSecondary" Value="#A5B4FC" />
+
+  <!-- Disabled Colors -->
+  <Color Name="DisabledBackground" Value="#F1F5F9" />
+  <Color Name="DisabledText" Value="#94A3B8" />
+  <Color Name="DisabledBorder" Value="#E2E8F0" />
+</Theme>

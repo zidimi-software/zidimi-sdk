@@ -42,7 +42,7 @@
                         <!-- Bar Chart -->
                         <StackPanel Grid.Column="2">
                             <TextBlock Text="Monthly API Requests (Thousands)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
-                            <chart:ZidimiBarChart x:Name="DemoBarChart" Height="150"/>
+                            <chart:ZidimiChart x:Name="DemoBarChart" Type="Bar" Height="150" ShowValues="True" ShowAxisLabels="True"/>
                         </StackPanel>
                     </Grid>
                 <example:ControlExample.Code><![CDATA[<!-- Radial Gauge -->
@@ -54,7 +54,7 @@
 
             <!-- Example 2: Line and Pie / Donut Charts -->
             <example:ControlExample Title="Line Chart and Donut / Pie Chart"
-                                    Description="ZidimiLineChart renders smooth cubic bezier trends and area fills. ZidimiPieChart visualizes proportions with donut mode support.">
+                                    Description="ZidimiChart with Type='SplineArea' renders smooth cubic bezier trends and area fills. ZidimiChart with Type='Donut' visualizes proportions with hole support.">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -65,31 +65,28 @@
                     <!-- Line Chart -->
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="Network Throughput (MB/s)" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8"/>
-                        <chart:ZidimiLineChart x:Name="DemoLineChart"
+                        <chart:ZidimiChart x:Name="DemoLineChart" Type="SplineArea"
                                                Height="170"
-                                               Stroke="{DynamicResource AccentForegroundBrush}"
-                                               AreaBrush="{DynamicResource AccentSoftBrush}"
-                                               IsCurved="True"
-                                               ShowDataPoints="True"/>
+                                               ShowValues="True"
+                                               ShowAxisLabels="True"/>
                     </StackPanel>
 
                     <!-- Pie / Donut Chart -->
                     <StackPanel Grid.Column="2" HorizontalAlignment="Center">
                         <TextBlock Text="Cluster Resources" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" HorizontalAlignment="Center"/>
-                        <chart:ZidimiPieChart x:Name="DemoPieChart"
+                        <chart:ZidimiChart x:Name="DemoDonutChart" Type="Donut"
                                               Height="170"
                                               Width="320"
-                                              HoleRatio="0.55"/>
+                                              InnerRadiusRatio="0.55"/>
                     </StackPanel>
                 </Grid>
                 <example:ControlExample.Code><![CDATA[<!-- Curved Area Line Chart -->
-<chart:ZidimiLineChart ItemsSource="{Binding ThroughputData}"
-                       IsCurved="True"
-                       ShowDataPoints="True"/>
+<chart:ZidimiChart Type="SplineArea" ItemsSource="{Binding ThroughputData}"
+                   ShowValues="True"/>
 
 <!-- Donut / Pie Chart -->
-<chart:ZidimiPieChart ItemsSource="{Binding ResourceSegments}"
-                      HoleRatio="0.55"/>]]></example:ControlExample.Code>
+<chart:ZidimiChart Type="Donut" ItemsSource="{Binding ResourceSegments}"
+                      InnerRadiusRatio="0.55"/>]]></example:ControlExample.Code>
             </example:ControlExample>
 
             <!-- Example 3: Analog & Digital Clocks -->

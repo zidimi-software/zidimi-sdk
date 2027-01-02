@@ -6,6 +6,7 @@ using System.Windows.Media;
 using Zidimi.Gallery.Models;
 using Zidimi.Gallery.Pages;
 using Zidimi.UI.Wpf.Services.Themes;
+using Zidimi.UI.Wpf.Controls.Chart;
 
 namespace Zidimi.Gallery.ViewModels;
 
@@ -134,12 +135,26 @@ public class GalleryNavigationViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Navigation error: {ex.Message}");
+            var real = GetInnermostException(ex);
+            System.Diagnostics.Debug.WriteLine($"Navigation error to {pageType.Name}: {ex}");
             if (Application.Current?.MainWindow != null)
             {
-                MessageBox.Show($"Navigation error: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(
+                    $"Không thể mở trang \"{pageType.Name}\".\n\nNguyên nhân: {real.Message}\n\nXem chi tiết stack trace trong cửa sổ Debug (Output).",
+                    "Lỗi điều hướng",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
         }
+    }
+
+    private static Exception GetInnermostException(Exception ex)
+    {
+        while (ex.InnerException != null)
+        {
+            ex = ex.InnerException;
+        }
+        return ex;
     }
 
     private void FilterItems(string query)
@@ -355,6 +370,26 @@ public class GalleryNavigationViewModel : INotifyPropertyChanged
                     Icon = app?.TryFindResource("Icon.Navigation.Performance") as Geometry,
                     Badge = "GPU",
                     Keywords = "image gpu shader blur carousel dropzone chart clock analog digital graph"
+                },
+                new GalleryItem
+                {
+                    Title = "Unified Chart (93 Types)",
+                    Category = "Media & Visuals",
+                    Description = "Single ZidimiChart control with all 93 chart types via ChartType enum: Comparison, Trends, Proportion, Distribution, Correlation, Flow, KPI/Gauges.",
+                    PageType = typeof(UnifiedChartPage),
+                    Icon = app?.TryFindResource("Icon.Navigation.Analytics") as Geometry,
+                    Badge = "93",
+                    Keywords = "chart graph plot visualization data analytics unified enum 93 types column bar line area pie radar scatter heatmap gauge sankey treemap"
+                },
+                new GalleryItem
+                {
+                    Title = "Old Chart",
+                    Category = "Media & Visuals",
+                    Description = "Dedicated chart controls (ZidimiBarChart, ZidimiLineChart, ZidimiPieChart, ZidimiGauge).",
+                    PageType = typeof(OldChartPage),
+                    Icon = app?.TryFindResource("Icon.Navigation.Analytics") as Geometry,
+                    Badge = "Old",
+                    Keywords = "old chart dedicated bar line pie gauge"
                 }
             ]
         };

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>net8.0-windows;net9.0-windows;net10.0-windows;net48</TargetFrameworks>
+    <RootNamespace>Zidimi.Gallery.WinForms</RootNamespace>
+    <AssemblyName>Zidimi.Gallery.WinForms</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Product>Zidimi UI WinForms Gallery</Product>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Zidimi.Core\Zidimi.Core.csproj" />
+    <ProjectReference Include="..\..\src\Zidimi.Windows\Zidimi.Windows.csproj" />
+    <ProjectReference Include="..\..\src\Zidimi.UI.WinForms\Zidimi.UI.WinForms.csproj" />
+  </ItemGroup>
+</Project>

@@ -31,6 +31,6 @@ public class ZidimiMenuItem : System.Windows.Controls.MenuItem
 
     protected override bool IsItemItsOwnContainerOverride(object item)
     {
-        return item is ZidimiMenuItem;
+        return item is ZidimiMenuItem || item is Separator;
     }
 }

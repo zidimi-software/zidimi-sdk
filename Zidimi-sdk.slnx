@@ -1,11 +1,13 @@
 <Solution>
   <Folder Name="/samples/">
     <Project Path="samples/Zidimi.Gallery/Zidimi.Gallery.csproj" />
+    <Project Path="samples/Zidimi.Gallery.WinForms/Zidimi.Gallery.WinForms.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Zidimi.Core/Zidimi.Core.csproj" />
     <Project Path="src/Zidimi.Windows/Zidimi.Windows.csproj" />
     <Project Path="src/Zidimi.UI.Wpf/Zidimi.UI.Wpf.csproj" />
+    <Project Path="src/Zidimi.UI.WinForms/Zidimi.UI.WinForms.csproj" />
     <Project Path="src/Zidimi.HtmlRender/Zidimi.HtmlRender.csproj" />
   </Folder>
   <Folder Name="/tests/">

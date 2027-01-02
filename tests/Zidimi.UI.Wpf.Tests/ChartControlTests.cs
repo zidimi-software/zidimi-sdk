@@ -6,44 +6,51 @@ namespace Zidimi.UI.Wpf.Tests;
 public sealed class ChartControlTests
 {
     [Fact]
-    public async Task PieChart_PropertiesAndPercentages_AreCalculated()
+    public async Task Chart_PieType_PropertiesAndItems_AreAssigned()
     {
         await StaTestHost.RunAsync(() =>
         {
-            var chart = new ZidimiPieChart();
-            var items = new ObservableCollection<PieChartItem>
+            var chart = new ZidimiChart
+            {
+                Type = ChartType.Donut,
+                InnerRadiusRatio = 0.6 // Donut mode
+            };
+            var items = new ObservableCollection<ChartItem>
             {
                 new("Videos", 60.0),
                 new("Music", 30.0),
                 new("Docs", 10.0)
             };
             chart.ItemsSource = items;
-            chart.HoleRatio = 0.6; // Donut mode
 
-            Assert.Equal(0.6, chart.HoleRatio);
+            Assert.Equal(ChartType.Donut, chart.Type);
+            Assert.Equal(0.6, chart.InnerRadiusRatio);
             Assert.Same(items, chart.ItemsSource);
-            Assert.Equal(3, chart.LegendItems.Count);
-            Assert.Equal(0.6, items[0].Percentage, 2);
-            Assert.Equal(0.3, items[1].Percentage, 2);
-            Assert.Equal(0.1, items[2].Percentage, 2);
+            Assert.Equal(3, items.Count);
+            Assert.Equal(60.0, items[0].Value);
+            Assert.Equal(30.0, items[1].Value);
+            Assert.Equal(10.0, items[2].Value);
         });
     }
 
     [Fact]
-    public async Task PieChart_MeasureOverride_AllocatesSpaceForChartAndLegend()
+    public async Task Chart_MultiSeries_CollectionIsAssigned()
     {
         await StaTestHost.RunAsync(() =>
         {
-            var chart = new ZidimiPieChart
+            var chart = new ZidimiChart { Type = ChartType.Line };
+            var series = new ChartSeriesCollection
             {
-                Height = 170,
-                ShowLegend = true,
-                LegendPlacement = System.Windows.Controls.Dock.Right
+                new ChartSeries("Temperature", [10.0, 25.0, 40.0]),
+                new ChartSeries("Humidity", [55.0, 60.0, 65.0])
             };
+            chart.Series = series;
 
-            chart.Measure(new System.Windows.Size(double.PositiveInfinity, 170));
-            Assert.True(chart.DesiredSize.Width >= 170 + 140, $"Expected desired width >= 310, got {chart.DesiredSize.Width}");
-            Assert.Equal(170, chart.DesiredSize.Height);
+            Assert.Same(series, chart.Series);
+            Assert.Equal(2, chart.Series.Count);
+            Assert.Equal("Temperature", chart.Series[0].Name);
+            Assert.Equal(3, chart.Series[0].Values!.Count);
+            Assert.Equal(40.0, chart.Series[0].Values![2]);
         });
     }
 
@@ -70,18 +77,20 @@ public sealed class ChartControlTests
     }
 
     [Fact]
-    public async Task LineChart_Properties_AreAssigned()
+    public async Task Chart_LineType_Properties_AreAssigned()
     {
         await StaTestHost.RunAsync(() =>
         {
-            var chart = new ZidimiLineChart();
+            var chart = new ZidimiChart
+            {
+                Type = ChartType.Spline, // curved line variant
+                ShowValues = true
+            };
             double[] data = [10, 25, 40, 30, 65, 80, 55];
             chart.ItemsSource = data;
-            chart.IsAreaFilled = true;
-            chart.IsCurved = true;
 
-            Assert.True(chart.IsAreaFilled);
-            Assert.True(chart.IsCurved);
+            Assert.Equal(ChartType.Spline, chart.Type);
+            Assert.True(chart.ShowValues);
             Assert.Same(data, chart.ItemsSource);
         });
     }

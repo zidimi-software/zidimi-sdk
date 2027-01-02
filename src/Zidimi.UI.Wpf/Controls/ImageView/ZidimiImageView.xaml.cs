@@ -436,11 +436,11 @@ public class ZidimiImageView : ContentControl
 
             image.Effect = _gpuEffect;
         }
-        catch (Exception exception) when (exception is PlatformNotSupportedException or InvalidOperationException)
+        catch (Exception exception)
         {
             _gpuEffect = null;
             image.Effect = null;
-            System.Diagnostics.Debug.WriteLine($"ZidimiImageView GPU effect unavailable: {exception.Message}");
+            System.Diagnostics.Debug.WriteLine($"ZidimiImageView GPU effect unavailable: {exception}");
         }
     }
 

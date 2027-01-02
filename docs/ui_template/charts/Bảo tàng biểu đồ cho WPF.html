@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảo tàng biểu đồ cho WPF</title>
+<meta name="claude:search" content="Thư viện tham khảo các loại biểu đồ (chart gallery) bằng tiếng Việt cho người tự vẽ custom control WPF. Lọc theo nhóm, tìm theo tên, đổi bảng màu và nền sáng tối, bấm vào từng biểu đồ để xem lớn và gợi ý cách vẽ.">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#17181c;--mut:#686c76;--line:#e3e5ea;--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;--c8:#ec4647}
+:root[data-theme=dark]{--bg:#0f1014;--card:#191a20;--ink:#eef0f4;--mut:#9a9eaa;--line:#2c2e37}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"Segoe UI",sans-serif;padding:20px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px}button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body class="anim">
+<style>header h1{margin:0;font-size:26px}header p{margin:4px 0 14px;color:var(--mut)}.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+h2{font-size:17px;margin:24px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0002}
+.card b{display:block}.card small{color:var(--mut);display:block}svg{width:100%;height:auto;display:block;margin-bottom:6px;overflow:visible}svg text{font-size:8px;fill:var(--mut)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(760px,94vw);padding:18px}dialog::backdrop{background:#0008}
+pre{background:var(--bg);border-radius:10px;padding:12px;overflow:auto;font-size:12px}.lb{pointer-events:none}.lb text{paint-order:stroke;stroke:var(--card);stroke-width:2px}.nolb .lb{display:none}.h{cursor:pointer;transition:translate .25s,scale .25s,opacity .2s,stroke-width .2s,filter .2s}svg:has(.h:hover) .h:not(:hover){opacity:.35!important}.h:hover{filter:brightness(1.1) drop-shadow(0 2px 3px rgba(0,0,0,.35))}.h.hbu{transform-box:fill-box;transform-origin:50% 100%}.h.hbu:hover{scale:1.14 1.04}.h.hbr{transform-box:fill-box;transform-origin:0 50%}.h.hbr:hover{scale:1.03 1.25}.h.hbl{transform-box:fill-box;transform-origin:100% 50%}.h.hbl:hover{scale:1.03 1.25}.h.hpt{transform-box:fill-box;transform-origin:center}.h.hpt:hover{scale:1.6}.h.hbx{transform-box:fill-box;transform-origin:center}.h.hbx:hover{scale:1.08}.bd .tg{opacity:0;pointer-events:none;transition:opacity .15s}.bd:hover .tg{opacity:1}.lb{pointer-events:none}.h.d0:hover{translate:7.0px 0.0px}.h.d1:hover{translate:6.8px 1.8px}.h.d2:hover{translate:6.1px 3.5px}.h.d3:hover{translate:4.9px 4.9px}.h.d4:hover{translate:3.5px 6.1px}.h.d5:hover{translate:1.8px 6.8px}.h.d6:hover{translate:0.0px 7.0px}.h.d7:hover{translate:-1.8px 6.8px}.h.d8:hover{translate:-3.5px 6.1px}.h.d9:hover{translate:-4.9px 4.9px}.h.d10:hover{translate:-6.1px 3.5px}.h.d11:hover{translate:-6.8px 1.8px}.h.d12:hover{translate:-7.0px 0.0px}.h.d13:hover{translate:-6.8px -1.8px}.h.d14:hover{translate:-6.1px -3.5px}.h.d15:hover{translate:-4.9px -4.9px}.h.d16:hover{translate:-3.5px -6.1px}.h.d17:hover{translate:-1.8px -6.8px}.h.d18:hover{translate:-0.0px -7.0px}.h.d19:hover{translate:1.8px -6.8px}.h.d20:hover{translate:3.5px -6.1px}.h.d21:hover{translate:4.9px -4.9px}.h.d22:hover{translate:6.1px -3.5px}.h.d23:hover{translate:6.8px -1.8px}.h.w1:hover{stroke-width:2px!important}.h.w2:hover{stroke-width:4px!important}.h.w3:hover{stroke-width:5px!important}.h.w4:hover{stroke-width:6px!important}.h.w5:hover{stroke-width:8px!important}.h.w6:hover{stroke-width:9px!important}.h.w7:hover{stroke-width:10px!important}.h.w8:hover{stroke-width:12px!important}.h.w9:hover{stroke-width:13px!important}.h.w10:hover{stroke-width:14px!important}.h.w11:hover{stroke-width:16px!important}.h.w12:hover{stroke-width:17px!important}.h.w13:hover{stroke-width:19px!important}.h.w14:hover{stroke-width:20px!important}.h.w15:hover{stroke-width:21px!important}.h.w16:hover{stroke-width:23px!important}.h.w17:hover{stroke-width:24px!important}.h.w18:hover{stroke-width:25px!important}.anim .a{animation-duration:6s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}.anim .up,.anim .down,.anim .right,.anim .left,.anim .pop,.anim .wipe{transform-box:fill-box}.anim .up{animation-name:aUp;transform-origin:50% 100%}.anim .down{animation-name:aUp;transform-origin:50% 0}.anim .right{animation-name:aRight;transform-origin:0 50%}.anim .left{animation-name:aRight;transform-origin:100% 50%}.anim .pop{animation-name:aPop;transform-origin:center}.anim .spin{animation-name:aSpin;transform-box:view-box;transform-origin:120px 75px}.anim .draw{animation-name:aDraw;stroke-dasharray:1 1}.anim .wipe{animation-name:aWipe}.anim .fade{animation-name:aFade}.anim .wave{animation:aWave 2.4s ease-in-out infinite alternate}.anim .bounce{animation:aBounce .9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:50% 140px}.anim .needle{animation:aNeedle 3s ease-in-out infinite alternate;transform-box:view-box;transform-origin:120px 105px}.anim .float{animation:aFloat 2.4s ease-in-out infinite alternate}.anim .pulse{animation:aPulse 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes aUp{0%{transform:scaleY(0)}20%,100%{transform:scaleY(1)}}@keyframes aRight{0%{transform:scaleX(0)}20%,100%{transform:scaleX(1)}}@keyframes aPop{0%{transform:scale(0)}14%{transform:scale(1.18)}20%,100%{transform:scale(1)}}@keyframes aSpin{0%{transform:rotate(-120deg) scale(0)}22%,100%{transform:rotate(0) scale(1)}}@keyframes aDraw{0%{stroke-dashoffset:1}25%,100%{stroke-dashoffset:0}}@keyframes aWipe{0%{clip-path:inset(-10% 100% -10% -10%)}25%,100%{clip-path:inset(-10% -10% -10% -10%)}}@keyframes aFade{0%,8%{filter:opacity(0)}24%,100%{filter:opacity(1)}}@keyframes aWave{from{transform:translateX(-16px)}to{transform:translateX(16px)}}@keyframes aBounce{from{transform:scaleY(.6)}to{transform:scaleY(1.05)}}@keyframes aNeedle{from{transform:rotate(-55deg)}to{transform:rotate(22deg)}}@keyframes aFloat{from{transform:translateY(-2.5px)}to{transform:translateY(2.5px)}}@keyframes aPulse{from{transform:scale(.85)}to{transform:scale(1.15)}}@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);padding:3px 8px;border-radius:6px;font-size:12px;display:none;z-index:9}</style>
+<header><h1>Bảo tàng biểu đồ cho WPF</h1><p><span id="n"></span> kiểu biểu đồ, dữ liệu minh họa. Bấm vào một ô để xem lớn và gợi ý cách vẽ.</p></header>
+<div class="bar"><input id="q" placeholder="Tìm: pie, radar, nến..." aria-label="Tìm biểu đồ"><button id="th">Sáng / Tối</button><button id="lbt" aria-pressed="true">Hiện chỉ số</button><button id="an" aria-pressed="true">Hiệu ứng</button><button id="rp">Phát lại</button><span id="pals" class="bar" style="margin:0"></span></div>
+<div class="bar" id="cats"></div><main id="main"></main>
+<h2>Mẹo vẽ đẹp và code nền tảng (WPF)</h2><div id="tips"></div>
+<dialog id="dlg"><div id="dc"></div><form method="dialog"><button>Đóng</button></form></dialog><div id="tip"></div>
+<script>
+const C=i=>`var(--c${(i%8)+1})`,P=Math.PI,f=n=>+n.toFixed(2);
+const el=(t,a,s,tip)=>`<${t} ${a} style="${s}"${tip!=null?` data-t="${tip}"`:''}></${t}>`;
+const R=(x,y,w,h,c,r=2,tip,o=1)=>el('rect',`x="${f(x)}" y="${f(y)}" width="${f(Math.max(w,0))}" height="${f(Math.max(h,0))}" rx="${r}"`,`fill:${c};opacity:${o}`,tip??Math.round(Math.max(h,0)));
+const O=(x,y,r,c,o=1,tip)=>el('circle',`cx="${f(x)}" cy="${f(y)}" r="${f(r)}"`,`fill:${c};opacity:${o}`,tip);
+const L=(x1,y1,x2,y2,c='var(--line)',w=1)=>el('line',`x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"`,`stroke:${c};stroke-width:${w};stroke-linecap:round`);
+const D=(d,fill='none',st='none',w=2,o=1,tip)=>el('path',`d="${d}"`,`fill:${fill};stroke:${st};stroke-width:${w};fill-opacity:${o};stroke-linejoin:round;stroke-linecap:round`,tip);
+const T=(x,y,s,a='middle',ex='')=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" style="${ex}">${s}</text>`;
+const map=(a,fn)=>a.map(fn).join('');
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const V=[40,65,50,90,72,58,84],W=[30,45,70,55,40,75,60],U=[20,30,25,45,35,50,40];
+const X=(i,n=7)=>20+i*(205/(n-1)),Y=v=>135-v*1.2;
+const pts=(a,base=0)=>a.map((v,i)=>[X(i,a.length),Y(v+base)]);
+const poly=p=>'M'+p.map(q=>f(q[0])+' '+f(q[1])).join('L');
+const smooth=p=>{let d=`M${p[0]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=`C${f(b[0]+(c[0]-a[0])/6)} ${f(b[1]+(c[1]-a[1])/6)} ${f(c[0]-(e[0]-b[0])/6)} ${f(c[1]-(e[1]-b[1])/6)} ${f(c[0])} ${f(c[1])}`}return d};
+const axis=()=>map([0,25,50,75,100],v=>L(12,Y(v),232,Y(v)));
+const dots=(p,c)=>map(p,q=>O(q[0],q[1],3,c,1,Math.round((135-q[1])/1.2)));
+const pol=(cx,cy,r,a)=>[f(cx+r*Math.cos(a)),f(cy+r*Math.sin(a))];
+const arc=(cx,cy,r,r0,a,b)=>{const L_=b-a>P?1:0,p=pol(cx,cy,r,a),q=pol(cx,cy,r,b),s=pol(cx,cy,r0,b),t=pol(cx,cy,r0,a);return r0?`M${p}A${r} ${r} 0 ${L_} 1 ${q}L${s}A${r0} ${r0} 0 ${L_} 0 ${t}Z`:`M${cx} ${cy}L${p}A${r} ${r} 0 ${L_} 1 ${q}Z`};
+const slices=(vals,cx,cy,r,r0,a0=-P/2,span=2*P,ex=0,off=0)=>{const s=vals.reduce((x,y)=>x+y);let a=a0;return map(vals,(v,i)=>{const b=a+span*v/s,m=(a+b)/2,d=i===0?ex:0;const o=D(arc(cx+d*Math.cos(m),cy+d*Math.sin(m),r,r0,a,b-.001),C(i+off),'var(--card)',1.5,1,v);a=b;return o})};
+const arcS=(cx,cy,r,a,b,c,w)=>{const p=pol(cx,cy,r,a),q=pol(cx,cy,r,b);return D(`M${p}A${r} ${r} 0 ${b-a>P?1:0} 1 ${q}`,'none',c,w)};
+const big=(x,y,s,z=20)=>T(x,y,s,'middle',`font-size:${z}px;font-weight:700;fill:var(--ink)`);
+const radar=(series,n=6,fill=.2)=>{const pt=(i,v)=>pol(120,78,v*.65,-P/2+i*2*P/n);return map([25,50,75,100],v=>D(poly([...Array(n)].map((_,i)=>pt(i,v)))+'Z','none','var(--line)',1))+map([...Array(n).keys()],i=>L(120,78,...pt(i,100)))+map(series,(s,k)=>D(poly(s.map((v,i)=>pt(i,v)))+'Z',C(k),C(k),2,fill))};
+const S=[];let cat;const g=c=>cat=c;
+const add=(name,vi,use,how,fn)=>S.push({cat,name,vi,use,how,fn});
+const H={rect:'Mỗi cột là DrawingContext.DrawRoundedRectangle trong OnRender. Muốn chỉ bo góc trên thì dựng StreamGeometry.',line:'StreamGeometry: BeginFigure rồi LineTo / PolyBezierTo. Gọi Freeze() trước khi vẽ.',arc:'PathGeometry hoặc StreamGeometry với ArcTo; đặt isLargeArc = true khi góc quét > 180°.',dot:'DrawEllipse cho từng điểm. Trên vài nghìn điểm thì dùng DrawingVisual hoặc WriteableBitmap.',cell:'Hai vòng lặp hàng/cột, DrawRectangle; màu nội suy Color.Lerp tự viết theo giá trị.',layout:'Tách phần tính bố cục (layout) ra khỏi phần vẽ: tính danh sách Rect/Point trước, OnRender chỉ vẽ.'};
+
+g('So sánh');
+add('Column','Cột đứng','So sánh giữa các hạng mục',H.rect,()=>axis()+map(V,(v,i)=>R(18+i*31,Y(v),20,v*1.2,C(0),4,v)));
+add('Bar','Thanh ngang','Tên hạng mục dài, xếp hạng',H.rect,()=>map([92,78,66,51,37,22],(v,i)=>R(34,12+i*22,v*2,14,C(0),4,v)+T(30,22+i*22,'Mục '+(i+1),'end')));
+add('Grouped column','Cột nhóm','So vài chuỗi trong từng hạng mục',H.rect,()=>axis()+map(V.slice(0,5),(v,i)=>map([v,W[i],U[i]],(u,k)=>R(20+i*43+k*11,Y(u),9,u*1.2,C(k),2,u))));
+const stack=(norm)=>map(V,(v,i)=>{const a=[v*.5,W[i]*.4,U[i]*.5],s=a[0]+a[1]+a[2];let y=135;return map(a,(u,k)=>{const h=norm?u/s*120:u*1.2;y-=h;return R(18+i*31,y,20,h-1.5,C(k),1,Math.round(u))})});
+add('Stacked column','Cột chồng','Tổng và thành phần',H.rect,()=>axis()+stack());
+add('100% stacked','Cột chồng 100%','So tỷ lệ thành phần',H.rect,()=>stack(1));
+add('Stacked bar','Thanh ngang chồng','Khảo sát, cơ cấu theo nhóm',H.rect,()=>map([0,1,2,3,4],i=>{let x=20;return map([V[i],W[i],U[i]],(v,k)=>{const w=v*1.05,o=R(x,14+i*26,w-1.5,17,C(k),2,v);x+=w;return o})}));
+add('Lollipop','Kẹo mút','Giống cột nhưng nhẹ mắt',H.dot,()=>axis()+map(V,(v,i)=>L(28+i*31,135,28+i*31,Y(v),C(0),2)+O(28+i*31,Y(v),6,C(0),1,v)));
+add('Dot plot','Chấm Cleveland','So giá trị chính xác',H.dot,()=>map([92,78,66,51,37,22],(v,i)=>L(20,18+i*23,225,18+i*23)+O(20+v*2,18+i*23,6,C(0),1,v)));
+add('Dumbbell','Quả tạ','So trước và sau',H.dot,()=>map([0,1,2,3,4,5],i=>{const a=25+U[i],b=a+25+i*5,y=18+i*23;return L(a*1.6,y,b*1.6,y,'var(--line)',4)+O(a*1.6,y,6,C(0),1,a)+O(b*1.6,y,6,C(1),1,b)}));
+add('Bullet','Bullet','KPI so với mục tiêu',H.rect,()=>map([[70,80],[55,65],[88,75],[40,60]],([v,t],i)=>{const y=15+i*35;return R(20,y,210,22,'var(--mut)',2,'',.15)+R(20,y,150,22,'var(--mut)',2,'',.18)+R(20,y+7,v*2.1,8,C(0),2,v)+L(20+t*2.1,y+3,20+t*2.1,y+19,'var(--ink)',3)}));
+add('Diverging bar','Thanh phân kỳ','Âm/dương, đồng ý/phản đối',H.rect,()=>L(120,5,120,145,'var(--mut)')+map([60,35,15,-20,-45,-70],(v,i)=>R(v>0?121:119+v,10+i*23,Math.abs(v),16,C(v>0?0:7),3,v)));
+add('Waterfall','Thác nước','Cộng dồn tăng giảm',H.rect,()=>{let s=0;return axis()+map([40,25,-15,30,-20,18],(d,i)=>{const t=s+d,o=R(18+i*30,Y(Math.max(s,t)),22,Math.abs(d)*1.2,C(d>0?2:7),2,d);s=t;return o})+R(198,Y(s),22,s*1.2,C(0),2,s)});
+add('Pareto','Pareto','Tìm nguyên nhân chính (80/20)',H.line,()=>{const a=[90,60,40,25,15,10,6];let s=0;const t=a.reduce((x,y)=>x+y),p=a.map((v,i)=>{s+=v;return[29+i*31,Y(s/t*100)]});return axis()+map(a,(v,i)=>R(19+i*31,Y(v/t*100),20,v/t*120,C(0),3,v))+D(poly(p),'none',C(1))+dots(p,C(1))});
+add('Radial bar','Cột tròn','Xếp hạng, trang trí đẹp',H.arc,()=>map([85,70,55,40],(v,i)=>{const r=68-i*14;return arcS(120,76,r,-P/2,3*P/2-.01,'var(--line)',9)+arcS(120,76,r,-P/2,-P/2+v/100*1.9*P,C(i),9)}));
+add('Polar area / Rose','Hoa hồng Nightingale','Dữ liệu theo chu kỳ',H.arc,()=>map([70,45,60,30,55,40,65,50],(v,i)=>D(arc(120,75,v,0,i*P/4,(i+1)*P/4),C(i),'var(--card)',1.5,.9,v)));
+add('Radar','Mạng nhện','So nhiều tiêu chí',H.line,()=>radar([[90,60,75,50,80,65],[55,85,50,75,45,90]]));
+add('Parallel coordinates','Tọa độ song song','Dữ liệu nhiều chiều',H.line,()=>{const r=rnd(5);return map([0,1,2,3,4],i=>L(25+i*48,10,25+i*48,140,'var(--mut)'))+map([...Array(9).keys()],k=>D(poly([0,1,2,3,4].map(i=>[25+i*48,20+(k%3)*35+r()*35])),'none',C(k%3),1.5))});
+add('Pictogram','Biểu đồ biểu tượng','Infographic dễ hiểu',H.cell,()=>map([...Array(30).keys()],i=>{const x=28+(i%10)*20,y=35+(i/10|0)*38,c=i<19?C(0):'var(--line)';return O(x,y,5,c)+R(x-6,y+7,12,18,c,6,'19/30')}));
+add('Slope','Đường dốc','Thay đổi giữa 2 mốc',H.line,()=>L(60,10,60,140)+L(180,10,180,140)+map([[30,70],[80,60],[50,95],[65,30]],([a,b],i)=>L(60,140-a*1.3,180,140-b*1.3,C(i),2.5)+O(60,140-a*1.3,4,C(i),1,a)+O(180,140-b*1.3,4,C(i),1,b)+T(52,143-a*1.3,a,'end')+T(188,143-b*1.3,b,'start')));
+
+g('Xu hướng & thời gian');
+add('Line','Đường','Xu hướng theo thời gian',H.line,()=>axis()+D(poly(pts(V)),'none',C(0))+dots(pts(V),C(0)));
+add('Spline','Đường cong mượt','Giao diện mềm mại','Dùng Catmull-Rom đổi sang Bezier (xem code cuối trang).',()=>axis()+D(smooth(pts(V)),'none',C(6),3));
+add('Step line','Đường bậc thang','Giá, trạng thái đổi theo nấc',H.line,()=>{const p=pts(V);let d=`M${p[0]}`;p.slice(1).forEach(q=>d+=`H${q[0]}V${q[1]}`);return axis()+D(d,'none',C(2),2.5)});
+add('Multi-line','Nhiều đường','So xu hướng vài chuỗi',H.line,()=>axis()+map([V,W,U],(a,k)=>D(smooth(pts(a)),'none',C(k))));
+const ar=(p,c,o,base=135)=>D(smooth(p)+`L${p.at(-1)[0]} ${base}L${p[0][0]} ${base}Z`,c,'none',0,o);
+add('Area','Miền','Xu hướng kèm khối lượng','Tô LinearGradientBrush từ màu đậm xuống trong suốt, rồi vẽ đường viền đè lên.',()=>`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c1);stop-opacity:.6"/><stop offset="1" style="stop-color:var(--c1);stop-opacity:0"/></linearGradient></defs>`+axis()+ar(pts(V),'url(#ga)',1)+D(smooth(pts(V)),'none',C(0),2.5));
+add('Stacked area','Miền chồng','Tổng và thành phần theo thời gian',H.line,()=>{const a=V.map(v=>v*.35),b=a.map((v,i)=>v+W[i]*.35),c=b.map((v,i)=>v+U[i]*.6);return axis()+ar(pts(c),C(2),1)+ar(pts(b),C(1),1)+ar(pts(a),C(0),1)});
+add('100% area','Miền 100%','Dịch chuyển tỷ trọng',H.line,()=>R(20,15,205,120,C(2),0,'')+ar(pts([60,55,70,62,75,68,80]),C(1),1)+ar(pts([25,30,28,40,35,45,42]),C(0),1));
+add('Streamgraph','Dòng chảy','Nhiều chuỗi, nhìn nghệ thuật','Miền chồng nhưng đường nền = -tổng/2.',()=>{const r=rnd(9),a=[0,1,2,3,4].map(()=>[...Array(8)].map(()=>8+r()*22));let base=[...Array(8).keys()].map(i=>75-a.reduce((s,x)=>s+x[i],0)/2);return map(a,(s,k)=>{const lo=base.map((y,i)=>[X(i,8),y]);base=base.map((y,i)=>y+s[i]);const hi=base.map((y,i)=>[X(i,8),y]).reverse();return D(smooth(lo)+'L'+hi[0]+smooth(hi).replace(/^M[^C]+/,'')+'Z',C(k),'var(--card)',1,1,'Chuỗi '+(k+1))})});
+add('Range area','Dải khoảng','Min/max, nhiệt độ',H.line,()=>axis()+D(poly(pts(V,15))+'L'+pts(V,-18).reverse().join('L')+'Z',C(0),'none',0,.2)+D(poly(pts(V)),'none',C(0)));
+add('Sparkline','Đường tí hon','Nhúng trong bảng, thẻ',H.line,()=>map([V,W,U,V.slice().reverse()],(a,k)=>{const p=a.map((v,i)=>[70+i*22,32+k*34-v*.28]);return T(20,26+k*34,'Chỉ số '+(k+1),'start')+D(poly(p),'none',C(k),1.5)+O(...p.at(-1),3,C(k),1,a.at(-1))}));
+add('Bump','Đổi hạng','Thứ hạng qua các kỳ',H.line,()=>map([[1,2,1,3,2],[2,1,3,1,1],[3,4,4,2,4],[4,3,2,4,3]],(a,k)=>{const p=a.map((v,i)=>[22+i*49,v*33-8]);return D(smooth(p),'none',C(k),4)+map(p,(q,i)=>O(...q,6,C(k),1,'Hạng '+a[i]))}));
+add('Horizon','Chân trời','Nén nhiều chuỗi thời gian','Cắt giá trị thành các lớp cùng chiều cao, vẽ chồng với màu đậm dần (Clip).',()=>{const r=rnd(3);return map([0,1,2],k=>{const y=48+k*46,a=[...Array(12)].map(()=>r()*70);return map([0,1],l=>D(`M15 ${y}`+a.map((v,i)=>`L${15+i*19} ${y-Math.max(0,Math.min(35,v-l*35))}`).join('')+`L224 ${y}Z`,C(k*2),'none',0,l?.9:.4))})});
+const ohlc=[[40,55,62,35],[55,48,60,42],[48,70,76,46],[70,66,80,60],[66,85,90,64],[85,72,88,68],[72,78,84,66],[78,95,100,74]];
+add('Candlestick','Nến Nhật','Chứng khoán, coin','Vẽ bấc (DrawLine) trước, thân nến (DrawRectangle) sau; xanh khi close > open.',()=>axis()+map(ohlc,([o,c,h,l],i)=>{const x=28+i*27,k=c>o?C(2):C(7);return L(x,Y(h),x,Y(l),k,1.5)+R(x-7,Y(Math.max(o,c)),14,Math.abs(c-o)*1.2,k,1,`O ${o} H ${h} L ${l} C ${c}`)}));
+add('OHLC','Thanh OHLC','Bản gọn của nến',H.line,()=>axis()+map(ohlc,([o,c,h,l],i)=>{const x=28+i*27,k=c>o?C(2):C(7);return L(x,Y(h),x,Y(l),k,2.5)+L(x-7,Y(o),x,Y(o),k,2.5)+L(x,Y(c),x+7,Y(c),k,2.5)}));
+add('Renko','Gạch Renko','Lọc nhiễu giá, bỏ trục thời gian',H.rect,()=>{let y=100;return map([1,1,1,-1,-1,1,1,1,1,-1,1,1],(d,i)=>{y-=d*11;return R(18+i*17,d>0?y:y-11,15,10,C(d>0?2:7),1,d>0?'Tăng':'Giảm')})});
+add('Gantt','Gantt','Tiến độ dự án',H.rect,()=>map([0,1,2,3,4,5],i=>L(45+i*36,8,45+i*36,140))+map([[0,60],[40,80],[90,50],[110,70],[160,30]],([s,w],i)=>T(40,27+i*26,'Task '+(i+1),'end')+R(45+s,16+i*26,w,16,C(i),5,w+' giờ')+R(45+s,16+i*26,w*.6,16,'#000',5,'60%',.2)));
+add('Timeline','Dòng thời gian','Cột mốc, lịch sử',H.layout,()=>L(15,75,225,75,'var(--mut)',2)+map([0,1,2,3,4],i=>{const x=30+i*45,u=i%2?1:-1;return L(x,75,x,75+u*30,C(i),2)+O(x,75,6,C(i),1,'Mốc '+(i+1))+O(x,75+u*38,11,C(i),.25)+T(x,78+u*38,'Q'+(i+1))}));
+
+g('Tỷ trọng & phân cấp');
+const pv=[38,27,18,11,6];
+add('Pie','Tròn','Tỷ trọng, ít phần',H.arc,()=>slices(pv,120,75,68,0));
+add('Exploded pie','Tròn tách miếng','Nhấn mạnh một phần',H.arc,()=>slices(pv,120,75,62,0,-P/2,2*P,10));
+add('Donut','Vành khuyên','Tỷ trọng + số ở giữa',H.arc,()=>slices(pv,120,75,68,44)+big(120,80,'38%'));
+add('Semi donut','Nửa vành','Tiết kiệm chiều cao',H.arc,()=>slices(pv,120,115,90,58,P,P)+big(120,112,'100'));
+add('Rounded donut','Vành đứt đoạn bo tròn','Dashboard hiện đại','Vẽ mỗi phần bằng Pen dày, StartLineCap/EndLineCap = Round, chừa khe hở góc.',()=>{let a=-P/2;return map(pv,(v,i)=>{const b=a+v/100*2*P,o=arcS(120,75,58,a+.12,Math.max(a+.13,b-.12),C(i),13);a=b;return o})});
+add('Sunburst','Mặt trời','Phân cấp nhiều tầng',H.arc,()=>slices([50,30,20],120,75,40,18)+slices([30,20,18,12,12,8],120,75,66,42,-P/2,2*P,0,0));
+add('Treemap','Bản đồ cây','Dung lượng ổ đĩa, danh mục','Thuật toán squarified: chia hình chữ nhật sao cho ô gần vuông nhất.',()=>map([[10,8,108,134],[121,8,109,68],[121,79,62,63],[186,79,44,36],[186,118,44,24]],([x,y,w,h],i)=>R(x,y,w,h,C(i),4,[45,25,13,10,7][i]+'%')));
+add('Waffle','Bánh waffle','Phần trăm dễ đọc',H.cell,()=>map([...Array(100).keys()],i=>R(52+(i%10)*14,6+(i/10|0)*14,12,12,i<42?C(0):i<71?C(1):C(2),2,i<42?'42%':i<71?'29%':'29%')));
+add('Marimekko','Mekko','Tỷ trọng 2 chiều',H.rect,()=>{let x=15;return map([[90,[5,3,2]],[60,[2,5,3]],[40,[3,3,4]],[20,[6,2,2]]],([w,a])=>{let y=10;const o=map(a,(v,k)=>{const r=R(x,y,w-2,v*13-2,C(k),1,v*10+'%');y+=v*13;return r});x+=w;return o})});
+add('Funnel','Phễu','Tỷ lệ chuyển đổi','Mỗi tầng là một hình thang (StreamGeometry 4 đỉnh).',()=>map([100,74,50,32,20],(v,i,)=>{const n=[74,50,32,20,20][i],y=8+i*28;return D(`M${120-v} ${y}H${120+v}L${120+n} ${y+26}H${120-n}Z`,C(i),'none',0,1,v+'%')}));
+add('Pyramid','Kim tự tháp','Phân tầng',H.line,()=>map([0,1,2,3],i=>{const a=i*26,b=a+26,y=12+i*32;return D(`M${120-a} ${y}H${120+a}L${120+b} ${y+30}H${120-b}Z`,C(i),'none',0,1,'Tầng '+(i+1))}));
+add('Icicle','Băng nhũ','Cây thư mục, call stack',H.layout,()=>map([[[220,0]],[[120,0],[100,1]],[[70,0],[50,0],[60,1],[40,1]],[[40,0],[30,0],[50,0],[35,1],[25,1]]],(row,d)=>{let x=10;return map(row,([w,c],i)=>{const o=R(x,15+d*32,w-2,30,C(c),3,w,1-d*.18);x+=w;return o})}));
+add('Circle packing','Gói hình tròn','Phân cấp, trực quan kích thước',H.layout,()=>O(120,75,73,'var(--mut)',.12)+map([[92,60,34],[152,62,26],[125,112,28],[170,102,16],[80,108,15],[130,25,14]],([x,y,r],i)=>O(x,y,r,C(i),.9,r)));
+add('Venn','Biểu đồ Venn','Giao nhau giữa tập hợp','DrawEllipse với brush bán trong suốt; vùng giao dùng CombinedGeometry.',()=>O(97,60,48,C(0),.45,'A')+O(143,60,48,C(1),.45,'B')+O(120,98,48,C(2),.45,'C'));
+
+g('Phân bố');
+add('Histogram','Tần suất','Phân bố một biến',H.rect,()=>axis()+map([5,12,28,50,78,92,80,55,30,16,7],(v,i)=>R(16+i*19.5,Y(v),18.5,v*1.2,C(0),1,v)));
+const gauss=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+const dens=(m,s,h,base,x0=15)=>[...Array(40).keys()].map(i=>[x0+i*5.4,base-h*gauss(i,m,s)]);
+add('Density','Mật độ','Histogram làm mượt',H.line,()=>map([[14,5,100],[25,6,80]],([m,s,h],k)=>D(poly(dens(m,s,h,135))+'L225 135L15 135Z',C(k),C(k),2,.25)));
+add('Ridgeline','Dãy núi','So phân bố nhiều nhóm',H.line,()=>map([0,1,2,3,4],k=>D(poly(dens(10+k*5,4+k%2*2,45,55+k*22))+'Z',C(k),'var(--card)',1.5,.9)));
+add('Box plot','Hộp râu','Trung vị, tứ phân vị, ngoại lệ',H.rect,()=>axis()+map([[15,30,48,62,85],[25,45,55,72,90],[10,22,35,50,70],[35,55,68,80,95]],([a,b,m,c,d],i)=>{const x=40+i*52;return L(x,Y(a),x,Y(d),'var(--mut)')+L(x-8,Y(a),x+8,Y(a),'var(--mut)')+L(x-8,Y(d),x+8,Y(d),'var(--mut)')+R(x-15,Y(c),30,(c-b)*1.2,C(i),3,`Q1 ${b} Q3 ${c}`)+L(x-15,Y(m),x+15,Y(m),'var(--card)',2.5)}));
+add('Violin','Đàn vĩ cầm','Hộp râu + mật độ',H.line,()=>map([[60,16],[75,22],[50,12],[85,18]],([m,s],i)=>{const x=40+i*52,a=[...Array(21).keys()].map(k=>{const y=15+k*6,w=22*Math.max(gauss(y,m,s),.6*gauss(y,m+35,s*.8));return[x-w,y,x+w]});return D(poly(a.map(p=>[p[0],p[1]]))+'L'+a.reverse().map(p=>[f(p[2]),p[1]]).join('L')+'Z',C(i),'none',0,.8)+O(x,m,3,'var(--card)')}));
+const strip=(bee)=>{const r=rnd(11);return map([0,1,2,3],k=>{const ys=[...Array(28)].map(()=>75+(r()+r()+r()-1.5)*50).sort((a,b)=>a-b),used=[];return map(ys,y=>{let x=40+k*52;if(bee){let d=0,s=1;while(used.some(u=>Math.hypot(u[0]-x,u[1]-y)<6)){d+=s>0?1:0;x=40+k*52+s*d*3;s=-s;if(d>20)break}used.push([x,y])}else x+=(r()-.5)*18;return O(x,y,2.8,C(k),.8)})})};
+add('Strip / Jitter','Chấm rải','Xem từng quan sát',H.dot,()=>strip());
+add('Beeswarm','Đàn ong','Chấm không chồng nhau','Sắp theo y, đẩy x sang hai bên đến khi hết va chạm.',()=>strip(1));
+add('Population pyramid','Tháp dân số','So hai nhóm theo khoảng',H.rect,()=>map([25,45,70,90,75,60,40],(v,i)=>R(118-v,8+i*20,v,17,C(0),2,v)+R(122,8+i*20,v*.88+6,17,C(4),2,Math.round(v*.88+6))));
+const heat=v=>`color-mix(in srgb,var(--c1) ${Math.round(8+v*92)}%,var(--card))`;
+add('Hexbin','Tổ ong','Scatter quá dày','Gom điểm vào lưới lục giác, tô màu theo số lượng.',()=>map([...Array(7).keys()],r=>map([...Array(11).keys()],c=>{const x=28+c*18+(r%2)*9,y=18+r*19,v=gauss(Math.hypot(x-115,(y-70)*1.4),0,60);return D('M'+[0,1,2,3,4,5].map(i=>pol(x,y,10.5,P/6+i*P/3)).join('L')+'Z',heat(v),'var(--card)',1,1,Math.round(v*40))})));
+add('Contour','Đường đồng mức','Mật độ 2D, địa hình','Thuật toán Marching Squares để tìm đường mức.',()=>map([1,.82,.64,.46,.28],(k,i)=>D(smooth([[40,75],[70,25],[130,40],[200,30],[210,90],[150,125],[80,120],[40,75]].map(([x,y])=>[125+(x-125)*k,78+(y-78)*k])),heat(i/5),C(0),1)));
+
+g('Tương quan & ma trận');
+const sc=(seed,n,fn)=>{const r=rnd(seed);return map([...Array(n).keys()],i=>fn(r,i))};
+add('Scatter','Phân tán','Quan hệ giữa 2 biến',H.dot,()=>axis()+sc(2,60,r=>{const x=r()*90;return O(20+x*2.2,Y(x*.7+r()*30),3,C(0),.75,Math.round(x))}));
+add('Scatter + trendline','Đường hồi quy','Thấy xu hướng tuyến tính','Bình phương tối thiểu: a = Σ(x-x̄)(y-ȳ)/Σ(x-x̄)².',()=>axis()+sc(8,45,r=>{const x=r()*90;return O(20+x*2.2,Y(x*.8+10+(r()-.5)*35),3,C(2),.7)})+L(20,Y(10),220,Y(82),C(7),2));
+add('Bubble','Bong bóng','3 biến: x, y, kích thước','Bán kính tỷ lệ căn bậc hai của giá trị (để diện tích đúng).',()=>axis()+sc(4,18,(r,i)=>O(30+r()*190,25+r()*95,4+r()*15,C(i%3),.65)));
+add('Connected scatter','Phân tán nối điểm','Đường đi theo thời gian',H.line,()=>{const p=[[30,120],[60,90],[95,100],[120,60],[100,35],[145,25],[180,55],[215,35]];return D(smooth(p),'none',C(6),2)+map(p,(q,i)=>O(...q,4,C(6),1,2019+i))});
+add('Quadrant','4 góc phần tư','Ma trận ưu tiên',H.dot,()=>L(125,8,125,142,'var(--mut)')+L(15,75,235,75,'var(--mut)')+T(30,18,'Làm ngay','start')+T(220,138,'Bỏ qua','end')+sc(6,16,(r,i)=>O(25+r()*200,25+r()*100,5,C(i%4),.9)));
+add('Heatmap','Bản đồ nhiệt','Cường độ theo 2 chiều',H.cell,()=>sc(7,70,(r,i)=>R(20+(i%10)*21,8+(i/10|0)*20,19,18,heat(r()),3,'ô '+i)));
+add('Calendar heatmap','Lịch nhiệt','Hoạt động theo ngày (kiểu GitHub)',H.cell,()=>sc(12,182,(r,i)=>R(16+(i/7|0)*8.2,45+(i%7)*8.2,7,7,heat(r()**2),1.5,'Ngày '+(i+1))));
+add('Correlation matrix','Ma trận tương quan','Tương quan nhiều biến',H.cell,()=>sc(13,36,(r,i)=>{const a=i%6,b=i/6|0,v=a===b?1:r()*2-1;return O(70+a*20,20+b*22,2+Math.abs(v)*8,C(v>0?0:7),.4+Math.abs(v)*.6,v.toFixed(2))}));
+add('Radial heatmap','Nhiệt tròn','Giờ trong ngày x thứ',H.arc,()=>sc(15,96,(r,i)=>{const a=(i%24)*P/12,k=i/24|0;return D(arc(120,75,30+k*11,20+k*11,a,a+P/12),heat(r()),'var(--card)',.8,1,(i%24)+'h')}));
+add('Error bars','Thanh sai số','Giá trị kèm độ bất định',H.line,()=>axis()+map(V,(v,i)=>{const x=28+i*31,e=6+U[i]/4;return L(x,Y(v+e),x,Y(v-e),'var(--mut)',1.5)+L(x-5,Y(v+e),x+5,Y(v+e),'var(--mut)')+L(x-5,Y(v-e),x+5,Y(v-e),'var(--mut)')+O(x,Y(v),4,C(0),1,v)}));
+add('Control chart','Biểu đồ kiểm soát','Giám sát quy trình, server',H.line,()=>{const a=[50,55,46,52,60,48,95,53,47,51,56,49],p=a.map((v,i)=>[X(i,12),Y(v)]);return R(20,Y(75),205,60,C(2),0,'Vùng an toàn',.12)+L(20,Y(50),225,Y(50),C(2))+D(poly(p),'none',C(0))+map(p,(q,i)=>O(...q,3.5,a[i]>75?C(7):C(0),1,a[i]))});
+
+g('Luồng & quan hệ');
+const flow=(x1,y1,x2,y2,w,c)=>{const m=(x1+x2)/2;return D(`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}V${y2+w}C${m} ${y2+w} ${m} ${y1+w} ${x1} ${y1+w}Z`,c,'none',0,.45,w)};
+add('Sankey','Sankey','Dòng tiền, năng lượng, traffic','Mỗi dải là 2 đường Bezier khép kín, độ dày tỷ lệ giá trị.',()=>flow(28,20,212,10,35,C(0))+flow(28,55,212,62,25,C(0))+flow(28,90,212,45,16,C(1))+flow(28,106,212,94,34,C(1))+R(18,20,10,60,C(0),2,60)+R(18,90,10,50,C(1),2,50)+R(212,10,10,51,C(2),2,51)+R(212,62,10,25,C(3),2,25)+R(212,94,10,34,C(4),2,34));
+add('Alluvial','Phù sa','Nhóm dịch chuyển qua các kỳ',H.line,()=>map([20,115],(x,s)=>flow(x,15,x+95,s?45:15,30,C(0))+flow(x,50,x+95,s?10:85,25,C(1))+flow(x,100,x+95,s?100:115,25,C(2)))+map([15,110,210],x=>R(x,8,8,135,'var(--mut)',2,'',.3)));
+add('Chord','Hợp âm','Quan hệ qua lại giữa nhóm','Cung ngoài bằng ArcSegment, dải nối bằng Bezier bậc 2 qua tâm.',()=>{const a=i=>pol(120,75,60,i);return map([0,1,2,3,4],i=>arcS(120,75,66,i*1.256,i*1.256+1.15,C(i),8))+map([[.2,2.7,0],[.7,4,0],[1.5,3.3,1],[2.9,5.3,2],[4.4,5.9,3]],([s,e,k])=>D(`M${a(s)}Q120 75 ${a(e)}A60 60 0 0 1 ${a(e+.35)}Q120 75 ${a(s+.35)}A60 60 0 0 0 ${a(s)}Z`,C(k),'none',0,.45))});
+const N=[[40,40],[90,25],[85,85],[140,65],[195,30],[205,100],[145,125],[50,120]];
+add('Network graph','Đồ thị mạng','Topology mạng, quan hệ','Force-directed: nút đẩy nhau, cạnh kéo lại, lặp đến khi ổn định.',()=>map([[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[3,6],[2,7],[5,6],[0,7]],([a,b])=>L(...N[a],...N[b],'var(--mut)',1.2))+map(N,(p,i)=>O(...p,i===3?13:8,C(i%4),1,'Node '+(i+1))));
+add('Arc diagram','Cung nối','Quan hệ trên một trục',H.arc,()=>map([[0,3],[1,2],[2,6],[3,7],[5,8],[0,8],[4,5]],([a,b],i)=>{const x=20+a*25,y=20+b*25,r=(y-x)/2;return D(`M${x} 115A${r} ${r} 0 0 1 ${y} 115`,'none',C(i),2)})+map([0,1,2,3,4,5,6,7,8],i=>O(20+i*25,115,5,'var(--ink)',1,'N'+i)));
+const tree=[[120,18],[65,65],[175,65],[35,120],[95,120],[145,120],[205,120]],E=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+add('Tree','Sơ đồ cây','Tổ chức, cây thư mục',H.layout,()=>map(E,([a,b])=>{const p=tree[a],q=tree[b],m=(p[1]+q[1])/2;return D(`M${p}C${p[0]} ${m} ${q[0]} ${m} ${q}`,'none','var(--mut)',1.5)})+map(tree,(p,i)=>R(p[0]-18,p[1]-9,36,18,C(i?i<3?1:2:0),6,'Nút '+i)));
+add('Dendrogram','Cây phân cụm','Gom nhóm tương đồng',H.line,()=>D('M25 140V105H55V140M85 140V90H115V140M40 105V65H100V90M145 140V115H175V140M160 115V80H215V140M70 65V25H188V80','none',C(6),2));
+
+g('KPI, đồng hồ & widget');
+add('Gauge','Đồng hồ kim','CPU, RAM, tốc độ','Kim: RotateTransform quanh tâm; animate góc bằng DoubleAnimation.',()=>map([[0,.6,2],[.6,.85,3],[.85,1,7]],([a,b,c])=>arcS(120,105,75,P+a*P,P+b*P-.02,C(c),16))+L(120,105,...pol(120,105,62,P*1.68),'var(--ink)',3.5)+O(120,105,7,'var(--ink)')+big(120,135,'68%'));
+add('Speedometer','Tốc độ kế','Đo tốc độ tải',H.arc,()=>map([...Array(28).keys()],i=>{const a=.75*P+i/27*1.5*P;return L(...pol(120,80,54,a),...pol(120,80,68,a),i<19?C(0):'var(--line)',3.5)})+big(120,82,'87',28)+T(120,100,'MB/s'));
+add('Ring progress','Vòng tiến độ','Phần trăm hoàn thành','Arc với Pen bo tròn đầu; bind DependencyProperty Value, AffectsRender.',()=>arcS(120,75,55,0,2*P-.001,'var(--line)',13)+arcS(120,75,55,-P/2,-P/2+1.44*P,C(0),13)+big(120,82,'72%',22));
+add('Activity rings','Vòng hoạt động','Nhiều mục tiêu một lúc',H.arc,()=>map([[66,.8,7],[50,.65,2],[34,.9,0]],([r,v,c])=>arcS(120,75,r,0,2*P-.001,'var(--line)',12)+arcS(120,75,r,-P/2,-P/2+v*2*P,C(c),12)));
+add('Progress bars','Thanh tiến trình','Tải file, dung lượng',H.rect,()=>map([82,60,37,15],(v,i)=>T(20,20+i*34,'Tệp '+(i+1),'start')+T(220,20+i*34,v+'%','end')+R(20,25+i*34,200,10,'var(--line)',5,'')+R(20,25+i*34,v*2,10,C(i),5,v+'%')));
+add('Segmented progress','Tiến trình phân đoạn','Bước, mức pin, sức mạnh',H.rect,()=>map([14,8,17],(n,k)=>map([...Array(20).keys()],i=>R(22+i*10,30+k*36,7,22,i<n?C(k):'var(--line)',3,n+'/20'))));
+add('Liquid fill','Sóng nước','Dung lượng, rất bắt mắt','Clip hình tròn (PushClip), vẽ sóng sin và dịch pha trong CompositionTarget.Rendering.',()=>`<clipPath id="lq"><circle cx="120" cy="75" r="62"/></clipPath>`+O(120,75,66,'var(--line)')+O(120,75,62,'var(--card)')+`<g clip-path="url(#lq)">`+D('M40 70Q70 55 100 70T160 70T220 70V150H40Z',C(0),'none',0,.4)+D('M40 76Q70 90 100 76T160 76T220 76V150H40Z',C(0),'none',0,.9)+'</g>'+big(120,82,'52%',22));
+add('Thermometer','Nhiệt kế','Nhiệt độ phần cứng',H.rect,()=>R(110,10,20,110,'var(--line)',10,'')+R(114,50,12,80,C(7),6,'64°C')+O(120,125,18,C(7),1,'64°C')+map([0,1,2,3,4,5],i=>L(134,20+i*18,142,20+i*18,'var(--mut)')+T(146,23+i*18,100-i*20,'start')));
+add('Battery','Pin','Pin, dung lượng còn lại',H.rect,()=>map([90,55,15],(v,i)=>{const y=12+i*46;return R(50,y,140,34,'var(--line)',7,'')+R(192,y+10,7,14,'var(--line)',2,'')+R(54,y+4,v*1.32,26,C(v>50?2:v>20?3:7),5,v+'%')}));
+add('Stat card','Thẻ số liệu','Số lớn + xu hướng',H.layout,()=>T(20,25,'Lượt tải tuần này','start')+T(20,62,'12.480','start','font-size:32px;font-weight:700;fill:var(--ink)')+T(20,80,'▲ 12,5% so với tuần trước','start')+D(smooth(pts(V).map(([x,y])=>[x,y*.4+90])),'none',C(2),2.5));
+add('Equalizer / VU','Thanh âm tần','Trình phát nhạc','Cập nhật mảng giá trị rồi InvalidateVisual(); cho đỉnh rơi chậm.',()=>map([4,7,10,8,11,6,9,5,7,3,5],(n,i)=>map([...Array(12).keys()],k=>R(22+i*18,132-k*11,15,8,k<n?C(k>8?7:k>6?3:2):'var(--line)',2,n))));
+add('Live monitor','Đồ thị thời gian thực','Task Manager: CPU, mạng','Dùng Queue<double> cố định độ dài, mỗi tick thêm điểm mới, bỏ điểm cũ.',()=>{const r=rnd(21),p=[...Array(45)].map((_,i)=>[10+i*5,110-r()*40-(i>28?35:0)]);return map([0,1,2,3,4,5],i=>L(10,15+i*24,230,15+i*24)+L(10+i*44,15,10+i*44,135))+D(poly(p)+'L230 135L10 135Z',C(0),'none',0,.18)+D(poly(p),'none',C(0),1.5)});
+add('Tile map','Bản đồ ô','So sánh theo vùng, đơn giản hóa',H.cell,()=>sc(30,19,(r,i)=>{const p=[[4,0],[5,0],[3,1],[4,1],[5,1],[4,2],[5,2],[5,3],[6,3],[6,4],[6,5],[7,5],[6,6],[5,6],[7,6],[5,7],[4,7],[3,7],[4,8]][i];return R(40+p[0]*17,3+p[1]*16,15,14,heat(r()),3,'Vùng '+(i+1))}));
+add('Word cloud','Đám mây từ','Từ khóa nổi bật','Đo chữ bằng FormattedText, đặt theo đường xoắn ốc, tránh đè nhau.',()=>map([['WPF',115,82,34],['C#',60,45,22],['XAML',180,50,18],['Chart',175,115,20],['Binding',65,120,16],['Render',120,35,13],['Brush',42,84,12],['MVVM',198,85,13],['Pen',128,132,11],['Path',120,110,12]],([w,x,y,s],i)=>T(x,y,w,'middle',`font-size:${s}px;font-weight:700;fill:${C(i)}`)));
+add('Spiral','Xoắn ốc','Chu kỳ dài, trang trí',H.dot,()=>sc(40,90,(r,i)=>{const a=i*.26,rad=10+i*.7;return O(...pol(120,75,rad,a),2+r()*3.5,C(0),.35+r()*.65)}));
+
+const wh='fill:#fff;stroke:none;font-weight:600';
+const N7=[...Array(7).keys()],MT=i=>'T'+(i+1);
+const xl=(n,fx,y=146,nm=MT)=>map([...Array(n).keys()],i=>T(fx(i),y,nm(i)));
+const yl=(v=[0,25,50,75,100],x=9)=>map(v,u=>T(x,Y(u)+3,u,'end'));
+const vl=(a,fx,fy)=>map(a,(v,i)=>T(fx(i),fy(v,i),v,'middle','fill:var(--ink)'));
+const lg=(a,x=20,y=6)=>map(a,(n,k)=>O(x+k*52,y-3,3,C(k))+T(x+6+k*52,y,n,'start'));
+const pl=(vals,cx,cy,rl,a0=-P/2,span=2*P,ex=0,st=wh,suf='%')=>{const s=vals.reduce((x,y)=>x+y);let a=a0;return map(vals,(v,i)=>{const m=a+span*v/s/2,d=i?0:ex,p=pol(cx+d*Math.cos(m),cy+d*Math.sin(m),rl,m);a+=span*v/s;return T(p[0],p[1]+3,v+suf,'middle',st)})};
+const xv=()=>yl()+xl(7,X);
+const line=()=>xv()+vl(V,X,v=>Y(v)-7);
+const seg=(norm)=>map(V,(v,i)=>{const a=[v*.5,W[i]*.4,U[i]*.5],s=a[0]+a[1]+a[2];let y=135;return map(a,u=>{const h=norm?u/s*120:u*1.2;y-=h;return h>11?T(28+i*31,y+h/2+2,Math.round(norm?u/s*100:u),'middle',wh+';font-size:7px'):''})+(norm?'':T(28+i*31,y-3,Math.round(s),'middle','fill:var(--ink)'))})+xl(7,i=>28+i*31)+(norm?map([0,50,100],u=>T(9,138-u*1.2,u+'%','end')):yl());
+const DB=i=>{const a=25+U[i];return[a,a+25+i*5]};
+const candle=()=>yl()+map(ohlc,([o,c,h],i)=>T(28+i*27,Y(h)-3,c,'middle','fill:var(--ink)')+T(28+i*27,146,i+1));
+const LB={
+'Column':()=>yl()+vl(V,i=>28+i*31,v=>Y(v)-3)+xl(7,i=>28+i*31),
+'Bar':()=>map([92,78,66,51,37,22],(v,i)=>T(38+v*2,22+i*22,v,'start','fill:var(--ink)')),
+'Grouped column':()=>yl()+map(V.slice(0,5),(v,i)=>map([v,W[i],U[i]],(u,k)=>T(24.5+i*43+k*11,Y(u)-3,u,'middle','font-size:6.5px')))+xl(5,i=>35.5+i*43)+lg(['A','B','C']),
+'Stacked column':()=>seg(),'100% stacked':()=>seg(1),
+'Stacked bar':()=>map([0,1,2,3,4],i=>{let x=20;return map([V[i],W[i],U[i]],v=>{const w=v*1.05,o=T(x+w/2,25.5+i*26,v,'middle',wh);x+=w;return o})+T(16,25.5+i*26,'N'+(i+1),'end')}),
+'Lollipop':()=>yl()+vl(V,i=>28+i*31,v=>Y(v)-9)+xl(7,i=>28+i*31),
+'Dot plot':()=>map([92,78,66,51,37,22],(v,i)=>T(29+v*2,21+i*23,v,'start')+T(16,21+i*23,'M'+(i+1),'end')),
+'Dumbbell':()=>map([0,1,2,3,4,5],i=>{const[a,b]=DB(i),y=21+i*23;return T(a*1.6-9,y,a,'end')+T(b*1.6+9,y,b,'start')}),
+'Bullet':()=>map([[70,80],[55,65],[88,75],[40,60]],([v,t],i)=>T(230,12+i*35,`${v} / mục tiêu ${t}`,'end')+T(16,29+i*35,'K'+(i+1),'end')),
+'Diverging bar':()=>map([60,35,15,-20,-45,-70],(v,i)=>T(v>0?124+v:116+v,21+i*23,v>0?'+'+v:v,v>0?'start':'end')),
+'Waterfall':()=>{let s=0;return yl()+map([40,25,-15,30,-20,18],(d,i)=>{const t=s+d,y=Y(Math.max(s,t))-3;s=t;return T(29+i*30,y,d>0?'+'+d:d)+T(29+i*30,146,'Q'+(i+1))})+T(209,Y(s)-3,s)+T(209,146,'Tổng')},
+'Pareto':()=>{const a=[90,60,40,25,15,10,6],t=246;let s=0;return map([0,50,100],u=>T(9,Y(u)+3,u+'%','end'))+map(a,(v,i)=>{s+=v;return T(29+i*31,Y(v/t*100)-3,v)+(i?T(29+i*31,Y(s/t*100)-7,Math.round(s/t*100)+'%'):'')+T(29+i*31,146,'L'+(i+1))})},
+'Radial bar':()=>map([85,70,55,40],(v,i)=>T(115,79-68+i*14,v+'%','end','font-size:7px')),
+'Polar area / Rose':()=>map([70,45,60,30,55,40,65,50],(v,i)=>{const p=pol(120,75,v+7,(i+.5)*P/4);return T(p[0],p[1]+3,v)}),
+'Radar':()=>map(['Tốc độ','Đẹp','Bền','Giá','Dễ dùng','Tính năng'],(n,i)=>{const p=pol(120,78,75,-P/2+i*P/3);return T(p[0],p[1]+3,n,i==0||i==3?'middle':i<3?'start':'end')})+map([50,100],v=>T(123,78-v*.65+8,v,'start','font-size:6px'))+lg(['A','B'],10),
+'Parallel coordinates':()=>xl(5,i=>25+i*48,150,i=>'ABCDE'[i])+T(20,14,100,'end')+T(20,140,0,'end'),
+'Pictogram':()=>T(120,140,'19 / 30 người (63%)'),
+'Line':line,'Spline':line,'Step line':line,'Area':line,
+'Multi-line':()=>xv()+map([V,W,U],(a,k)=>T(231,Y(a[6])+3,a[6],'start'))+lg(['A','B','C']),
+'Stacked area':()=>xv()+vl(V.map((v,i)=>Math.round(v*.35+W[i]*.35+U[i]*.6)),X,v=>Y(v)-6),
+'100% area':()=>xl(7,X)+map([0,50,100],u=>T(16,138-u*1.2,u+'%','end'))+map([['A 40%',118],['B 30%',75],['C 30%',35]],([s,y])=>T(122,y,s,'middle',wh)),
+'Range area':()=>yl()+xl(7,X)+map(V,(v,i)=>T(X(i),Y(v+15)-3,v+15)+T(X(i),Y(v-18)+9,v-18)),
+'Streamgraph':()=>xl(8,i=>X(i,8)),'Horizon':()=>map([0,1,2],k=>T(11,40+k*46,'S'+(k+1),'end')),
+'Sparkline':()=>map([V,W,U,V.slice().reverse()],(a,k)=>T(208,35+k*34-a[6]*.28,a[6],'start','fill:var(--ink)')),
+'Bump':()=>map([[1,2,1,3,2],[2,1,3,1,1],[3,4,4,2,4],[4,3,2,4,3]],a=>map(a,(v,i)=>T(22+i*49,v*33-5,v,'middle',wh+';font-size:7px')))+xl(5,i=>22+i*49,147,i=>2022+i),
+'Candlestick':candle,'OHLC':candle,
+'Renko':()=>map([0,1,2,3,4,5,6,7],i=>T(12,138-i*15,100+i*10,'end')),
+'Gantt':()=>map([0,1,2,3,4,5],i=>T(45+i*36,5,'T'+(i+1)))+map([[0,60],[40,80],[90,50],[110,70],[160,30]],([s,w],i)=>T(45+s+w*.3,27+i*26,'60%','middle',wh+';font-size:7px')),
+'Pie':()=>pl(pv,120,75,46),'Exploded pie':()=>pl(pv,120,75,42,-P/2,2*P,10),
+'Donut':()=>pl(pv,120,75,56),'Semi donut':()=>pl(pv,120,115,74,P,P),
+'Rounded donut':()=>pl(pv,120,75,75,-P/2,2*P,0,'')+big(120,80,'100%',14),
+'Sunburst':()=>pl([50,30,20],120,75,29,-P/2,2*P,0,wh+';font-size:7px','')+pl([30,20,18,12,12,8],120,75,54,-P/2,2*P,0,wh,''),
+'Treemap':()=>map([[64,77,45],[175,45,25],[152,113,13],[208,100,10],[208,140,7]],([x,y,v])=>T(x,y,v+'%','middle',wh)),
+'Waffle':()=>map(['42%','29%','29%'],(s,k)=>O(202,48+k*22,4,C(k))+T(210,51+k*22,s,'start')),
+'Marimekko':()=>{let x=15;return map([[90,[5,3,2]],[60,[2,5,3]],[40,[3,3,4]],[20,[6,2,2]]],([w,a],i)=>{let y=10;const o=map(a,v=>{const r=T(x+w/2-1,y+v*6.5+2,v*10+'%','middle',wh+';font-size:6.5px');y+=v*13;return r})+T(x+w/2,149,'ABCD'[i]);x+=w;return o})},
+'Funnel':()=>map([100,74,50,32,20],(v,i)=>T(120,24+i*28,v+'%','middle',wh)),
+'Pyramid':()=>map([0,1,2,3],i=>T(120,34+i*32,'Tầng '+(i+1),'middle',wh+';font-size:7px')),
+'Icicle':()=>map([[220],[120,100],[70,50,60,40],[40,30,50,35,25]],(row,d)=>{let x=10;return map(row,w=>{const o=T(x+w/2,33+d*32,w,'middle','fill:var(--ink)');x+=w;return o})}),
+'Circle packing':()=>map([[92,60,34],[152,62,26],[125,112,28],[170,102,16],[80,108,15],[130,25,14]],([x,y,r])=>T(x,y+3,r,'middle',wh)),
+'Venn':()=>map([['A: 40',82,50],['B: 35',158,50],['C: 28',120,128],['12',120,48],['7',97,88],['9',143,88],['4',120,75]],([s,x,y])=>T(x,y,s,'middle','fill:var(--ink)')),
+'Histogram':()=>yl()+map([5,12,28,50,78,92,80,55,30,16,7],(v,i)=>T(25+i*19.5,Y(v)-3,v)+T(25+i*19.5,146,i*10)),
+'Density':()=>map([[14,100,'μ=14'],[25,80,'μ=25']],([m,h,s])=>T(15+m*5.4,131-h,s))+xl(5,i=>15+i*52.5,146,i=>i*10),
+'Ridgeline':()=>map([0,1,2,3,4],k=>T(8,55+k*22,'N'+(k+1),'end')),
+'Box plot':()=>yl()+map([[15,30,48,62,85],[25,45,55,72,90],[10,22,35,50,70],[35,55,68,80,95]],([a,b,m,c,d],i)=>{const x=57+i*52;return T(x,Y(m)+3,m,'start','fill:var(--ink)')+T(x-6,Y(a)+3,a,'start')+T(x-6,Y(d)+3,d,'start')}),
+'Violin':()=>yl()+map([60,75,50,85],(m,i)=>T(47+i*52,m+3,Math.round((135-m)/1.2),'start','fill:var(--ink)')+T(40+i*52,148,'N'+(i+1))),
+'Population pyramid':()=>map([25,45,70,90,75,60,40],(v,i)=>T(115-v,19+i*20,v,'end')+T(132+v*.88,19+i*20,Math.round(v*.88+6),'start'))+T(70,4,'Nam')+T(170,4,'Nữ'),
+'Hexbin':()=>T(120,149,'Màu đậm = nhiều điểm hơn (0–40)'),
+'Contour':()=>map([1,.82,.64,.46,.28],(k,i)=>T(125-80*k,81,(i+1)*10,'middle','font-size:6px;fill:var(--ink)')),
+'Scatter':()=>yl()+xl(4,i=>20+i*66,146,i=>i*30),'Scatter + trendline':()=>yl()+xl(4,i=>20+i*66,146,i=>i*30)+T(222,Y(82)-6,'y = 0,8x + 10','end','fill:var(--ink)'),
+'Bubble':()=>{const r=rnd(4);return yl()+xl(5,i=>30+i*47.5,148,i=>i*25)+map([...Array(18).keys()],i=>{const x=30+r()*190,y=25+r()*95,s=4+r()*15;return s>9?T(x,y+3,Math.round(s*s/4),'middle',wh+';font-size:7px'):''})},
+'Connected scatter':()=>map([[30,120],[60,90],[95,100],[120,60],[100,35],[145,25],[180,55],[215,35]],([x,y],i)=>T(x,y-7,2019+i)),
+'Quadrant':()=>T(232,71,'Công sức →','end')+T(129,10,'↑ Giá trị','start'),
+'Heatmap':()=>{const r=rnd(7);return map([...Array(70).keys()],i=>{const v=r();return T(29.5+(i%10)*21,20+(i/10|0)*20,Math.round(v*99),'middle',v>.5?wh:'stroke:none;fill:var(--ink)')})+xl(10,i=>29.5+i*21,155,i=>i+1)},
+'Calendar heatmap':()=>map(['T2','T4','T6'],(s,i)=>T(13,51+i*16.4,s,'end','font-size:6px'))+map(['T1','T2','T3','T4','T5','T6'],(s,i)=>T(20+i*35,41,s,'start')),
+'Correlation matrix':()=>{const r=rnd(13);return map([...Array(36).keys()],i=>{const a=i%6,b=i/6|0,v=a===b?1:r()*2-1;return T(70+a*20,22+b*22,v.toFixed(1),'middle','font-size:6px;stroke:none;fill:'+(Math.abs(v)>.5?'#fff':'var(--ink)'))})+xl(6,i=>70+i*20,150,i=>'ABCDEF'[i])+map([...'ABCDEF'],(s,i)=>T(54,23+i*22,s))},
+'Radial heatmap':()=>map([['0h',120,6],['6h',196,78],['12h',120,153],['18h',44,78]],([s,x,y])=>T(x,y,s)),
+'Error bars':()=>yl()+map(V,(v,i)=>T(35+i*31,Y(v)+3,v,'start'))+xl(7,i=>28+i*31),
+'Control chart':()=>T(228,Y(75)+3,'UCL 75','start')+T(228,Y(50)+3,'TB 50','start')+T(228,Y(25)+3,'LCL 25','start')+vl([50,55,46,52,60,48,95,53,47,51,56,49],i=>X(i,12),v=>Y(v)-6),
+'Sankey':()=>map([['A 60',32,53],['B 50',32,118],['C 51',208,38],['D 25',208,77],['E 34',208,114]],([s,x,y])=>T(x,y,s,x<100?'start':'end','fill:var(--ink)')),
+'Alluvial':()=>xl(3,i=>19+i*95,152,i=>2024+i),
+'Chord':()=>map([0,1,2,3,4],i=>{const p=pol(120,75,78,i*1.256+.57);return T(p[0],p[1]+3,'ABCDE'[i])}),
+'Network graph':()=>map(N,([x,y],i)=>T(x,y-(i===3?17:12),'Node '+(i+1))),
+'Arc diagram':()=>xl(9,i=>20+i*25,130,i=>'N'+i),
+'Tree':()=>map(tree,([x,y],i)=>T(x,y+3,['CEO','Dev','Ops','FE','BE','Net','Sys'][i],'middle',wh)),
+'Dendrogram':()=>xl(7,i=>[25,55,85,115,145,175,215][i],150,i=>'ABCDEFG'[i]),
+'Gauge':()=>T(34,108,0,'end')+T(120,18,50)+T(206,108,100,'start'),
+'Speedometer':()=>T(70,135,0)+T(170,135,120),
+'Activity rings':()=>map(['80%','65%','90%'],(s,i)=>T(115,12+i*16,s,'end','font-size:7px')),
+'Segmented progress':()=>map(['14/20','8/20','17/20'],(s,k)=>T(222,44+k*36,s,'start')),
+'Battery':()=>map([90,55,15],(v,i)=>T(204,32+i*46,v+'%','start','fill:var(--ink)')),
+'Equalizer / VU':()=>xl(11,i=>29.5+i*18,149,i=>['32','64','125','250','500','1k','2k','4k','8k','12k','16k'][i]),
+'Live monitor':()=>map([0,50,100],u=>T(7,138-u*1.2,u+'%','end'))+T(230,10,'CPU hiện tại 45%','end','fill:var(--ink)'),
+'Tile map':()=>map([25,50,75,100],(v,i)=>R(202,50+i*16,12,12,heat(v/100),2,'')+T(218,59+i*16,v,'start')),
+'Spiral':()=>T(120,152,'Chấm lớn/đậm = giá trị cao')
+};
+
+
+const HBAR=['Bar','Stacked bar','Bullet','Diverging bar','Gantt','Progress bars','Battery','Population pyramid','Icicle'];
+const VBAR=['Column','Grouped column','Stacked column','100% stacked','Waterfall','Pareto','Histogram','Thermometer'];
+const RADIAL=['Pie','Exploded pie','Donut','Semi donut','Sunburst','Polar area / Rose','Radial heatmap','Radar','Chord'];
+
+function bands(svg,name){
+  const S1={'Line':[V],'Spline':[V],'Step line':[V],'Area':[V],'Multi-line':[V,W,U],
+   'Stacked area':[V.map(v=>v*.35),V.map((v,i)=>v*.35+W[i]*.35),V.map((v,i)=>v*.35+W[i]*.35+U[i]*.6)],
+   '100% area':[[25,30,28,40,35,45,42],[60,55,70,62,75,68,80]],'Range area':[V.map(v=>v+15),V,V.map(v=>v-18)]}[name];
+  if(!S1)return;
+  const h=map([...Array(7).keys()],i=>{
+    const x=X(i),vals=S1.map(a=>Math.round(a[i]));
+    let txt=vals.join(' · ');
+    if(name==='Stacked area')txt='Tổng '+vals[2];
+    if(name==='100% area')txt=`A ${vals[0]}% · B ${vals[1]-vals[0]}% · C ${100-vals[1]}%`;
+    if(name==='Range area')txt=`${vals[2]} – ${vals[0]} (TB ${vals[1]})`;
+    txt='T'+(i+1)+': '+txt;
+    const w=txt.length*4.4+10,bx=Math.min(Math.max(x-w/2,0),240-w),by=Math.max(Y(Math.max(...vals))-22,0);
+    return `<g class="bd"><rect x="${f(x-17)}" y="8" width="34" height="130" style="fill:transparent"></rect><g class="tg">${L(x,12,x,135,'#888c96',1)}${map(S1,(a,k)=>O(x,Y(a[i]),5,C(k),1))}<rect x="${f(bx)}" y="${f(by)}" width="${f(w)}" height="14" rx="4" style="fill:#17181c"></rect><text x="${f(bx+w/2)}" y="${f(by+10)}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:600">${txt}</text></g></g>`});
+  svg.insertAdjacentHTML('beforeend',h);
+}
+function hover(svg,name){
+  svg.querySelectorAll('rect,circle,path,line,text').forEach(e=>{
+    if(e.closest('.lb,clipPath,defs'))return;
+    const t=e.tagName,s=e.style,fill=s.fill,stroke=s.stroke;
+    if(t==='text'){if(name==='Word cloud')e.classList.add('h','hbx');return}
+    if(t!=='path'&&t!=='line'&&(/--line|--mut/.test(fill)||+(s.opacity||1)<.2))return;
+    if(name==='Liquid fill')return;
+    const ring=!fill||fill==='none'||t==='line';
+    if(ring){if(/--line|--mut|--ink|888/.test(stroke))return;e.classList.add('h','w'+Math.min(18,Math.max(1,Math.round(parseFloat(s.strokeWidth)||1))));return}
+    e.classList.add('h');
+    if(t==='circle'){e.classList.add(+e.getAttribute('r')<=9?'hpt':'hbx');return}
+    if(t==='rect'){
+      if(HBAR.includes(name))e.classList.add((name==='Diverging bar'||name==='Population pyramid')&&+e.getAttribute('x')<118?'hbl':'hbr');
+      else e.classList.add(VBAR.includes(name)?'hbu':'hbx');return}
+    if(['Pie','Exploded pie','Donut','Semi donut','Sunburst','Polar area / Rose'].includes(name)){
+      const b=e.getBBox(),cy=name==='Semi donut'?115:75,g=Math.atan2(b.y+b.height/2-cy,b.x+b.width/2-120);
+      e.classList.add('d'+((Math.round(g/Math.PI*12)+24)%24))}
+  });
+}
+function animate(svg,name){
+  let n=0;
+  const put=(e,c,d)=>{e.classList.add('a',c);if(d)e.style.animationDelay=d.toFixed(2)+'s'};
+  svg.querySelectorAll('rect,circle,path,line').forEach(e=>{
+    if(e.closest('.lb,clipPath,defs'))return;
+    const t=e.tagName,s=e.style,fill=s.fill,stroke=s.stroke,op=+(s.opacity||1);
+    if(/--line|--mut/.test(t==='line'?stroke:fill)&&t!=='path')return;
+    if(op<.2&&t!=='path')return;
+    const d=Math.min(n++*.045,1.1);
+    if(name==='Liquid fill'){if(t==='path')put(e,'wave');return}
+    if(name==='Gauge'&&(t==='line'||t==='circle')){if(t==='line')put(e,'needle');return}
+    if(name==='Equalizer / VU'){if(t==='rect'&&!/--line/.test(fill)){e.classList.add('bounce');e.style.animationDelay=(-(+e.getAttribute('x')*.037%1.3)).toFixed(2)+'s'}return}
+    if(t==='line'){put(e,'fade',d*.5);return}
+    if(t==='circle'){put(e,name==='Network graph'?'pulse':'pop',d);return}
+    if(t==='rect'){
+      const x=+e.getAttribute('x');
+      if(HBAR.includes(name))put(e,(name==='Diverging bar'||name==='Population pyramid')&&x<118?'left':'right',d);
+      else put(e,VBAR.includes(name)?'up':'pop',d);
+      return}
+    if(!fill||fill==='none'){
+      if(/--line/.test(stroke))return;
+      e.setAttribute('pathLength','1');put(e,'draw',Math.min(d,.6));return}
+    if(RADIAL.includes(name)){put(e,'spin',d*.4);if(name==='Semi donut')e.style.transformOrigin='120px 115px';if(name==='Radar')e.style.transformOrigin='120px 78px';return}
+    if(['Hexbin','Funnel','Pyramid','Tile map'].includes(name)){put(e,'pop',d);return}
+    put(e,'wipe',d*.5)});
+  if(name==='Word cloud'||name==='Spiral')svg.querySelectorAll(name==='Spiral'?'circle':'text').forEach((e,i)=>{e.classList.remove('a','pop');e.classList.add(name==='Spiral'?'pulse':'float');e.style.animationDelay=(-i*.23%2.4).toFixed(2)+'s'});
+  const lb=svg.querySelector('.lb');if(lb&&name!=='Word cloud')lb.classList.add('a','fade');
+}
+const $=s=>document.querySelector(s);const fx=r=>r.querySelectorAll('svg').forEach(v=>{const n=v.getAttribute('aria-label');animate(v,n);hover(v,n);bands(v,n)});let cur='Tất cả';
+const svg=c=>`<svg viewBox="0 0 240 150" role="img" aria-label="${c.name}">${c.fn()}<g class="lb">${LB[c.name]?LB[c.name]():''}</g></svg>`;
+function draw(){const q=$('#q').value.toLowerCase();let h='';[...new Set(S.map(s=>s.cat))].forEach(c=>{if(cur!=='Tất cả'&&cur!==c)return;const a=S.map((s,i)=>[s,i]).filter(([s])=>s.cat===c&&(s.name+s.vi+s.use).toLowerCase().includes(q));if(a.length)h+=`<h2>${c} (${a.length})</h2><div class="grid">${a.map(([s,i])=>`<div class="card" tabindex="0" data-i="${i}">${svg(s)}<b>${s.name}</b><small>${s.vi} · ${s.use}</small></div>`).join('')}</div>`});$('#main').innerHTML=h||'<p>Không thấy biểu đồ nào khớp.</p>';fx($('#main'))}
+$('#n').textContent=S.length;
+['Tất cả',...new Set(S.map(s=>s.cat))].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c===cur);b.onclick=()=>{cur=c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};$('#cats').append(b)});
+const PAL={'Chuẩn':['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],'Neon':['#00c2ff','#ff3cac','#2af598','#ffd60a','#a855f7','#22d3ee','#ff7a18','#ff4d6d'],'Pastel':['#7aa2f7','#f7a072','#73cfb8','#f2cc60','#e59ac0','#8fc586','#a996e8','#ee8a8a'],'Đại dương':['#0b4f8a','#1479b8','#25a4c9','#58c4c6','#8fdcc2','#0e7c7b','#3a5a9f','#6aa9e9']};
+const setPal=n=>{PAL[n].forEach((c,i)=>document.documentElement.style.setProperty('--c'+(i+1),c));document.querySelectorAll('#pals button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))};
+for(const n in PAL){const b=document.createElement('button');b.textContent=n;b.onclick=()=>setPal(n);$('#pals').append(b)}setPal('Chuẩn');
+const root=document.documentElement;if(!root.dataset.theme)root.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+$('#th').onclick=()=>root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+$('#q').oninput=draw;$('#an').onclick=e=>{const on=document.body.classList.toggle('anim');e.target.setAttribute('aria-pressed',on)};$('#rp').onclick=draw;$('#lbt').onclick=e=>{const off=document.body.classList.toggle('nolb');e.target.setAttribute('aria-pressed',!off)};draw();
+const open=e=>{const c=e.target.closest('.card');if(!c)return;const s=S[c.dataset.i];$('#dc').innerHTML=`<h2 style="margin-top:0">${s.name} · ${s.vi}</h2>${svg(s)}<p><b>Dùng khi:</b> ${s.use}</p><p><b>Vẽ trong WPF:</b> ${s.how.replace(/</g,'&lt;')}</p>`;fx($('#dc'));$('#dlg').showModal()};
+$('#main').onclick=open;$('#main').onkeydown=e=>{if(e.key==='Enter')open(e)};
+addEventListener('mousemove',e=>{const t=e.target.closest?.('[data-t]'),p=$('#tip');if(t&&t.dataset.t&&!$('#dlg').open){p.style.display='block';p.textContent=t.dataset.t;p.style.left=e.clientX+12+'px';p.style.top=e.clientY+12+'px'}else p.style.display='none'});
+const code=(t,s)=>`<h3>${t}</h3><pre>${s.replace(/</g,'&lt;')}</pre>`;
+$('#tips').innerHTML=`<ul><li>Lưới mờ, nét dữ liệu đậm. Chữ màu xám, không dùng màu của chuỗi cho chữ.</li><li>Đường dày 2px, điểm tối thiểu 8px, cột bo góc 4px, chừa khe 2px giữa các mảng kề nhau.</li><li>Mỗi chuỗi giữ một màu cố định; không quá 5–6 màu trên một biểu đồ.</li><li>Thêm hover (tooltip, làm mờ chuỗi khác) và animation vào 300–600ms với CubicEase.</li><li>Freeze() Brush, Pen, Geometry để vẽ nhanh hơn.</li></ul>`
++code('Khung control cơ bản',`public class LineChart : FrameworkElement
+{
+    public static readonly DependencyProperty ValuesProperty =
+        DependencyProperty.Register(nameof(Values), typeof(IList<double>), typeof(LineChart),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public IList<double> Values
+    {
+        get => (IList<double>)GetValue(ValuesProperty);
+        set => SetValue(ValuesProperty, value);
+    }
+
+    protected override void OnRender(DrawingContext dc)
+    {
+        if (Values is not { Count: > 1 }) return;
+        double max = Math.Max(Values.Max(), 1);   // giả sử dữ liệu >= 0
+        var pts = Values.Select((v, i) => new Point(
+            i * ActualWidth / (Values.Count - 1),
+            ActualHeight - v / max * ActualHeight)).ToList();
+
+        var pen = new Pen(new SolidColorBrush(Color.FromRgb(37, 125, 224)), 2)
+            { LineJoin = PenLineJoin.Round };
+        dc.DrawGeometry(null, pen, Smooth(pts));
+    }
+}`)+code('Animation trong WPF (biểu đồ mọc dần)',`public static readonly DependencyProperty ProgressProperty =
+    DependencyProperty.Register(nameof(Progress), typeof(double), typeof(ColumnChart),
+        new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+
+public double Progress
+{
+    get => (double)GetValue(ProgressProperty);
+    set => SetValue(ProgressProperty, value);
+}
+
+// Trong OnRender: double h = value / max * ActualHeight * Progress;
+
+public void Play() => BeginAnimation(ProgressProperty,
+    new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(600))
+    { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } });`)+code('Đường cong mượt (Catmull-Rom sang Bezier)',`static Geometry Smooth(IList<Point> p)
+{
+    var g = new StreamGeometry();
+    using (var c = g.Open())
+    {
+        c.BeginFigure(p[0], false, false);
+        for (int i = 0; i < p.Count - 1; i++)
+        {
+            Point a = p[Math.Max(i - 1, 0)], b = p[i], d = p[i + 1],
+                  e = p[Math.Min(i + 2, p.Count - 1)];
+            c.BezierTo(b + (d - a) / 6, d - (e - b) / 6, d, true, true);
+        }
+    }
+    g.Freeze();
+    return g;
+}`)+code('Miếng tròn / vành khuyên (góc tính bằng radian, sweep < 2π)',`static Geometry Slice(Point o, double r, double r0, double start, double sweep)
+{
+    Point P(double rad, double a) => new(o.X + rad * Math.Cos(a), o.Y + rad * Math.Sin(a));
+    bool large = sweep > Math.PI;
+    double end = start + sweep;
+    var g = new StreamGeometry();
+    using (var c = g.Open())
+    {
+        c.BeginFigure(P(r, start), true, true);
+        c.ArcTo(P(r, end), new Size(r, r), 0, large, SweepDirection.Clockwise, true, false);
+        c.LineTo(P(r0, end), true, false);   // r0 = 0 là Pie, r0 > 0 là Donut
+        c.ArcTo(P(r0, start), new Size(r0, r0), 0, large, SweepDirection.Counterclockwise, true, false);
+    }
+    g.Freeze();
+    return g;
+}`);
+</script></body></html>

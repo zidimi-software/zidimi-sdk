@@ -11,6 +11,7 @@ The repository follows one practical rule: **shared ecosystem behavior belongs i
 | `Zidimi.Core` | Cross-product, platform-neutral building blocks and reusable capabilities | Yes |
 | `Zidimi.Windows` | Windows API-backed capabilities and their internal Win32/WMI/Registry/Shell interop, including windowing/GDI/network facades | Yes |
 | `Zidimi.UI.Wpf` | Reusable WPF controls, themes, dialogs, localization, and Shell-backed file/folder browser UI | Yes |
+| `Zidimi.UI.WinForms` | Reusable WinForms controls, theme palette, animations, audio visualizers and seek bar effects | Yes |
 | `Zidimi.Gallery` | Reference composition and component/API showcase | Sample only |
 
 ## Dependency direction
@@ -20,6 +21,9 @@ Zidimi.Core             (no Zidimi project dependency)
 Zidimi.Windows          (no Zidimi project dependency)
 
 Zidimi.UI.Wpf           -> Zidimi.Core
+                        -> Zidimi.Windows
+
+Zidimi.UI.WinForms      -> Zidimi.Core
                         -> Zidimi.Windows
 
 Zidimi.Gallery          -> Zidimi.Core
@@ -85,6 +89,40 @@ WPF resources require only two dictionaries:
 
 See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for composition-root and API examples.
 
+## Use Zidimi UI in a WinForms product
+
+`Zidimi.UI.WinForms` targets `net8.0-windows`, `net9.0-windows`, `net10.0-windows` and `net48`.
+
+```xml
+<ItemGroup>
+  <ProjectReference Include="..\Zidimi.Core\Zidimi.Core.csproj" />
+  <ProjectReference Include="..\Zidimi.Windows\Zidimi.Windows.csproj" />
+  <ProjectReference Include="..\Zidimi.UI.WinForms\Zidimi.UI.WinForms.csproj" />
+</ItemGroup>
+```
+
+Set the theme once at startup, then use the controls:
+
+```csharp
+ZidimiStyle.Mode = ThemeMode.Dark;
+
+var button = new ZButton { Text = "Save", Style = ButtonStyle.Primary };
+var seekBar = new ZSeekBar { Effect = SeekEffect.Aurora, Value = 0.4 };
+seekBar.SeekRequested += (s, e) => player.Position = seekBar.Value;
+```
+
+Controls by category:
+
+- **Buttons:** `ZButton`, `ZCheckBox`, `ZRadioButton`, `ZToggle`
+- **Text and input:** `ZLabel`, `ZTextBox`, `ZRichTextBox`, `ZMarkdownView`, `ZNumericUpDown`, `ZComboBox`, `ZListBox`, `ZTrackBar`, `ZRangeSlider`, `ZScrollBar`, `ZTreeView`
+- **Containers:** `ZPanel`, `ZCard`, `ZTabControl`, `ZForm`
+- **Progress:** `ZProgressBar` (linear, circular, ring, stepped), `ZLoadingIndicator` (spinner, rings, dots, bars, orbit, pie), `ZStepIndicator`, `ZGauge`
+- **Charts:** `ZBarChart`, `ZLineChart`, `ZPieChart`, `ZDonutChart`, `ZStackBarChart`, `ZRadarChart`, `ZFunnelChart`
+- **Widgets:** `ZCalendar`, `ZClock`, `ZDigitalClock`
+- **Media:** `ZSeekBar` (14 effects: classic, aurora, neon tube, bokeh, waveform, cinema, cover stripes, color mesh, holographic, ink bloom, LED grid, liquid, silk, spectrum), `ZAudioVisualizer`, `ZBarsVisualizer`, `ZCircularVisualizer`, `ZWaveformVisualizer`
+
+Run the sample project `samples/Zidimi.Gallery.WinForms` to see every control.
+
 ## Repository rules
 
 - Raw P/Invoke declarations, native-layout structs and native constants live only under `Zidimi.Windows/Interop`.
@@ -105,7 +143,8 @@ See [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) for composition-root an
 Requirements:
 
 - .NET SDK 10
-- Windows for the WPF sample/runtime
+- Windows for the WPF sample/runtime and the WinForms runtime
+- .NET Framework 4.8 reference assemblies when building the `net48` targets
 
 ```powershell
 dotnet restore Zidimi-sdk.slnx

@@ -115,9 +115,9 @@ internal sealed class ZidimiGpuImageEffect : ShaderEffect
             if (shader.CanFreeze) shader.Freeze();
             return shader;
         }
-        catch (Exception exception) when (exception is DllNotFoundException or EntryPointNotFoundException or Win32Exception or IOException or InvalidOperationException)
+        catch (Exception exception)
         {
-            System.Diagnostics.Debug.WriteLine($"Zidimi GPU image shader unavailable: {exception.Message}");
+            System.Diagnostics.Debug.WriteLine($"Zidimi GPU image shader unavailable: {exception}");
             return null;
         }
     }

@@ -1,0 +1,851 @@
+<UserControl x:Class="Zidimi.Gallery.Pages.UnifiedChartPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:chart="clr-namespace:Zidimi.UI.Wpf.Controls.Chart;assembly=Zidimi.UI.Wpf"
+             xmlns:example="clr-namespace:Zidimi.Gallery.Controls"
+             xmlns:scroll="clr-namespace:Zidimi.UI.Wpf.Controls.ScrollViewer;assembly=Zidimi.UI.Wpf"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xml:space="preserve">
+    <scroll:ZidimiScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="32,24,32,48" MaxWidth="1200">
+            <!-- Page Header -->
+            <TextBlock Text="Unified Chart (ZidimiChart)"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+            <TextBlock Text="Single control with 93 chart types via ChartType enum. Supports ItemsSource, Series, theming, animations, and all data scenarios."
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,4,0,24"/>
+
+            <!-- Group 1: Comparison -->
+            <TextBlock Text="Nhóm 1: So sánh (Comparison)"
+                       FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,24,0,12"/>
+
+            <!-- Column Chart -->
+            <example:ControlExample Title="Column Chart (Cột đứng)"
+                                    Description="So sánh giá trị giữa các hạng mục. Tự động sampling khi dữ liệu lớn.">
+                <chart:ZidimiChart x:Name="ChartColumn" Type="Column" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Column"
+                           ItemsSource="{Binding Data}"
+                           ShowValues="True"
+                           ShowAxisLabels="True"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Bar Chart -->
+            <example:ControlExample Title="Bar Chart (Thanh ngang)"
+                                    Description="Phù hợp cho tên hạng mục dài, xếp hạng.">
+                <chart:ZidimiChart x:Name="ChartBar" Type="Bar" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Bar"
+                           ItemsSource="{Binding Data}"
+                           ShowValues="True"
+                           ShowAxisLabels="True"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Grouped Column -->
+            <example:ControlExample Title="Grouped Column (Cột nhóm)"
+                                    Description="So sánh nhiều chuỗi trong cùng một hạng mục.">
+                <chart:ZidimiChart x:Name="ChartGroupedColumn" Type="GroupedColumn" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="GroupedColumn"
+                           Series="{Binding MultiSeriesData}"
+                           ShowValues="True"
+                           ShowAxisLabels="True"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Stacked Column -->
+            <example:ControlExample Title="Stacked Column (Cột chồng)"
+                                    Description="Hiển thị tổng và thành phần của từng hạng mục.">
+                <chart:ZidimiChart x:Name="ChartStackedColumn" Type="StackedColumn" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="StackedColumn"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- 100% Stacked Column -->
+            <example:ControlExample Title="100% Stacked Column (Cột chồng 100%)"
+                                    Description="So sánh tỷ lệ thành phần giữa các hạng mục.">
+                <chart:ZidimiChart x:Name="ChartStackedColumn100" Type="StackedColumn100" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="StackedColumn100"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Stacked Bar -->
+            <example:ControlExample Title="Stacked Bar (Thanh ngang chồng)"
+                                    Description="Phiên bản ngang của stacked column.">
+                <chart:ZidimiChart x:Name="ChartStackedBar" Type="StackedBar" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="StackedBar"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Lollipop -->
+            <example:ControlExample Title="Lollipop (Kẹo mút)"
+                                    Description="Giống cột nhưng nhẹ mắt, đường mảnh + chấm tròn.">
+                <chart:ZidimiChart x:Name="ChartLollipop" Type="Lollipop" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Lollipop"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Dot Plot -->
+            <example:ControlExample Title="Dot Plot / Cleveland Dot Plot"
+                                    Description="So sánh giá trị chính xác, ít tạp nhiễu thị giác.">
+                <chart:ZidimiChart x:Name="ChartDotPlot" Type="DotPlot" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="DotPlot"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Dumbbell -->
+            <example:ControlExample Title="Dumbbell (Quả tạ)"
+                                    Description="So sánh trước/sau, A/B giữa các hạng mục.">
+                <chart:ZidimiChart x:Name="ChartDumbbell" Type="Dumbbell" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Dumbbell"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Bullet -->
+            <example:ControlExample Title="Bullet Chart (KPI)"
+                                    Description="KPI so với mục tiêu: thực tế, target, vùng tốt/trung bình/kém.">
+                <chart:ZidimiChart x:Name="ChartBullet" Type="Bullet" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Bullet"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Diverging Bar -->
+            <example:ControlExample Title="Diverging Bar (Thanh phân kỳ)"
+                                    Description="Giá trị âm/dương: đồng ý/phản đối, lợi nhuận/lỗ.">
+                <chart:ZidimiChart x:Name="ChartDivergingBar" Type="DivergingBar" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="DivergingBar"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Waterfall -->
+            <example:ControlExample Title="Waterfall (Thác nước)"
+                                    Description="Cộng dồn tăng/giảm: tổng doanh thu, biến động tiền tệ.">
+                <chart:ZidimiChart x:Name="ChartWaterfall" Type="Waterfall" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Waterfall"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Pareto -->
+            <example:ControlExample Title="Pareto (80/20)"
+                                    Description="Cột giảm dần + đường tích lũy: tìm nguyên nhân chính.">
+                <chart:ZidimiChart x:Name="ChartPareto" Type="Pareto" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Pareto"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Radial Bar -->
+            <example:ControlExample Title="Radial Bar (Cột tròn)"
+                                    Description="Xếp hạng, trang trí đẹp, dashboard vòng tròn.">
+                <chart:ZidimiChart x:Name="ChartRadialBar" Type="RadialBar" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="RadialBar"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Polar Area / Rose -->
+            <example:ControlExample Title="Polar Area / Rose (Hoa hồng Nightingale)"
+                                    Description="Dữ liệu theo chu kỳ, mùa vụ, hướng gió.">
+                <chart:ZidimiChart x:Name="ChartPolarArea" Type="PolarArea" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="PolarArea"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Radar -->
+            <example:ControlExample Title="Radar (Mạng nhện)"
+                                    Description="So sánh nhiều tiêu chí: sản phẩm, nhân viên, đội ngũ.">
+                <chart:ZidimiChart x:Name="ChartRadar" Type="Radar" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Radar"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Parallel Coordinates -->
+            <example:ControlExample Title="Parallel Coordinates (Tọa độ song song)"
+                                    Description="Dữ liệu nhiều chiều: so sánh hồ sơ, đặc trưng.">
+                <chart:ZidimiChart x:Name="ChartParallelCoordinates" Type="ParallelCoordinates" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ParallelCoordinates"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Pictogram -->
+            <example:ControlExample Title="Pictogram (Biểu đồ biểu tượng)"
+                                    Description="Infographic dễ hiểu: mỗi biểu tượng = N đơn vị.">
+                <chart:ZidimiChart x:Name="ChartPictogram" Type="Pictogram" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Pictogram"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Slope -->
+            <example:ControlExample Title="Slope Chart (Đường dốc)"
+                                    Description="Thay đổi giữa 2 mốc thời gian: trước/sau.">
+                <chart:ZidimiChart x:Name="ChartSlope" Type="Slope" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Slope"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Group 2: Trends & Time -->
+            <TextBlock Text="Nhóm 2: Xu hướng &amp; Thời gian (Trends &amp; Time)"
+                       FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,24,0,12"/>
+
+            <!-- Line -->
+            <example:ControlExample Title="Line Chart (Đường)"
+                                    Description="Xu hướng theo thời gian, đường thẳng giữa các điểm.">
+                <chart:ZidimiChart x:Name="ChartLine" Type="Line" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Line"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Spline -->
+            <example:ControlExample Title="Spline (Đường cong mượt)"
+                                    Description="Catmull-Rom spline: giao diện mềm mại, chuyên nghiệp.">
+                <chart:ZidimiChart x:Name="ChartSpline" Type="Spline" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Spline"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Step Line -->
+            <example:ControlExample Title="Step Line (Đường bậc thang)"
+                                    Description="Giá, trạng thái đổi theo nấc: chỉ đổi tại điểm dữ liệu.">
+                <chart:ZidimiChart x:Name="ChartStepLine" Type="StepLine" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="StepLine"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Multi Line -->
+            <example:ControlExample Title="Multi Line (Nhiều đường)"
+                                    Description="So sánh xu hướng của nhiều chuỗi cùng lúc.">
+                <chart:ZidimiChart x:Name="ChartMultiLine" Type="MultiLine" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="MultiLine"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Area -->
+            <example:ControlExample Title="Area (Miền)"
+                                    Description="Xu hướng kèm khối lượng: gradient fill từ màu đậm xuống trong suốt.">
+                <chart:ZidimiChart x:Name="ChartArea" Type="Area" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Area"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Stacked Area -->
+            <example:ControlExample Title="Stacked Area (Miền chồng)"
+                                    Description="Tổng và thành phần theo thời gian.">
+                <chart:ZidimiChart x:Name="ChartStackedArea" Type="StackedArea" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="StackedArea"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- 100% Area -->
+            <example:ControlExample Title="100% Area (Miền 100%)"
+                                    Description="Dịch chuyển tỷ trọng thành phần theo thời gian.">
+                <chart:ZidimiChart x:Name="ChartArea100" Type="Area100" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Area100"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Streamgraph -->
+            <example:ControlExample Title="Streamgraph (Dòng chảy)"
+                                    Description="Nhiều chuỗi, nhìn nghệ thuật: đường nền = -tổng/2.">
+                <chart:ZidimiChart x:Name="ChartStreamgraph" Type="Streamgraph" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Streamgraph"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Range Area -->
+            <example:ControlExample Title="Range Area (Dải khoảng)"
+                                    Description="Min/max, nhiệt độ cao/thấp, khoảng tin cậy.">
+                <chart:ZidimiChart x:Name="ChartRangeArea" Type="RangeArea" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="RangeArea"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Sparkline -->
+            <example:ControlExample Title="Sparkline (Đường tí hon)"
+                                    Description="Nhúng trong bảng, thẻ KPI: không trục, tối giản.">
+                <chart:ZidimiChart x:Name="ChartSparkline" Type="Sparkline" Height="80" ShowValues="False" ShowAxisLabels="False"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Sparkline"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Bump -->
+            <example:ControlExample Title="Bump Chart (Đổi hạng)"
+                                    Description="Thứ hạng qua các kỳ: giải đấu, xếp hạng sản phẩm.">
+                <chart:ZidimiChart x:Name="ChartBump" Type="Bump" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Bump"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Horizon -->
+            <example:ControlExample Title="Horizon Chart (Chân trời)"
+                                    Description="Nén nhiều chuỗi thời gian: cắt giá trị thành các lớp cùng chiều cao.">
+                <chart:ZidimiChart x:Name="ChartHorizon" Type="Horizon" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Horizon"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Candlestick -->
+            <example:ControlExample Title="Candlestick (Nến Nhật)"
+                                    Description="Chứng khoán, coin: Open/High/Low/Close, xanh khi close &gt; open.">
+                <chart:ZidimiChart x:Name="ChartCandlestick" Type="Candlestick" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Candlestick"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- OHLC -->
+            <example:ControlExample Title="OHLC (Thanh OHLC)"
+                                    Description="Bản gọn của nến: chỉ bấc + ngang open/close.">
+                <chart:ZidimiChart x:Name="ChartOHLC" Type="OHLC" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="OHLC"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Renko -->
+            <example:ControlExample Title="Renko (Gạch Renko)"
+                                    Description="Lọc nhiễu giá, bỏ trục thời gian: chỉ vẽ khi giá đổi đủ ngưỡng.">
+                <chart:ZidimiChart x:Name="ChartRenko" Type="Renko" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Renko"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Gantt -->
+            <example:ControlExample Title="Gantt Chart"
+                                    Description="Tiến độ dự án: task, thời gian bắt đầu/kết thúc, % hoàn thành.">
+                <chart:ZidimiChart x:Name="ChartGantt" Type="Gantt" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Gantt"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Timeline -->
+            <example:ControlExample Title="Timeline (Dòng thời gian)"
+                                    Description="Cột mốc, lịch sử: sự kiện trên trục thời gian.">
+                <chart:ZidimiChart x:Name="ChartTimeline" Type="Timeline" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Timeline"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Group 3: Proportion & Hierarchy -->
+            <TextBlock Text="Nhóm 3: Tỷ trọng &amp; Phân cấp (Proportion &amp; Hierarchy)"
+                       FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,24,0,12"/>
+
+            <!-- Pie -->
+            <example:ControlExample Title="Pie Chart (Tròn)"
+                                    Description="Tỷ trọng, ít phần (&lt;7): phân bổ ngân sách, thị phần.">
+                <chart:ZidimiChart x:Name="ChartPie" Type="Pie" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Pie"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Exploded Pie -->
+            <example:ControlExample Title="Exploded Pie (Tròn tách miếng)"
+                                    Description="Nhấn mạnh một phần bằng cách tách ra.">
+                <chart:ZidimiChart x:Name="ChartExplodedPie" Type="ExplodedPie" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ExplodedPie"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Donut -->
+            <example:ControlExample Title="Donut (Vành khuyên)"
+                                    Description="Tỷ trọng + số ở giữa: tổng doanh thu, tỷ lệ hoàn thành.">
+                <chart:ZidimiChart x:Name="ChartDonut" Type="Donut" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Donut"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Semi Donut -->
+            <example:ControlExample Title="Semi Donut (Nửa vành)"
+                                    Description="Tiết kiệm chiều cao: dashboard thu gọn.">
+                <chart:ZidimiChart x:Name="ChartSemiDonut" Type="SemiDonut" Height="150" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="SemiDonut"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Rounded Donut -->
+            <example:ControlExample Title="Rounded Donut (Vành đứt đoạn bo tròn)"
+                                    Description="Dashboard hiện đại: Pen dày, StartLineCap/EndLineCap = Round.">
+                <chart:ZidimiChart x:Name="ChartRoundedDonut" Type="RoundedDonut" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="RoundedDonut"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Sunburst -->
+            <example:ControlExample Title="Sunburst (Mặt trời)"
+                                    Description="Phân cấp nhiều tầng: thư mục, danh mục lồng nhau.">
+                <chart:ZidimiChart x:Name="ChartSunburst" Type="Sunburst" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Sunburst"
+                           ItemsSource="{Binding HierarchicalData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Treemap -->
+            <example:ControlExample Title="Treemap (Bản đồ cây)"
+                                    Description="Dung lượng ổ đĩa, danh mục: thuật toán squarified.">
+                <chart:ZidimiChart x:Name="ChartTreemap" Type="Treemap" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Treemap"
+                           ItemsSource="{Binding HierarchicalData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Waffle -->
+            <example:ControlExample Title="Waffle Chart (Bánh waffle)"
+                                    Description="Phần trăm dễ đọc: ô vuông 10x10 = 100%."
+                                    >
+                <chart:ZidimiChart x:Name="ChartWaffle" Type="Waffle" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Waffle"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Marimekko -->
+            <example:ControlExample Title="Marimekko / Mekko (Tỷ trọng 2 chiều)"
+                                    Description="Rộng = tổng nhóm, cao = tỷ trọng trong nhóm."
+                                    >
+                <chart:ZidimiChart x:Name="ChartMarimekko" Type="Marimekko" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Marimekko"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Funnel -->
+            <example:ControlExample Title="Funnel (Phễu)"
+                                    Description="Tỷ lệ chuyển đổi: mỗi tầng là hình thang."
+                                    >
+                <chart:ZidimiChart x:Name="ChartFunnel" Type="Funnel" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Funnel"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Pyramid -->
+            <example:ControlExample Title="Pyramid (Kim tự tháp)"
+                                    Description="Phân tầng: dân số, mức độ ưu tiên."
+                                    >
+                <chart:ZidimiChart x:Name="ChartPyramid" Type="Pyramid" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Pyramid"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Icicle -->
+            <example:ControlExample Title="Icicle (Băng nhũ)"
+                                    Description="Cây thư mục, call stack: từ gốc rọi xuống."
+                                    >
+                <chart:ZidimiChart x:Name="ChartIcicle" Type="Icicle" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Icicle"
+                           ItemsSource="{Binding HierarchicalData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Circle Packing -->
+            <example:ControlExample Title="Circle Packing (Gói hình tròn)"
+                                    Description="Phân cấp, trực quan kích thước: gói tròn trong tròn."
+                                    >
+                <chart:ZidimiChart x:Name="ChartCirclePacking" Type="CirclePacking" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="CirclePacking"
+                           ItemsSource="{Binding HierarchicalData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Venn -->
+            <example:ControlExample Title="Venn Diagram (Biểu đồ Venn)"
+                                    Description="Giao nhau giữa tập hợp: CombinedGeometry cho vùng giao."
+                                    >
+                <chart:ZidimiChart x:Name="ChartVenn" Type="Venn" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Venn"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Group 4: Distribution -->
+            <TextBlock Text="Nhóm 4: Phân bố (Distribution)"
+                       FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,24,0,12"/>
+
+            <!-- Histogram -->
+            <example:ControlExample Title="Histogram (Tần suất)"
+                                    Description="Phân bố một biến: binning tự động, cột liền nhau."
+                                    >
+                <chart:ZidimiChart x:Name="ChartHistogram" Type="Histogram" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Histogram"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Density -->
+            <example:ControlExample Title="Density (Mật độ)"
+                                    Description="Histogram làm mượt: đường cong kernel density estimation."
+                                    >
+                <chart:ZidimiChart x:Name="ChartDensity" Type="Density" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Density"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Ridgeline -->
+            <example:ControlExample Title="Ridgeline (Dãy núi / Joyplot)"
+                                    Description="So phân bố nhiều nhóm: chồng các đường density."
+                                    >
+                <chart:ZidimiChart x:Name="ChartRidgeline" Type="Ridgeline" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Ridgeline"
+                           Series="{Binding MultiSeriesData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Box Plot -->
+            <example:ControlExample Title="Box Plot (Hộp râu)"
+                                    Description="Trung vị, tứ phân vị, ngoại lệ: tóm tắt phân bố."
+                                    >
+                <chart:ZidimiChart x:Name="ChartBoxPlot" Type="BoxPlot" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="BoxPlot"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Violin -->
+            <example:ControlExample Title="Violin Plot (Đàn vĩ cầm)"
+                                    Description="Hộp râu + mật độ: thấy hình dạng phân bố đầy đủ."
+                                    >
+                <chart:ZidimiChart x:Name="ChartViolin" Type="Violin" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Violin"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Strip Plot -->
+            <example:ControlExample Title="Strip Plot (Chấm rải / Jitter)"
+                                    Description="Xem từng quan sát: thêm noise ngẫu nhiên tránh chồng."
+                                    >
+                <chart:ZidimiChart x:Name="ChartStripPlot" Type="StripPlot" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="StripPlot"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Beeswarm -->
+            <example:ControlExample Title="Beeswarm (Đàn ong)"
+                                    Description="Chấm không chồng nhau: đẩy x sang hai bên theo y."
+                                    >
+                <chart:ZidimiChart x:Name="ChartBeeswarm" Type="Beeswarm" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Beeswarm"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Population Pyramid -->
+            <example:ControlExample Title="Population Pyramid (Tháp dân số)"
+                                    Description="So hai nhóm theo khoảng tuổi: Nam/Nữ, Before/After."
+                                    >
+                <chart:ZidimiChart x:Name="ChartPopulationPyramid" Type="PopulationPyramid" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="PopulationPyramid"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Hexbin -->
+            <example:ControlExample Title="Hexbin (Tổ ong)"
+                                    Description="Scatter quá dày: gom điểm vào lưới lục giác, tô màu theo số lượng."
+                                    >
+                <chart:ZidimiChart x:Name="ChartHexbin" Type="Hexbin" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Hexbin"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Contour -->
+            <example:ControlExample Title="Contour (Đường đồng mức)"
+                                    Description="Mật độ 2D, địa hình: Marching Squares tìm đường mức."
+                                    >
+                <chart:ZidimiChart x:Name="ChartContour" Type="Contour" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Contour"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Group 5: Correlation & Matrix -->
+            <TextBlock Text="Nhóm 5: Tương quan &amp; Ma trận (Correlation &amp; Matrix)"
+                       FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,24,0,12"/>
+
+            <!-- Scatter -->
+            <example:ControlExample Title="Scatter (Phân tán)"
+                                    Description="Quan hệ giữa 2 biến: X vs Y, tìm pattern."
+                                    >
+                <chart:ZidimiChart x:Name="ChartScatter" Type="Scatter" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Scatter"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Scatter + Trendline -->
+            <example:ControlExample Title="Scatter + Trendline (Đường hồi quy)"
+                                    Description="Thấy xu hướng tuyến tính: bình phương tối thiểu."
+                                    >
+                <chart:ZidimiChart x:Name="ChartScatterTrendline" Type="ScatterTrendline" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ScatterTrendline"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Bubble -->
+            <example:ControlExample Title="Bubble (Bong bóng)"
+                                    Description="3 biến: X, Y, kích thước (diện tích ~ giá trị)."
+                                    >
+                <chart:ZidimiChart x:Name="ChartBubble" Type="Bubble" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Bubble"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Connected Scatter -->
+            <example:ControlExample Title="Connected Scatter (Phân tán nối điểm)"
+                                    Description="Đường đi theo thời gian: nối điểm theo thứ tự."
+                                    >
+                <chart:ZidimiChart x:Name="ChartConnectedScatter" Type="ConnectedScatter" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ConnectedScatter"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Quadrant -->
+            <example:ControlExample Title="Quadrant Chart (4 góc phần tư)"
+                                    Description="Ma trận ưu tiên: Giá trị vs Công sức, Impact vs Effort."
+                                    >
+                <chart:ZidimiChart x:Name="ChartQuadrant" Type="Quadrant" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Quadrant"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Heatmap -->
+            <example:ControlExample Title="Heatmap (Bản đồ nhiệt)"
+                                    Description="Cường độ theo 2 chiều: tương quan, usage grid."
+                                    >
+                <chart:ZidimiChart x:Name="ChartHeatmap" Type="Heatmap" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Heatmap"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Calendar Heatmap -->
+            <example:ControlExample Title="Calendar Heatmap (Lịch nhiệt)"
+                                    Description="Hoạt động theo ngày (kiểu GitHub): năm, tháng, ngày."
+                                    >
+                <chart:ZidimiChart x:Name="ChartCalendarHeatmap" Type="CalendarHeatmap" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="CalendarHeatmap"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Correlation Matrix -->
+            <example:ControlExample Title="Correlation Matrix (Ma trận tương quan)"
+                                    Description="Tương quan nhiều biến: đường chéo = 1, đối xứng."
+                                    >
+                <chart:ZidimiChart x:Name="ChartCorrelationMatrix" Type="CorrelationMatrix" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="CorrelationMatrix"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Radial Heatmap -->
+            <example:ControlExample Title="Radial Heatmap (Nhiệt tròn)"
+                                    Description="Giờ trong ngày x thứ trong tuần: pattern hoạt động."
+                                    >
+                <chart:ZidimiChart x:Name="ChartRadialHeatmap" Type="RadialHeatmap" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="RadialHeatmap"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Error Bars -->
+            <example:ControlExample Title="Error Bars (Thanh sai số)"
+                                    Description="Giá trị kèm độ bất định: mean ± std, confidence interval."
+                                    >
+                <chart:ZidimiChart x:Name="ChartErrorBars" Type="ErrorBars" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ErrorBars"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Control Chart -->
+            <example:ControlExample Title="Control Chart (Biểu đồ kiểm soát)"
+                                    Description="Giám sát quy trình, server: UCL, CL, LCL, ngoại lệ."
+                                    >
+                <chart:ZidimiChart x:Name="ChartControlChart" Type="ControlChart" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ControlChart"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Group 6: Flow & Relationships -->
+            <TextBlock Text="Nhóm 6: Luồng &amp; Quan hệ (Flow &amp; Relationships)"
+                       FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,24,0,12"/>
+
+            <!-- Sankey -->
+            <example:ControlExample Title="Sankey Diagram"
+                                    Description="Dòng tiền, năng lượng, traffic: dày tỷ lệ giá trị, Bezier khép kín."
+                                    >
+                <chart:ZidimiChart x:Name="ChartSankey" Type="Sankey" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Sankey"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Alluvial -->
+            <example:ControlExample Title="Alluvial (Phù sa)"
+                                    Description="Nhóm dịch chuyển qua các kỳ: Sankey theo thời gian."
+                                    >
+                <chart:ZidimiChart x:Name="ChartAlluvial" Type="Alluvial" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Alluvial"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Chord -->
+            <example:ControlExample Title="Chord Diagram (Hợp âm)"
+                                    Description="Quan hệ qua lại giữa nhóm: cung ngoài + dải nối Bezier."
+                                    >
+                <chart:ZidimiChart x:Name="ChartChord" Type="Chord" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Chord"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Network Graph -->
+            <example:ControlExample Title="Network Graph (Đồ thị mạng)"
+                                    Description="Topology mạng, quan hệ: force-directed layout."
+                                    >
+                <chart:ZidimiChart x:Name="ChartNetworkGraph" Type="NetworkGraph" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="NetworkGraph"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Arc Diagram -->
+            <example:ControlExample Title="Arc Diagram (Cung nối)"
+                                    Description="Quan hệ trên một trục: cung tròn nối các nút."
+                                    >
+                <chart:ZidimiChart x:Name="ChartArcDiagram" Type="ArcDiagram" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ArcDiagram"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Tree -->
+            <example:ControlExample Title="Tree Diagram (Sơ đồ cây)"
+                                    Description="Tổ chức, thư mục: layout tiered, Bezier uốn."
+                                    >
+                <chart:ZidimiChart x:Name="ChartTree" Type="Tree" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Tree"
+                           ItemsSource="{Binding HierarchicalData}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Dendrogram -->
+            <example:ControlExample Title="Dendrogram (Cây phân cụm)"
+                                    Description="Gom nhóm tương đồng: linkage distance."
+                                    >
+                <chart:ZidimiChart x:Name="ChartDendrogram" Type="Dendrogram" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Dendrogram"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Group 7: KPI, Gauges & Widgets -->
+            <TextBlock Text="Nhóm 7: KPI, Đồng hồ &amp; Widget (KPI, Gauges &amp; Widgets)"
+                       FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,24,0,12"/>
+
+            <!-- Gauge -->
+            <example:ControlExample Title="Gauge (Đồng hồ kim)"
+                                    Description="CPU, RAM, tốc độ: kim RotateTransform, animate góc."
+                                    >
+                <chart:ZidimiChart x:Name="ChartGauge" Type="Gauge" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Gauge"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Speedometer -->
+            <example:ControlExample Title="Speedometer (Tốc độ kế)"
+                                    Description="Đo tốc độ tải: vân chia, kim, đơn vị."
+                                    >
+                <chart:ZidimiChart x:Name="ChartSpeedometer" Type="Speedometer" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Speedometer"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Ring Progress -->
+            <example:ControlExample Title="Ring Progress (Vòng tiến độ)"
+                                    Description="Phần trăm hoàn thành: Arc Pen bo tròn đầu, bind Value."
+                                    >
+                <chart:ZidimiChart x:Name="ChartRingProgress" Type="RingProgress" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="RingProgress"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Activity Rings -->
+            <example:ControlExample Title="Activity Rings (Vòng hoạt động)"
+                                    Description="Nhiều mục tiêu một lúc: Apple Watch style."
+                                    >
+                <chart:ZidimiChart x:Name="ChartActivityRings" Type="ActivityRings" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ActivityRings"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Progress Bars -->
+            <example:ControlExample Title="Progress Bars (Thanh tiến trình)"
+                                    Description="Tải file, dung lượng: nhiều thanh, % hiển thị."
+                                    >
+                <chart:ZidimiChart x:Name="ChartProgressBars" Type="ProgressBars" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="ProgressBars"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Segmented Progress -->
+            <example:ControlExample Title="Segmented Progress (Tiến trình phân đoạn)"
+                                    Description="Bước, mức pin, sức mạnh: 20 ô, tô theo %."
+                                    >
+                <chart:ZidimiChart x:Name="ChartSegmentedProgress" Type="SegmentedProgress" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="SegmentedProgress"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Liquid Fill -->
+            <example:ControlExample Title="Liquid Fill (Sóng nước)"
+                                    Description="Dung lượng, rất bắt mắt: Clip hình tròn, sóng sin dịch pha."
+                                    >
+                <chart:ZidimiChart x:Name="ChartLiquidFill" Type="LiquidFill" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="LiquidFill"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Thermometer -->
+            <example:ControlExample Title="Thermometer (Nhiệt kế)"
+                                    Description="Nhiệt độ phần cứng: hình trụ, ngân/mercury."
+                                    >
+                <chart:ZidimiChart x:Name="ChartThermometer" Type="Thermometer" Height="250" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Thermometer"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Battery -->
+            <example:ControlExample Title="Battery (Pin)"
+                                    Description="Pin, dung lượng còn lại: xanh/vàng/đỏ theo ngưỡng."
+                                    >
+                <chart:ZidimiChart x:Name="ChartBattery" Type="Battery" Height="200" ShowValues="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Battery"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Stat Card -->
+            <example:ControlExample Title="Stat Card (Thẻ số liệu)"
+                                    Description="Số lớn + xu hướng: KPI chính trên dashboard."
+                                    >
+                <chart:ZidimiChart x:Name="ChartStatCard" Type="StatCard" Height="150" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="StatCard"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Equalizer VU -->
+            <example:ControlExample Title="Equalizer / VU (Thanh âm tần)"
+                                    Description="Trình phát nhạc: cập nhật mảng giá trị, đỉnh rơi chậm."
+                                    >
+                <chart:ZidimiChart x:Name="ChartEqualizerVU" Type="EqualizerVU" Height="150" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="EqualizerVU"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Live Monitor -->
+            <example:ControlExample Title="Live Monitor (Đồ thị thời gian thực)"
+                                    Description="Task Manager: CPU, mạng. Queue&lt;double&gt; cố định độ dài."
+                                    >
+                <chart:ZidimiChart x:Name="ChartLiveMonitor" Type="LiveMonitor" Height="200" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="LiveMonitor"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Tile Map -->
+            <example:ControlExample Title="Tile Map (Bản đồ ô)"
+                                    Description="So sánh theo vùng, đơn giản hóa: ô vuông đại diện."
+                                    >
+                <chart:ZidimiChart x:Name="ChartTileMap" Type="TileMap" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="TileMap"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Word Cloud -->
+            <example:ControlExample Title="Word Cloud (Đám mây từ)"
+                                    Description="Từ khóa nổi bật: FormattedText, xoắn ốc, tránh đè."
+                                    >
+                <chart:ZidimiChart x:Name="ChartWordCloud" Type="WordCloud" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="WordCloud"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+            <!-- Spiral -->
+            <example:ControlExample Title="Spiral (Xoắn ốc)"
+                                    Description="Chu kỳ dài, trang trí: góc tăng, bán kính ~ giá trị."
+                                    >
+                <chart:ZidimiChart x:Name="ChartSpiral" Type="Spiral" Height="250" ShowValues="True" ShowAxisLabels="True"/>
+                <example:ControlExample.Code><![CDATA[<chart:ZidimiChart Type="Spiral"
+                           ItemsSource="{Binding Data}"/>]]></example:ControlExample.Code>
+            </example:ControlExample>
+
+        </StackPanel>
+    </scroll:ZidimiScrollViewer>
+</UserControl>

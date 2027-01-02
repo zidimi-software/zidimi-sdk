@@ -55,10 +55,14 @@
             <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Menu/ZidimiContextMenu.xaml"/>
             <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Menu/ZidimiMenuSeparator.xaml"/>
             <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Button/ZidimiSplitButton.xaml"/>
-            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/ZidimiPieChart.xaml"/>
-            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/ZidimiBarChart.xaml"/>
-            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/ZidimiLineChart.xaml"/>
-            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/ZidimiGauge.xaml"/>
+            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/ZidimiColumnChart.xaml"/>
+            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/ZidimiChart.xaml"/>
+            
+            <!-- Dedicated Chart Controls (enhanced UX versions) -->
+            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/Dedicated/ZidimiLineChart.xaml"/>
+            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/Dedicated/ZidimiPieChart.xaml"/>
+            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/Dedicated/ZidimiBarChart.xaml"/>
+            <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Chart/Dedicated/ZidimiGauge.xaml"/>
             <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Clock/ZidimiAnalogClock.xaml"/>
             <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/Clock/ZidimiDigitalClock.xaml"/>
             <ResourceDictionary Source="pack://application:,,,/Zidimi.UI.Wpf;component/Controls/TransitionHost/ZidimiTransitionHost.xaml"/>

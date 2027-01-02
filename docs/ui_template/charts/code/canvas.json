@@ -1,0 +1,86 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "title": "Bìa"
+    },
+    {
+      "file": "SoSanh.dc.html",
+      "x": 1360,
+      "y": 0,
+      "w": 1280,
+      "h": 1482,
+      "title": "So sánh",
+      "is_interactive": true
+    },
+    {
+      "file": "XuHuong.dc.html",
+      "x": 2720,
+      "y": 0,
+      "w": 1280,
+      "h": 1482,
+      "title": "Xu hướng & thời gian",
+      "is_interactive": true
+    },
+    {
+      "file": "TyTrong.dc.html",
+      "x": 4080,
+      "y": 0,
+      "w": 1280,
+      "h": 1216,
+      "title": "Tỷ trọng & phân cấp",
+      "is_interactive": true
+    },
+    {
+      "file": "PhanBo.dc.html",
+      "x": 0,
+      "y": 1602,
+      "w": 1280,
+      "h": 950,
+      "title": "Phân bố",
+      "is_interactive": true
+    },
+    {
+      "file": "TuongQuan.dc.html",
+      "x": 1360,
+      "y": 1602,
+      "w": 1280,
+      "h": 950,
+      "title": "Tương quan & ma trận",
+      "is_interactive": true
+    },
+    {
+      "file": "Luong.dc.html",
+      "x": 2720,
+      "y": 1602,
+      "w": 1280,
+      "h": 684,
+      "title": "Luồng & quan hệ",
+      "is_interactive": true
+    },
+    {
+      "file": "Kpi.dc.html",
+      "x": 4080,
+      "y": 1602,
+      "w": 1280,
+      "h": 1216,
+      "title": "KPI, đồng hồ & widget",
+      "is_interactive": true
+    },
+    {
+      "file": "Code.dc.html",
+      "x": 5440,
+      "y": 0,
+      "w": 1280,
+      "h": 1460,
+      "title": "Code nền tảng"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
